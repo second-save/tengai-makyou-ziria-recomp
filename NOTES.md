@@ -158,3 +158,25 @@ Seams found in `src/xenia`:
 - **Threads are cooperative fibers** (`kernel/guest_scheduler.h`): one dispatch host thread per 360 CPU, fibers on the same CPU only switch at waits and at **JIT safepoints** that test `ppc_context->preempt_requested` and call `PreemptCurrentFiber`. **Recompiled code has no safepoints, so a spinning thread would starve the others on its CPU.** XenonRecomp must emit a safepoint check on backward branches.
 - **Memory-mapped registers:** the game has D3D statically linked and writes GPU registers directly. Xenia traps those writes with a fault handler that decodes JIT-emitted instructions; with compiled C++ the store macros (`PPC_STORE_U32` etc.) should range-check the `0x7Fxxxxxx` region and call the MMIO handler instead.
 - **Indirect calls:** `PPC_LOOKUP_FUNC` stores its table inside guest memory after the image; under Xenia's memory map that region is not ours, so the table moves to host memory.
+
+## STATE AT HANDOFF (2026-11-19) — read this first
+**Blocked on disk space.** The Mac's disk was full (about 300 MB free). Building XeniOS from source needs an estimated 15-20 GB (estimate, not measured). Check `df -h /System/Volumes/Data` before doing anything heavy.
+
+Done and pushed (private repo `second-save/tengai-makyou-ziria-recomp`):
+- Whole executable recompiles to C++ (XenonRecomp + `recomp/patches/xenonrecomp.patch`), compiles and links to `build/recomp/ziria`, runs natively to its first kernel call.
+- Reference emulator `tools/XeniOS.app` runs the game (title, new game, opening dialogue confirmed; first battle not confirmed by the user).
+- Decision taken with the user: build the runtime on XeniOS code (kernel, Metal GPU, audio) under our recompiled CPU code.
+
+Resume here:
+1. `cd thirdparty/XeniOS && git submodule update --init --depth 1 third_party/mesa` (was missing; the configure step failed on it), then `PATH=<repo>/thirdparty/.venv/bin:$PATH ./xb setup` and `./xb build --config=release`. Do NOT use `--recursive` on submodules: it pulls huge nested sample repos. `./xb slang` and `./xenia-build.py msc` already succeeded. The venv holds meson/mako/pyyaml/packaging; recreate it if missing.
+2. Confirm the from-source build runs the game like the release app.
+3. Write the recomp backend (design in the section "Runtime on XeniOS" above). Not started. Pieces:
+   - `RecompFunction : GuestFunction` whose `CallImpl` copies registers Xenia ctx -> XenonRecomp ctx, calls the host function, copies back; backend selected in `emulator.cc` (cvar `cpu`); `Processor::DemandFunction` must skip `frontend_->DefineFunction` for it.
+   - Import stubs: `handler(xenia_ctx, xenia_ctx->kernel_state)` from the `GuestFunction` at the thunk address (thunk addresses are in `docs/imports.txt` and `ppc_func_mapping.cpp`).
+   - A force-included overrides header for the generated code: `PPC_SAFEPOINT` (test `xenia_ctx->preempt_requested`, then the scheduler's preempt handler, which is `static PreemptCurrentFiber` in `kernel/guest_scheduler.cc` and needs exposing), `PPC_CALL_INDIRECT_FUNC` (host-side table), `PPC_HOST_PTR` (add the `vE0000000` heap's `host_address_offset()`, 0x1000 on Macs), `PPC_LOAD_U32`/`PPC_STORE_U32` (addresses `0x7Fxxxxxx` go to `MMIOHandler::CheckLoad/CheckStore`).
+   - XenonRecomp's `PPCContext` needs a pointer back to the Xenia context (for the safepoint flag and import calls).
+   - Vector registers use different byte layouts in the two structs; not converted in the first version.
+4. Before regenerating code always `rm -f recomp/ppc/*.cpp recomp/ppc/*.h` (stale files get globbed into the build), and run XenonRecomp under `perl -e 'alarm 120; exec @ARGV'`.
+
+Helpers: `recomp/tools/ppcdis.py <default.exe> <hex address> [count] [--stop]` disassembles from the flat image (needs `pip install capstone` in a venv).
+Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/MacOS/XeniOS`.
