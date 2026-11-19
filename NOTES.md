@@ -128,3 +128,4 @@ Design: `docs/vwf-design.md`; exact instructions: `docs/vwf-patch-instructions.m
 - **Result: the whole executable translates to C++ with zero errors and zero unknown instructions** (29,430 functions, 120 source files, 94 MB, about 2 s). Output goes to `recomp/ppc/` and is git-ignored: it is derived from the game and must never be committed.
 - Not done yet: compiling that C++, `setjmp`/`longjmp` addresses, and checking the function count (Ghidra saw 12,207 and `.pdata` lists 13,647, so many of the 29,430 are small fragments the analyser split off).
 - Wrong addresses in the config make XenonRecomp hang or mis-split silently. macOS has no `timeout`; run it under `perl -e 'alarm 120; exec @ARGV' ...`.
+- Compile check: sample generated files compile to arm64 Mach-O objects with Apple clang (`-std=c++20`, includes: `recomp/ppc`, `XenonUtils`, `thirdparty/simde`). The full set has not been compiled or linked.
