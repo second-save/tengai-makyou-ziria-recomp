@@ -109,3 +109,10 @@ Design: `docs/vwf-design.md`; exact instructions: `docs/vwf-patch-instructions.m
 - `0x82646A88` is **not a timer**. Disassembly shows zlib `deflate` internals (the `0x106` = 262 `MIN_LOOKAHEAD` constant, hash-chain inserts at `0x82646ba8`, i.e. `deflate_stored` / `deflate_fast`). So the game compresses data on the logic thread during battle, and on Canary that thread never gets out.
 - The xenia-edge build where battles started working (d39b10a, 2026-08-19) sits at the end of a run of **CPU accuracy commits** (PPC NaN/denormal/FPSCR semantics, vector permutes, lwarx/stwcx, context promotion), with no kernel change that obviously matches. Working hypothesis: the softlock was a CPU translation bug, not a missing kernel signal. Not bisected.
 - Consequence for the recomp: instruction-level correctness of the recompiler (FP rounding, NaN handling, VMX) is a real risk for this game. Battles are the first place to test it.
+
+## Reference run in XeniOS (2026-11-19)
+- XeniOS 2.3.3 (xenia-edge based, Metal, arm64 JIT), kept at `tools/XeniOS.app` (git-ignored). Launch: `tools/XeniOS.app/Contents/MacOS/XeniOS "<game dir>/default.xex" --volume=0 --log_file=build/xenios.log`. It has no `--help` and no `--mute`; `--apu=nop` exists but is untested. SIGTERM does not stop it; use `kill -9`.
+- **Result: boots to the title screen** (天外魔境 ZIRIA, PRESS START) with default settings. Not driven past the title yet, so new game, maps and battles are unconfirmed on this build.
+- **Import list:** `docs/imports.txt` (from the emulator log): **142 xboxkrnl + 38 xam** entries with names and thunk addresses. Xenia lacks only `VdInitializeEDRAM` and `XeKeysConsoleSignatureVerification`, and the game runs without them. This is the full to-do list for the recomp's kernel layer.
+- **Threads at boot:** main thread (entry `0x824BB818`), plus threads at `0x822E2B68`, `0x82658510` (×2), `0x82646B30` (created suspended).
+- **Files touched at boot:** `D:\data\data0.afs` (22 opens), `D:\drivers.ini`, `cache:\font_dds.cns` (the game copies the font to the cache partition), `\Device\Harddisk0\Cache0`.
