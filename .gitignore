@@ -19,3 +19,4 @@ tools/XeniOS.app/
 # Generated from the game executable: never commit
 recomp/ppc/
 thirdparty/XenonRecomp/build*
+thirdparty/.venv/

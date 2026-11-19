@@ -1,3 +1,6 @@
 [submodule "thirdparty/XenonRecomp"]
 	path = thirdparty/XenonRecomp
 	url = https://github.com/hedge-dev/XenonRecomp
+[submodule "thirdparty/XeniOS"]
+	path = thirdparty/XeniOS
+	url = https://github.com/xenios-jp/XeniOS

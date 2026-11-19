@@ -147,3 +147,14 @@ Design: `docs/vwf-design.md`; exact instructions: `docs/vwf-patch-instructions.m
 ## Runtime options checked (2026-11-19)
 - **ReXGlue SDK** v0.11.0 (2026-11-14, very active): macOS only through MoltenVK, with open bugs that matter here (#563 black window on macOS, #533 strip draws dropped on Metal, #539 slow translated shaders on Apple GPUs). Not flawless on a Mac today.
 - **XeniOS / xenia-edge** has a native Metal backend and an arm64 build, and it runs this game today (opening dialogue confirmed). Its kernel, xam, GPU and audio layers are the strongest candidate to sit under the recompiled code. Not yet examined: how separable those layers are from its JIT.
+
+## Runtime on XeniOS: how the recompiled code plugs in (2026-11-19, design from reading the source, nothing built yet)
+XeniOS source is a submodule at `thirdparty/XeniOS` (commit 77cc1358b, the same one as the 2.3.3 release that runs the game). BSD-3. Its `AGENTS.md` asks for no drive-by pull requests; we only consume the code.
+
+Seams found in `src/xenia`:
+- **Guest code entry:** everything that runs guest code goes through `Processor::Execute` → `Function::Call` → `GuestFunction::CallImpl` (`cpu/function.h`). A backend supplies the `GuestFunction` subclass (`Backend::CreateGuestFunction`). A "recomp backend" returns functions whose `CallImpl` jumps into our recompiled C++ instead of JIT code. `Processor::DemandFunction` (`cpu/processor.cc`) must skip `frontend_->DefineFunction` for them.
+- **Kernel imports:** the XEX loader creates a `GuestFunction` at each import thunk address with an `extern_handler(ppc_context, kernel_state)`. Our `__imp__Name` stubs look up the function at the thunk address and call that handler.
+- **Two register structs:** XenonRecomp's `PPCContext` (named fields) and Xenia's `ppc::PPCContext` (`r[32]`, `f[32]`, plus `thread_state`, `virtual_membase`, `preempt_requested`). First version: copy registers across at each boundary (entry, import call, callback).
+- **Threads are cooperative fibers** (`kernel/guest_scheduler.h`): one dispatch host thread per 360 CPU, fibers on the same CPU only switch at waits and at **JIT safepoints** that test `ppc_context->preempt_requested` and call `PreemptCurrentFiber`. **Recompiled code has no safepoints, so a spinning thread would starve the others on its CPU.** XenonRecomp must emit a safepoint check on backward branches.
+- **Memory-mapped registers:** the game has D3D statically linked and writes GPU registers directly. Xenia traps those writes with a fault handler that decodes JIT-emitted instructions; with compiled C++ the store macros (`PPC_STORE_U32` etc.) should range-check the `0x7Fxxxxxx` region and call the MMIO handler instead.
+- **Indirect calls:** `PPC_LOOKUP_FUNC` stores its table inside guest memory after the image; under Xenia's memory map that region is not ours, so the table moves to host memory.
