@@ -1,5 +1,5 @@
 diff --git a/XenonRecomp/recompiler.cpp b/XenonRecomp/recompiler.cpp
-index fa91527..df194ff 100644
+index fa91527..f49221c 100644
 --- a/XenonRecomp/recompiler.cpp
 +++ b/XenonRecomp/recompiler.cpp
 @@ -242,7 +242,14 @@ void Recompiler::Analyse()
@@ -42,7 +42,7 @@ index fa91527..df194ff 100644
 +        break;
 +
 +    case PPC_INST_MULHDU:
-+        println("\t{}.u64 = uint64_t((unsigned __int128({}.u64) * (unsigned __int128)({}.u64)) >> 64);", r(insn.operands[0]), r(insn.operands[1]), r(insn.operands[2]));
++        println("\t{}.u64 = uint64_t(((unsigned __int128)({}.u64) * (unsigned __int128)({}.u64)) >> 64);", r(insn.operands[0]), r(insn.operands[1]), r(insn.operands[2]));
 +        break;
 +
 +    case PPC_INST_VSEL128:
