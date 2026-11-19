@@ -143,3 +143,7 @@ Design: `docs/vwf-design.md`; exact instructions: `docs/vwf-patch-instructions.m
 - **Furigana** is drawn in a small font above kanji (じらいあ over 自来也, たびやくしゃ over 旅役者), including on the name plate. The script therefore carries ruby markup, and each line reserves vertical space for it. English needs no ruby, so that space is available.
 - **Coloured keywords**: 旅役者 and its furigana are green, so the script has inline colour codes that must survive translation.
 - Japanese text uses full-width spaces as pauses instead of punctuation.
+
+## Runtime options checked (2026-11-19)
+- **ReXGlue SDK** v0.11.0 (2026-11-14, very active): macOS only through MoltenVK, with open bugs that matter here (#563 black window on macOS, #533 strip draws dropped on Metal, #539 slow translated shaders on Apple GPUs). Not flawless on a Mac today.
+- **XeniOS / xenia-edge** has a native Metal backend and an arm64 build, and it runs this game today (opening dialogue confirmed). Its kernel, xam, GPU and audio layers are the strongest candidate to sit under the recompiled code. Not yet examined: how separable those layers are from its JIT.
