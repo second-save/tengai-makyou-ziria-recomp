@@ -1,0 +1,16 @@
+# Game data is not part of this repository: supply your own copy.
+Tengai Makyou Ziria - Haruka naru Jipang/
+build/
+# Ghidra projects and logs
+*.gpr
+*.rep/
+*.lock
+*.lock~
+ghidra_work/
+# Third-party reference code (igb-blender parser), not ours to redistribute
+tools/igbparse_reference.py
+.DS_Store
+__pycache__/
+*.pyc
+.agents/
+.claude/
