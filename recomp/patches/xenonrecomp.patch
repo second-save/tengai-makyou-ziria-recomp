@@ -1,5 +1,5 @@
 diff --git a/XenonRecomp/recompiler.cpp b/XenonRecomp/recompiler.cpp
-index fa91527..f49221c 100644
+index fa91527..0267861 100644
 --- a/XenonRecomp/recompiler.cpp
 +++ b/XenonRecomp/recompiler.cpp
 @@ -242,7 +242,14 @@ void Recompiler::Analyse()
@@ -17,10 +17,49 @@ index fa91527..f49221c 100644
                  image.symbols.emplace(fmt::format("sub_{:X}", fn.base), fn.base, fn.size, Symbol_Function);
  
                  base += fn.size;
-@@ -668,6 +675,42 @@ bool Recompiler::Recompile(
-         println("\tif ({}.u32 != 0 && !{}.eq) goto loc_{:X};", ctr(), cr(insn.operands[0] / 4), insn.operands[1]);
+@@ -416,7 +423,8 @@ bool Recompiler::Recompile(
+             }
+             else
+             {
+-                println("\tif ({}{}.{}) goto loc_{:X};", not_ ? "!" : "", cr(insn.operands[0]), cond, insn.operands[1]);
++                // Backward branch = loop: give the host scheduler a chance to preempt.
++                println("\tif ({}{}.{}) {{ {}goto loc_{:X}; }}", not_ ? "!" : "", cr(insn.operands[0]), cond, insn.operands[1] <= base ? "PPC_SAFEPOINT(); " : "", insn.operands[1]);
+             }
+         };
+ 
+@@ -602,6 +610,8 @@ bool Recompiler::Recompile(
+         }
+         else
+         {
++            if (insn.operands[0] <= base)
++                println("\tPPC_SAFEPOINT();");
+             println("\tgoto loc_{:X};", insn.operands[0]);
+         }
+         break;
+@@ -649,7 +659,7 @@ bool Recompiler::Recompile(
+ 
+     case PPC_INST_BDZ:
+         println("\t--{}.u64;", ctr());
+-        println("\tif ({}.u32 == 0) goto loc_{:X};", ctr(), insn.operands[0]);
++        println("\tif ({}.u32 == 0) {{ {}goto loc_{:X}; }}", ctr(), insn.operands[0] <= base ? "PPC_SAFEPOINT(); " : "", insn.operands[0]);
          break;
  
+     case PPC_INST_BDZLR:
+@@ -659,13 +669,49 @@ bool Recompiler::Recompile(
+ 
+     case PPC_INST_BDNZ:
+         println("\t--{}.u64;", ctr());
+-        println("\tif ({}.u32 != 0) goto loc_{:X};", ctr(), insn.operands[0]);
++        println("\tif ({}.u32 != 0) {{ {}goto loc_{:X}; }}", ctr(), insn.operands[0] <= base ? "PPC_SAFEPOINT(); " : "", insn.operands[0]);
+         break;
+ 
+     case PPC_INST_BDNZF:
+         // NOTE: assuming eq here as a shortcut because all the instructions in the game do that
+         println("\t--{}.u64;", ctr());
+-        println("\tif ({}.u32 != 0 && !{}.eq) goto loc_{:X};", ctr(), cr(insn.operands[0] / 4), insn.operands[1]);
++        println("\tif ({}.u32 != 0 && !{}.eq) {{ {}goto loc_{:X}; }}", ctr(), cr(insn.operands[0] / 4), insn.operands[1] <= base ? "PPC_SAFEPOINT(); " : "", insn.operands[1]);
++        break;
++
 +    case PPC_INST_BSO:
 +        printConditionalBranch(false, "so");
 +        break;
@@ -55,12 +94,10 @@ index fa91527..f49221c 100644
 +        printSetFlushMode(true);
 +        for (size_t i = 0; i < 4; i++)
 +            println("\t{{ float f = {}.f32[{}] * {}.0f; {}.u32[{}] = !(f > 0.0f) ? 0 : f >= 4294967296.0f ? UINT32_MAX : uint32_t(f); }}", v(insn.operands[1]), i, 1ull << insn.operands[2], v(insn.operands[0]), i);
-+        break;
-+
-     case PPC_INST_BEQ:
-         printConditionalBranch(false, "eq");
          break;
-@@ -1769,6 +1812,7 @@ bool Recompiler::Recompile(
+ 
+     case PPC_INST_BEQ:
+@@ -1769,6 +1815,7 @@ bool Recompiler::Recompile(
          println("\tsimde_mm_store_si128((simde__m128i*){}.u8, simde_mm_and_si128(simde_mm_load_si128((simde__m128i*){}.u8), simde_mm_load_si128((simde__m128i*){}.u8)));", v(insn.operands[0]), v(insn.operands[1]), v(insn.operands[2]));
          break;
  
@@ -68,3 +105,19 @@ index fa91527..f49221c 100644
      case PPC_INST_VANDC128:
          println("\tsimde_mm_store_si128((simde__m128i*){}.u8, simde_mm_andnot_si128(simde_mm_load_si128((simde__m128i*){}.u8), simde_mm_load_si128((simde__m128i*){}.u8)));", v(insn.operands[0]), v(insn.operands[2]), v(insn.operands[1]));
          break;
+diff --git a/XenonUtils/ppc_context.h b/XenonUtils/ppc_context.h
+index 31a86cd..86a5f12 100644
+--- a/XenonUtils/ppc_context.h
++++ b/XenonUtils/ppc_context.h
+@@ -101,6 +101,11 @@
+ #define PPC_MM_STORE_U64(x, y)  PPC_STORE_U64(x, y)
+ #endif
+ 
++// Emitted on every backward branch. A cooperative host scheduler defines it to poll its preempt flag.
++#ifndef PPC_SAFEPOINT
++#define PPC_SAFEPOINT()
++#endif
++
+ #ifndef PPC_CALL_FUNC
+ #define PPC_CALL_FUNC(x) x(ctx, base)
+ #endif
