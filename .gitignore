@@ -16,3 +16,6 @@ __pycache__/
 .claude/
 # Reference emulator (third-party binary)
 tools/XeniOS.app/
+# Generated from the game executable: never commit
+recomp/ppc/
+thirdparty/XenonRecomp/build*

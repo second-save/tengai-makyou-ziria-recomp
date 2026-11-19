@@ -47,10 +47,12 @@
 - **To get a viewable image:** either (a) use the Alchemy SDK "Finalizer" tool (the community's standard IGB texture extractor), or (b) write a dedicated parser for the old `@CNSigb` object-graph format. Reference implementation (new format only): `github.com/KaikoClanworth1/igb-blender` (`igb_format/igb_reader.py`).
 
 ## Font pipeline (found — text-draw routine located)
-Address mapping: code references **XEX absolute addresses** (`0x82xxxxxx`), while Ghidra loaded the PE at `0x400000`. So Ghidra's data xrefs don't resolve; use the file↔XEX map below (from PE section table + `default.idc`):
-- `.rdata`: XEX `0x82000400` ↔ file `0x400`
-- `.text`:  XEX `0x82150000` ↔ file `0x149a00`
-- `.data`:  XEX `0x826c0000` ↔ file `0x6ac000`
+**Address mapping (corrected 2026-11-19):** `default.exe` is a **flat memory image**: file offset = address - `0x82000000` for every section. The PE header's raw pointers (e.g. `.text` raw `0x149a00`) are leftovers from the original link and must not be used. Proof: the XEX entry point `0x824BB818` is an `mflr r12` prologue at file `0x4BB818`, and 246 of 250 sampled `.pdata` entries hit a prologue with this mapping (about 10% with the PE raw pointers).
+
+Consequences for everything below in this file and in `docs/vwf-*.md`:
+- Ghidra loaded the file as a PE using the raw pointers, so a Ghidra `.text` address `G` is really XEX address `G - 0x400000 + 0x82000000 - 0x6600`. The "Ghidra 0x5cbb08 = XEX 0x825cbb08" style labels are wrong.
+- The `.data` mapping used for the VWF tables (file `0x6ac000` = XEX `0x826c0000`) is wrong by 0x14000. **The VWF patch in `build/` very likely reads its width table from the wrong place and is broken.** It was never run. It will be redone as a host-side hook in the recomp, so it is not being fixed.
+- Function and data addresses quoted in the font sections need re-deriving before use.
 
 ### Font loader — `FUN_006c4580` (Ghidra `0x6c4580`)
 - Loads `font_DDS.cns` (via `FUN_005700f0`), then reads glyph entries into two global arrays:
@@ -105,10 +107,10 @@ Design: `docs/vwf-design.md`; exact instructions: `docs/vwf-patch-instructions.m
 - **Mac reference emulator:** XeniOS (xenios-jp/XeniOS, based on xenia-edge, Metal, Apple Silicon) v2.3.3 — downloaded, signature checked (notarized Developer ID), **not yet run**. Alternative: macXenos 1.0.2 (canary-based, so may still have the battle softlock).
 - **ReXGlue on macOS:** official docs list only Windows (D3D12) and Linux (Vulkan), x64. Third-party ReXGlue projects ship macOS arm64 builds through MoltenVK (Project8Recomp), and one fork claims Metal (LibertyRecomp). Not verified by building.
 
-## Battle softlock, second look (2026-11-19)
-- `0x82646A88` is **not a timer**. Disassembly shows zlib `deflate` internals (the `0x106` = 262 `MIN_LOOKAHEAD` constant, hash-chain inserts at `0x82646ba8`, i.e. `deflate_stored` / `deflate_fast`). So the game compresses data on the logic thread during battle, and on Canary that thread never gets out.
-- The xenia-edge build where battles started working (d39b10a, 2026-08-19) sits at the end of a run of **CPU accuracy commits** (PPC NaN/denormal/FPSCR semantics, vector permutes, lwarx/stwcx, context promotion), with no kernel change that obviously matches. Working hypothesis: the softlock was a CPU translation bug, not a missing kernel signal. Not bisected.
-- Consequence for the recomp: instruction-level correctness of the recompiler (FP rounding, NaN handling, VMX) is a real risk for this game. Battles are the first place to test it.
+## Battle softlock, second look (2026-11-19, corrected)
+- `0x82646A88` **is a frame-pacing timer**, as the Xenia report said: it calls QueryPerformanceFrequency (`0x824B9198`) once, caches freq/60 and freq/1000, then on each call reads QueryPerformanceCounter (`0x824B91D0`), computes the milliseconds left until the next 1/60 s boundary and calls Sleep(ms + 1) (`0x824B9190`).
+- An earlier version of this note called it zlib `deflate` and blamed CPU accuracy. That was wrong: it was disassembled 0x6600 bytes away from the real function because of the address-mapping mistake described below.
+- Why Canary hangs there and xenia-edge >= d39b10a does not is **unknown**. Edge has its own guest thread scheduler; timing or scheduling is the more likely area. Not bisected.
 
 ## Reference run in XeniOS (2026-11-19)
 - XeniOS 2.3.3 (xenia-edge based, Metal, arm64 JIT), kept at `tools/XeniOS.app` (git-ignored). Launch: `tools/XeniOS.app/Contents/MacOS/XeniOS "<game dir>/default.xex" --volume=0 --log_file=build/xenios.log`. It has no `--help` and no `--mute`; `--apu=nop` exists but is untested. SIGTERM does not stop it; use `kill -9`.
@@ -116,3 +118,13 @@ Design: `docs/vwf-design.md`; exact instructions: `docs/vwf-patch-instructions.m
 - **Import list:** `docs/imports.txt` (from the emulator log): **142 xboxkrnl + 38 xam** entries with names and thunk addresses. Xenia lacks only `VdInitializeEDRAM` and `XeKeysConsoleSignatureVerification`, and the game runs without them. This is the full to-do list for the recomp's kernel layer.
 - **Threads at boot:** main thread (entry `0x824BB818`), plus threads at `0x822E2B68`, `0x82658510` (×2), `0x82646B30` (created suspended).
 - **Files touched at boot:** `D:\data\data0.afs` (22 opens), `D:\drivers.ini`, `cache:\font_dds.cns` (the game copies the font to the cache partition), `\Device\Harddisk0\Cache0`.
+
+## Phase 1: CPU recompilation (2026-11-19)
+- XenonRecomp (hedge-dev, commit ddd128b) added as a submodule in `thirdparty/XenonRecomp`, built natively on arm64 macOS. Local changes are kept in `recomp/patches/xenonrecomp.patch` (apply with `git -C thirdparty/XenonRecomp apply ../../recomp/patches/xenonrecomp.patch`):
+  - new instructions: `bso`, `bns`, `bsolr`, `bnslr`, `mulhd`, `mulhdu`, `vsel128`, `vandc`, `vctuxs` (832 uses in this game, mostly `bso` after float compares, i.e. NaN checks);
+  - a guard that reports a zero-sized function instead of looping forever, and an `XR_TRACE` env var that prints each address being analysed.
+- Config: `recomp/config/ziria.toml`. Register save/restore helpers: `__savegprlr_14` `0x8268D470`, `__restgprlr_14` `0x8268D4C0`, `__savefpr_14` `0x8268DF80`, `__restfpr_14` `0x8268DFCC`, `__savevmx_14` `0x8268FA00`, `__restvmx_14` `0x8268FC98`, `__savevmx_64` `0x8268FA94`, `__restvmx_64` `0x8268FD2C`.
+- XenonAnalyse finds 711 jump tables (`recomp/config/ziria_switch_tables.toml`). 77 of them sit in functions that have no `.pdata` entry and get cut short; `recomp/tools/fix_switch_functions.py` derives manual boundaries for them (62 ranges after merging) from the recompiler log.
+- **Result: the whole executable translates to C++ with zero errors and zero unknown instructions** (29,430 functions, 120 source files, 94 MB, about 2 s). Output goes to `recomp/ppc/` and is git-ignored: it is derived from the game and must never be committed.
+- Not done yet: compiling that C++, `setjmp`/`longjmp` addresses, and checking the function count (Ghidra saw 12,207 and `.pdata` lists 13,647, so many of the 29,430 are small fragments the analyser split off).
+- Wrong addresses in the config make XenonRecomp hang or mis-split silently. macOS has no `timeout`; run it under `perl -e 'alarm 120; exec @ARGV' ...`.
