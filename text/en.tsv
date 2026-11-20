@@ -4553,3 +4553,344 @@ a4381ccd3acc48ab	{0701}Did you have{n}a good rest?{n}We look forward to your nex
 45818f7388c2f0ba	{050101004501}{0701}They say the Fire Heroes{n}ran the Daimon Cult out of Chiba.{n}Maybe I'll get some decent guests now.{050101000000}{w}{p}
 903978c03aa51af3	{050100004501}{0701}Thank you, Master Jiraiya.{n}Thanks to you, I made it back{n}alive from Gokumon Island.{050100000000}{w}{p}
 3b73c41556068141	{050101004501}{0701}Master Jiraiya,{n}I'm from Kumogiri's hideout.{050101000000}{w}{p}{050101004501}{0701}The Shogun and Grand Councilor Yoshiyasu{n}can't go back to Edo, so we took{n}'em over Kamakura way, in Sagami.{050101000000}{w}{p}{050101004501}{0701}Well, for all that,{n}he's still the Shogun of Jipang.{n}Can't just leave him in the lurch.{050101000000}{w}{p}
+09df3ea5403b57c9	{050102004501}{0701}The four towns in Musashi that resisted{n}the Daimon Cult, Maebashi, Oshi, Kawagoe{n}and Iwatsuki, were all attacked, they say!{050102000000}{w}{p}{050102004501}{0701}And in that attack, I hear{n}they used mechanical soldiers{n}built in the town of Kururi, you know.{050102000000}{w}{p}
+5be8d09264990b6c	{050103004501}{0701}Master Jiraiya,{n}I'm from Kumogiri's hideout.{050103000000}{w}{p}{050103004501}{0701}Hoteimaru headed off east{n}the moment he reached Chiba Village.{n}Surely he didn't go to Kururi Castle alone...{050103000000}{w}{p}
+f8aa6272fe958545	{050103004501}{0701}No matter how often you fall, you get up...{n}That's the Fire Hero for you!{n}Keep at it with that unbreakable spirit!{050103000000}{w}{p}
+4603ba3abeabe569	{0701}Welcome!{n}This here's the weapon shop.{n}It ain't safe to walk around unarmed!{w}{p}{0701}How about some weapons and armor?
+24acd70055625e39	{0701}You really sure about that?{n}Skimp on weapons and armor{n}and you'll get hurt, you know...
+0ef3ec2ea7100e77	{0701}Thank you for your purchase!{n}Whenever you need anything,{n}come on by!
+03e5100e79eb75bc	{050101004601}{0701}So many folks fled Gokumon Island{n}and came here, business is booming!{n}They all pay in gold nuggets, too!{050101000000}{w}{p}
+03b86e92a6af9574	{050101004501}{0701}Nobody's escaping Gokumon Island anymore,{n}so the Gokumon Island boom is over.{n}I'm sooo booored!{050101000000}{w}{p}
+edf0549d81cf03ca	{0701}Welcome, welcome!{n}This is the item shop, if you please.{050100000100}{w}{p}{0701}Will you be buying something today?{050100000100}
+0482f4bcb84a462b	{0701}Items have a way of running out{n}just when you need them most.{n}Better buy a few spares.{050100000100}
+984ade5d41a8051f	{0701}Thank you{n}as always!{050100000100}
+0b40543084ff11d5	{0701}Welcome!{n}This is the general store.{050100000100}{w}{p}{0701}We've just got some new footwear in.{n}What do you say, honored customer?{050100000100}
+605225050add435b	{0701}I see...{n}Please do come again.{050100000100}
+50ee35f827864ebe	{0701}Thank you as always.{n}Please do come again.{050100000100}
+04ee0778bd3d57dc	{050101004501}{0701}Check on the things you've stored{n}every now and then, won't you?{n}You might find something you forgot.{050101000000}{w}{p}
+8fa561f1449ea0f6	Shusaku
+33f5585908a1736a	{050100004501}{0701}This is the dojo{n}of the master swordsman Chiba Shusaku.{n}Did you come to learn the sword, too?{050100000000}{w}{p}{050100004501}{0701}Then you should speak{n}to the master in the back.{n}He'll teach the sword to anyone, you know.{050100000000}{w}{p}
+dc82033100b72738	{050101004501}{0701}To fight the Daimon Cult,{n}I knocked at Master Chiba's gate,{n}but it is harder going than I hoped.{050101000000}{w}{p}
+8fcf4a2c4707d329	{050102004501}{0701}Finish training, and Master Chiba{n}gives you a "Full Mastery" certificate.{n}With that, any lord'll take you on!{050102000000}{w}{p}
+fce25b4a4c5c93b3	{050103004501}{0701}To fight the Daimon Cult, Master Chiba{n}teaches even us villagers the sword.{n}We're truly grateful...{050103000000}{w}{p}
+69c925ed793a28d8	{0866850d14001600bc01}{050514001200}{07100500}{070b5000}The "{0301}Shusaku Slash{03ff}"{n}{07100f00}{070b7800}draws a foe into single combat,{n}{07100f00}{070b8200}a killing sword where both trade cuts.{w}{p}
+23c3f846b7629bd8	{0866860d14001600db01}{050514001200}{070b6e00}Unless your guard is firm,{n}{07101400}{070b6400}you may lose the exchange of cuts...{n}{07101e00}{070b7800}So use it with care, mind you.{w}{p}
+6ce064c072692740	{0866890d140016005d01}{050514001200}{070b6400}I had heard the rumors...{n}{07101900}{070ba000}So you are the Fire Heroes!{w}{p}
+c5b615d3d6002436	{08668a0d140016007702}{050514001200}{070bb400}That my sword should be of use{n}{07100500}{070b6e00}in your fight against the Daimon Cult...{n}{07101400}{070bfa00}I, Chiba Shusaku, could ask no greater joy.{w}{p}
+c92c2e75e347a053	{08668b0d140016006402}{050514001200}{070bbe00}The day Jipang is delivered{n}{070bf000}from the Daimon Cult's menace,{n}{07100500}{070b6400}I shall await with bated breath.{w}{p}
+57fd514894445a58	{08667d0d140016003001}{050514001200}{070b8200}I am Chiba Shusaku,{n}{07101900}{070b6e00}master of this dojo.{w}{p}
+f7ccf1b0a59a2f4c	{08667e0d140016002a02}{050514001200}{070b8200}Of late, a sinister band{n}{070b8c00}called the Daimon Cult walks the land,{n}{050314001200}{07102800}{050314001600}{070bb400}and every man must protect himself.{w}{p}
+8358301e1598499d	{08667f0d140016008802}{050514001200}{070c32000200}I{070c19000100} {070c8c000e00}would teach the sword to all I can,{n}{07101400}{070b9600}a defense against the Daimon Cult's evil.{n}{070c46000700}With that wish{070c23000100}, {070c54000800}I opened this dojo.{w}{p}
+8e97aead2c315643	{0866800d14001800e100}{050514000100}{070c1b000300}Well{070c30000100}? {070c82000d00}Will you not learn the sword as well?
+8fa0cb545eea1840	{0866810d140016009f02}{050514001200}{070b4800}I see...{n}{050314001200}{07102800}{050314001600}{051060004c17}{070bfa00}But in the end, your own sword saves you.{n}{050314001200}{07103200}{050314001600}{05105f006417}{070c40000800}Fail to hone it{070c23000100}, {070c54000600}and you will die.{w}{p}
+37dafea6144bf094	{0866820d0a0016001502}{05050a001200}{070c0f000200}Hm{070c19000100}, {070c1e000400}very well.{n}{05030a001200}{07104600}{05030a001600}{070c14000200}Then{070c28000100} {070c5a000400}I myself{070c05000100} {070c2d000700}shall be your opponent.{n}{05030a001200}{07103200}{05030a001600}{070c14000200}Now{070c0a000100}, {05105e00a01d}{070c0a000100}come{05105d00d81d}{070c28000400} at me!{w}{p}
+5bcf50b8dbe14f5a	{0866830d0a0016001c02}{05050a001200}{07100500}{070b4600}You still have far to go.{n}{05030a001200}{07105000}{05030a001600}{070b7800}I will train you any time you like.{n}{05030a001200}{07103200}{051062008822}{05030a001600}{070b7800}Come again whenever you wish.{w}{p}
+48c68c914483e92d	{0866840d0a0018005902}{05050a000100}{070b2d00}Splendid!{n}{07101e00}{070c54000800}With such skill{070c1e000100}, {070c64000700}you earn Full Mastery.{n}{07102800}{070bb400}Accept my "{0301}Shusaku Slash{03ff}"!{w}{p}
+b2841864545e9685	{0702}{0709}{0844}{08700400}{05106300d42a}{05011e005001}{05031e000d00}Jiraiya{n}mastered "{0301}Shusaku Slash{03ff}"{05105c00302b}!!{0871}{0845}{05011e003001}{05031e001200}{w}{p}
+db9b66d01a1366d0	{0866850d0a001600bc01}{05050a001200}{07100500}{070b5000}The "{0301}Shusaku Slash{03ff}"{n}{07100f00}{070b7800}draws a foe into single combat,{n}{07100f00}{070b8200}a killing sword where both trade cuts.{w}{p}
+9976751af1eca596	{0866860d0a001600db01}{05050a001200}{070b6e00}Unless your guard is firm,{n}{07101400}{070b6400}you may lose the exchange of cuts...{n}{05030a001200}{07101e00}{05106100f02a}{05030a001600}{070b7800}So use it with care, mind you.{w}{p}
+554804dc5bf62449	{050100004501}{0701}Gokumon Island used to be deserted, but{n}once the Daimon Cult's Suiomaru found gold,{n}they started turning it into a mine.{050100000000}{w}{p}{050100004501}{0701}Suiomaru shipped off anyone{n}who stood up to the Daimon Cult{n}and put them to forced labor!{050100000000}{w}{p}
+2ec8a70f7529c21f	{050100004501}{0701}Once Suiomaru went back to Kururi,{n}some fella called Mutekio{n}became the warden of Gokumon Island.{050100000000}{w}{p}{050100004501}{0701}Seems he was a newcomer, and to boost{n}Gokumon Island's mine output, they say{n}he drove the prisoners mighty hard.{050100000000}{w}{p}
+2906fdda5d3ba956	{050100004501}{0701}In Chiba Province lies{n}the place where Masakado was slain.{n}That's Yabushirazu, my boy.{050100000000}{w}{p}{050100004501}{0701}Ever since Masakado fell,{n}it's grown bigger and bigger,{n}till now no one can go near it.{050100000000}{w}{p}
+ccd65e9179f2656f	{050101004501}{0701}Ever since Yabushirazu started spreading,{n}Chiba's done nothing but decline.{n}No getting through to Musashi now, dearie.{050101000000}{w}{p}
+de63af37c8f2919e	{050100004501}{0701}Woof! Woof woof!{n}Woof! Woof woof!{050100000000}{w}{p}
+6ff6d9a9f60d0d72	{050100004501}{0701}Grrrrrr! Woof!!{n}Grrrrrr!!{050100000000}{w}{p}
+5d3cd9b2c181d42c	{050101004601}{0701}Master Jiraiya,{n}I'm from Kumogiri's hideout.{n}I'm so glad you're safe...{050101000000}{w}{p}{050101004501}{0701}Let me tell you how things stand in Musashi.{n}The walls around Edo and Musashi's{n}four castles are still shut, but...{050101000000}{w}{p}{050101004501}{0701}For some reason, the gate to Maebashi opened.{n}It looks like the only way to Edo{n}is through Maebashi, to the north.{050101000000}{w}{p}
+a2065fd17b68b1f0	{050100004501}{0701}This is Yahata Village.{n}It was once the crossroads{n}linking Musashi and Chiba...{050100000000}{w}{p}{050100004501}{0701}But now it's been completely{n}swallowed up by Yabushirazu.{050100000000}{w}{p}{050100004501}{0701}Hm?{n}What's Yabushirazu, you ask?{n}It's the huge wood right out back, my boy.{050100000000}{w}{p}
+aaa9f51d0fc2793a	{050100004601}{0701}Yabushirazu is rumbling!!{n}What's happening?{n}I've never seen the like!!{050100000000}{w}{p}
+53162701aa2cc11a	{050101004501}{0701}We are the keepers of Yabushirazu.{n}They say the remains of Lord Masakado{n}lie sleeping in Yabushirazu.{050101000000}{w}{p}{050101004501}{0701}...Well, to be precise,{n}he's held fast by the{n}"{0301}Eight-Gate Torii Seal{03ff}", dearie.{050101000000}{w}{p}
+d97714f5d71a446f	{050101004601}{0701}Oh!! How terrible!!{n}The seal on Yabushirazu, the{n}"{0301}Eight-Gate Torii Seal{03ff}", is broken!{050101000000}{w}{p}{050101004601}{0701}Lord Masakado will rise again!{n}The king of Jipang is coming back!{n}Ruin is coming to Jipang!{050101000000}{w}{p}
+743865518fb77d80	Master Carpenter
+277fa5fb234a8d35	{050100004601}{0701}Welcome to Sukayu Hot Springs!{n}One soak in the springs and{n}your travel weariness is gone!{050100000000}{w}{p}
+167fdd7ecd76f369	{050101004501}{0701}I wanna get to Mutsu Province,{n}but the bridge is broken, can't cross...{n}Maybe I'll go hit the hot spring inn.{050101000000}{w}{p}
+69880bc85beaf37b	{050102004501}{0701}Head east from here and there's{n}the White Hawk Shrine. Past that{n}is a big cave called Jasen Cave.{050102000000}{w}{p}{050102004501}{0701}But you'd best stay away for now.{n}Word is a giant centipede{n}has moved into Jasen Cave.{050102000000}{w}{p}
+11f02afa187d662c	{050102004501}{0701}Ya hear?{n}They say over in Mutsu Province{n}the Daimon Cult's all the rage.{050102000000}{w}{p}{050102004501}{0701}Heard they put up Daimon churches{n}in Hirosaki and Tsuchizaki.{050102000000}{w}{p}
+c7f8cdec0919e1db	{050102004501}{0701}Is it true the Daimon Cult{n}is scheming to bring{n}Masakado back...?{050102000000}{w}{p}{050102004501}{0701}If that thing comes back,{n}Jipang's done for!{n}What're we s'posed to do?!{050102000000}{w}{p}
+57dd852a02b9d1d9	{050103004601}{0701}Hey, you seen her?{n}The hostess at the hot spring inn?{n}She's a real knockout!{050103000100}{w}{p}
+6b4875384a64cca1	{050103004701}{0701}The hostess at the hot spring inn{n}up and quit all of a sudden.{n}Aww... where'd she go?{050103000100}{w}{p}
+54f2224433f30c57	{050104004601}{0701}For a soak, the inn on the left.{n}For fun, the game hall on the right.{n}Enjoy Sukayu Hot Springs to the full!{050104000000}{w}{p}
+43dee051405e3bd7	{05010b004501}{0701}Cross this bridge and you're in Mutsu,{n}but a great big monster of a centipede{n}went and smashed the bridge!{05010b000000}{w}{p}{05010b004501}{0701}We're gettin' it fixed now.{n}Till the bridge is done,{n}nobody's gettin' to Mutsu Province!{05010b000000}{w}{p}
+9458930efaef1689	{05010b004501}{0701}The bridge is all fixed!{n}Cross it and you're in Mutsu Province!{05010b000000}{w}{p}{05010b004501}{0701}Word is the Daimon Cult's{n}runnin' wild in Mutsu too.{n}Watch yourself out there.{05010b000000}{w}{p}
+efda7cbd0c48c607	{05010b004501}{0701}Cross this bridge and you're in Mutsu,{n}the northernmost province of Jipang.{05010b000000}{w}{p}
+c6f136e40ced84ca	{0701}No! No way!{n}{07102800}The bridge is under repair!{n}You can't get through to Mutsu Province!{05010a000000}{w}{p}
+31f67a9a5f759362	Hostess
+de925d5fa4bf72e7	{050100004501}{0701}Welcome!{n}This is the desk for day bathing.{n}Won't you have a nice long soak?{050100000000}{w}{p}{050100004501}{0701}The bath fee is 10 ryo.{n}How about it?{050100000000}
+7b3e344d4ea4b0f2	{050100004501}{0701}I see...{n}The water's lovely, though.{050100000000}{w}{p}
+b980bfd40a5f1173	{08500d00}{0701}Jiraiya{n}paid 10 ryo!{w}{p}
+00c5b38c2d51adcc	{050100004501}{0701}How was the water?{n}Please come again{n}any time.{050100000000}{w}{p}
+cf558290aa8ac501	{050100004501}You don't have enough money...{050100000000}{w}{p}
+a8b5b652405c1041	{050101004501}{0701}If you'd like a bath, please sign in{n}at the desk by the entrance.{n}If you're staying the night, go upstairs.{050101000000}{w}{p}
+70800cf148c1cd6c	{050102004601}{0701}Ahh, what a lovely bath.{n}Nothing beats a hot spring, you know.{050102000000}{w}{p}
+a39a1feb2b41c96a	{086672060a0045013a01}{05050a000000}{070b5000}You must be Master Jiraiya...{n}{07102300}{070b3c00}From Orochimaru,{n}{070b4600}I have a letter for you.{w}{p}
+4c58259c122dfdc4	{086673061e001d002b00}{05051e000600}A letter...?{w}{p}
+983a214312db1050	{086674060a0045019b00}{05050a000000}{070b1e00}Here it is.{n}{07101e00}{070b3200}Please, take it.{w}{p}
+9a75a2e43b52fe9e	{086675060a0045016501}{05050a000000}{070b1400}Oh my,{n}{07101900}{070b6400}your bag is full, isn't it?{n}{07102800}{070b6400}I can't give you the letter like this.{w}{p}
+f56283bf66ccb8be	{086676060a004501fe01}{05050a000000}{070b5a00}Please go sort out your things.{n}{07103200}{070b6400}I'll hold on to the letter until then.{n}{07103200}{070b7800}Be sure to come back for it, won't you?{w}{p}
+816ced6678450e74	{0702}{0709}{0844}{08700100}{05011e003f00}Jiraiya{n}received "{0303}Orochimaru's Letter 3{03ff}"!{05106200dc22}{0871}{0845}{w}{p}
+76d2fb7ba7a95173	{0702}{0709}{0844}{08700100}{05011e003f00}Tsunade{n}received "{0303}Orochimaru's Letter 3{03ff}"!{05106100dc22}{0871}{0845}{w}{p}
+8f4f26d73517b99b	{086678061e001d005e01}{05051e001100}{070b4600}Another letter...?{n}{05031e000600}{05011e001701}{07105000}{05031e002800}{070b4600}So what happened to Orochimaru?{n}{07102800}{070b1400}Miss?{w}{p}
+1ccfee1aaa0d3878	{086679060a0045019601}{05050a000000}{070c0a000200}Oh{070c28000100}, {070c32000500}um...{n}{07100a00}{070b5000}He asked me to give you this letter,{n}{07101400}{070c50000c00}and he's already set off{070c0a000300}...{070c0a000200}though.{w}{p}
+0056c008ca2e2f8f	{08667a061e0028005500}{05051e001100}Hmm...{w}{p}
+9b807b56ed1ef5bb	{08667b061f0018005801}{05051f000100}{070b7800}Hey, hey, I'm Tsunade, ya know.{n}{05031f000100}{07100f00}{05031f001800}{05011f000801}{070b4600}Isn't there a letter for me?{n}{05031f000100}{07101400}{05031f001800}{070b1e00}Hey{05031f000100}!{05011f001701}{w}{p}
+5640aeb645c3ed98	{08607c06}{0846}{070c0a000200}Oh{070c28000100}, {051055002c23}{070c1e000500}no...{n}{07100a00}{070b5a00}I wasn't given anything else, I'm afraid.{n}{051054006023}{07101400}{070b3c00}Ohohoho...{051053009423}{0847}{w}{p}
+dfc443301d2487a5	{08667d061f002b003301}{05051f000800}{070b2800}Really?{n}{07104100}{05011f006c00}{05031f001f00}{070b4600}You're jealous, aren't ya?{n}{05105200c823}{070b4600}So you went and hid it, right?{w}{p}
+e813464ad6b1c205	{08607e06}{0846}{070b5a00}Why, I'd never...{051050009423}{0847}{w}{p}
+d6372e62e3f7ad11	{08667f061e001600b900}{05051e001200}{070b1e00}Forget it.{n}{07101400}{07102d00}{05011e003a00}{070b3c00}Let's go, Tsunade...{w}{p}
+a58e126e23ea5793	{086680061f001f007301}{05051f000800}{070b4600}How come you get one,{n}{07100a00}{05011f00e500}{070b4600}and Tsunade doesn't?!{n}{05106300dc21}{07102800}{070b7800}Hey, wait up, Jiraiyaaa!{w}{p}
+bbe00afdcb2db93b	{08608106}{0846}{070b3c00}Phew...{07102800}{051051009423}{0847}{w}{p}
+911aa3e32d18c825	{086677060a0045013e01}{05050a000000}{070b3200}From Orochimaru,{n}{070b4b00}I have a letter for you.{n}{07103200}{070b5000}Please, take it.{w}{p}
+470312c2d5c41413	Proprietor
+f586bdc28a3374a0	{050100004501}{0701}Welcome!{n}Lodging at Sukayu Hot Springs is here.{n}It's 15 ryo a night, if you please.{050100000000}{w}{p}{050100004501}{0701}Will you be staying with us?{050100000000}
+cc4ae0cf667b7c32	{050100004501}{0701}If you'd only like a bath,{n}please speak to the day-bathing{n}desk downstairs.{050100000000}
+d30680dc4469eb60	{050100004501}{0701}Thank you for staying with us.{n}Take care{n}on your way.{050100000000}
+6957af137ca2c958	{050101004501}{0701}Think I'll go for another soak.{n}Soaking again and again{n}does wonders for my neuralgia, dearie...{050101000000}{w}{p}
+745a2665ea59d8e7	{050102004501}{0701}Think I'll pop downstairs again.{n}Ogling the hostess again and again{n}is my secret to staying young, my boy...{050102000000}{w}{p}
+1b08f1616b9fe6d8	{050102004701}{0701}Ahh,{n}the hostess has gone away.{n}My fountain of youth, gone!{050102000000}{w}{p}
+2054da42bb7ea488	{050103004501}{0701}Well now,{n}think I'll pop over to the game hall.{050103000000}{w}{p}{050103004501}{0701}I'm this close to winning{n}the "{0303}Dark Invitation{03ff}", my boy.{050103000000}{w}{p}
+85feddfdb057d03c	{050104004701}{0701}Until the bridge is fixed,{n}there's nothing to be done...{050104000000}{w}{p}
+8e204ff259f8c3ca	{050105004501}{0701}At Mount Osore in Mutsu Province{n}live the five great itako grannies{n}who'll tell your future, you know.{050105000000}{w}{p}{050105004501}{0701}Why don't you{n}have your fortune told, too?{050105000000}{w}{p}
+c5a60da3b613b7e5	{050106004501}{0701}Hey, ya hear?{n}Over in Hirosaki, Mutsu Province,{n}a monkey's gone and become lord...{050106000000}{w}{p}
+77b2659537b1d58a	Sad Customer
+376a39c6ffad624e	Old Pro Baller
+2393c2b520d5f84c	Young Customer
+f31a567188c75b0f	{050100004501}{0701}Welcome! Strike it rich! Turn it{n}all around! Welcome to the game hall,{n}the palace of temptation!{050100000000}{w}{p}{050100004501}{0701}Here we sell coins{n}and exchange prizes.{n}May I help you?{050100000000}
+baef05563500942d	{050100004501}{0701}What a pity.{n}We hope you'll{n}come again soon.{050100000000}
+9b8f8fb645a0622c	{050100004501}{0701}{0233}, then.{n}Who will carry it?{050100000000}
+e56099acdbcd3d17	{050100004501}{0701}{0210} can't{n}equip {0233}. Is that all right?{050100000000}
+9c160ee39b2e7adb	{050100004501}{0701}Would you like to equip {0233}?{050100000000}
+7e3c780889917e44	{050100004501}{0701}I'm afraid you have no room to carry it.{n}I'm sorry, but we can't make the exchange.{050100000000}{w}{p}
+2dc9084d7a9bcc82	{050100004501}{0701}Is there anything else?{050100000000}
+d467c7f0ead549e5	{050100004501}{0701}Thank you very much.{n}Please come again.{050100000000}
+69a65df934968a72	{050100004501}{0701}I'm afraid you haven't enough coins.{n}I'm sorry, but we can't make the exchange.{050100000000}{w}{p}
+0a5493627c5c9fa7	{050100004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050100000000}
+7f54c2d65f7060c8	{050100004501}{0701}That will be {0200}{0700} ryo.{n}Buy the coins?{050100000000}
+373f2f8093846a75	{050100004501}{0701}I'm afraid you haven't enough money.{n}I'm sorry, but we can't make the trade.{050100000000}{w}{p}
+9c3b8b04d9b46334	{050101004501}{0701}Thank you kindly.{n}First, please buy some coins{n}at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Coins are good at every hall.{n}With them you can play{n}any of the game tables inside.{050101000000}{w}{p}{050101004501}{0701}There are two kinds of tables:{n}"{0301}Smart Ball{03ff}" and{n}"{0301}Shooting Gallery{03ff}".{050101000000}{w}{p}{050101004501}{0701}Please play at whichever table{n}takes your fancy. For how to play,{n}see the instructions at each table.{050101000000}{w}{p}{050101004501}{0701}Depending on how many coins you have,{n}we also offer lovely prizes. Prizes are{n}exchanged at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Well then, best of luck to you!{050101000000}{w}{p}
+48a186317f1c81e8	{050103004501}{0701}Invitations cannot be reissued,{n}so we're terribly sorry, but{n}you'll have to win another one.{w}{p}
+1642ad141c4a1277	{050104004701}{0701}Can't you do something?{n}Please, I'm begging you!{n}I scrimped so hard to save up, please!{w}{p}
+fafc1653b0507f85	{050105004501}{0701}Oh?!{n}We meet again, kid...{n}Any better at the shooting gallery?{050105000000}{w}{p}{050105004501}{0701}Might be none of my business,{n}but lemme give ya a tip.{050105000000}{w}{p}{050105004501}{0701}How d'ya pick your shootin' gear?{n}My top pick's the "{0301}Shuriken{03ff}"!!{n}Nothin' else comes close.{050105000000}{w}{p}{050105004501}{0701}Its stats are right in the middle,{n}so it's easy to rack up high scores.{n}No quirks, so it handles easy!{050105000000}{w}{p}
+b36f44d0306792d4	{050105004501}{0701}I know I keep sayin' it, but{n}for shootin' gear, it's the "{0301}Shuriken{03ff}"!!{n}Nothin' else comes close.{050105000000}{w}{p}{050105004501}{0701}Its stats are right in the middle,{n}so it's easy to rack up high scores.{n}No quirks, so it handles easy!{050105000000}{w}{p}
+c980858d635e2ecb	{050106004501}{0701}There's nothing more I can teach you.{n}From here on, it's just{n}"{0301}Strike! Strike! Strike!!{03ff}", my boy.{050106000000}{w}{p}
+745cf951623e9dd3	{050106004501}{0701}Ahh...{n}Smart Ball sure is fun...{n}It sets my old heart ablaze!{050106000000}{w}{p}{050106004501}{0701}You feel the same, eh?{050106000000}
+174732abdecbc12e	{050106004601}{0701}That's right, that's right!{n}To see the charm of Smart Ball{n}at your age, why, you're something!{050106000000}{w}{p}{050106004601}{0701}For a fine youngster like you,{n}I'll share the secrets of Smart Ball.{n}Now, now, I won't charge a thing.{050106000000}{w}{p}{050106004601}{0701}The Golden Rules of Smart Ball!!{n}Number 5!{n}"{0301}The will to win, no matter what!!{03ff}"{050106000000}{w}{p}{050106004601}{0701}Don't you scoff at the power of the mind!{n}By firing himself up, a man{n}can find many times his strength.{050106000000}{w}{p}{050106004601}{0701}And then{n}he can pull the tide his way!!{n}Or to put it another way, "{0301}luck{03ff}"!{050106000000}{w}{p}{050106004601}{0701}Well, keep that frame of mind,{n}and your skill will grow{n}and luck will take your side, my boy.{050106000000}{w}{p}
+b8b4b1f4f1fd5152	{050106004601}{0701}That's right, that's right!{n}To see the charm of Smart Ball{n}at your age, why, you're something!{050106000000}{w}{p}{050106004601}{0701}For a fine youngster like you,{n}I'll share the secrets of Smart Ball.{n}Now, now, I won't charge a thing.{050106000000}{w}{p}{050106004501}{0701}The Golden Rules of Smart Ball!!{n}Number 4!{n}"{0301}How you strike!!{03ff}"{050106000000}{w}{p}{050106004501}{0701}Just hitting the ball hard won't do!{n}Aiming for the Bingo and Lucky Holes{n}is the shortcut to victory!!{050106000000}{w}{p}{050106004601}{0701}On some tables, you see,{n}a softer shot drops into the Bingo{n}or Lucky Holes more easily.{050106000000}{w}{p}{050106004601}{0701}Learn to control{n}the strength of your shot,{n}and you'll be rolling in it, heh heh...{050106000000}{w}{p}
+3556805304c520d1	{050106004501}{0701}Ahh...{n}Smart Ball sure is fun...{n}It sets my old heart ablaze!{050106000000}{w}{p}{050106000000}{0701}You feel the same, eh?{050106000000}
+09e7a14e773893c4	{050106004601}{0701}That's right, that's right!{n}To see the charm of Smart Ball{n}at your age, why, you're something!{050106000000}{w}{p}{050106004601}{0701}For a fine youngster like you,{n}I'll share the secrets of Smart Ball.{n}Now, now, I won't charge a thing.{050106000000}{w}{p}{050106004601}{0701}The Golden Rules of Smart Ball!!{n}Number 3!{n}"{0301}Know when to quit!!{03ff}"{050106000000}{w}{p}{050106004601}{0701}You're the one striking the ball.{n}Once you tire, your focus slips{n}and the mistakes start piling up.{050106000000}{w}{p}{050106004601}{0701}When you think it's no good,{n}best to bow out gracefully.{n}That's a step toward next time...{050106000000}{w}{p}
+138025a60d201661	{050106004601}{0701}That's right, that's right!{n}To see the charm of Smart Ball{n}at your age, why, you're something!{050106000000}{w}{p}{050106004601}{0701}For a fine youngster like you,{n}I'll share the secrets of Smart Ball.{n}Now, now, I won't charge a thing.{050106000000}{w}{p}{050106004601}{0701}The Golden Rules of Smart Ball!!{n}Number 2!{n}"{0301}Pick your hall and your table!!{03ff}"{050106000000}{w}{p}{050106004601}{0701}Naturally, some halls pay out and some don't,{n}and even in the same hall, some tables{n}pay out easier than others.{050106000000}{w}{p}{050106004601}{0701}Well, all you can do is keep coming{n}back and learn the quirks{n}of each hall and table, my boy.{050106000000}{w}{p}
+74f862d38de5d84d	{050106004601}{0701}That's right, that's right!{n}To see the charm of Smart Ball{n}at your age, why, you're something!{050106000000}{w}{p}{050106004601}{0701}For a fine youngster like you,{n}I'll share the secrets of Smart Ball.{n}Now, now, I won't charge a thing.{050106000000}{w}{p}{050106004601}{0701}The Golden Rules of Smart Ball!!{n}Number 1!{n}"{0301}Learn the basic controls!!{03ff}"{050106000000}{w}{p}{050106004601}{0701}It goes without saying, but{n}if your basics aren't solid,{n}you'll lose games you should've won.{050106000000}{w}{p}
+a0dce6796212acdf	{050106004601}{0701}That's right, that's right!{n}To see the charm of Smart Ball{n}at your age, why, you're something!{050106000000}{w}{p}{050106004601}{0701}For a fine youngster like you,{n}I'll share the secrets of Smart Ball.{n}Now, now, I won't charge a thing.{050106000000}{w}{p}{050106004601}{0701}The Golden Rules of Smart Ball!!{n}Number 1!{050106000000}{w}{p}{050106004601}{0701}...............{n}...............{n}...Er, what was it again?{050106000000}{w}{p}{050106004601}{0701}Sorry, my boy, I've forgotten.{n}It'll come back to me in a while.{n}Till then, you'll just have to wait...{050106000000}{w}{p}
+7f20856c40247e7b	{050106004501}{0701}Hmph...{n}That's young folks these days for you...{n}Not a thought for their elders...{050106000000}{w}{p}
+2e07c7c57e3c10f3	{050107004501}{0701}They say with the prize counter's{n}"{0303}Dark Invitation{03ff}", you can go to{n}a secret place. Where could it be?{050107000000}{w}{p}
+6a6461950dfece21	{0701}There's a Smart Ball table.{n}Play?
+631e8ecbcc7b2d01	{0701}There's a standard shooting gallery.{n}Play?
+d9aff1eec0cd961b	{0701}There's a Hundred Shot shooting gallery.{n}Play?
+bd2085e7410abb4c	{0701}Jiraiya showed the Dark Invitation.{w}{p}
+fe0c166cf7f0b62a	Narrow-Eyed Man
+b34a8765a521d3e6	Bodyguard Type
+26b904820ef91e23	{050102004501}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050102000000}{w}{p}{050102004501}{0701}Here we sell coins{n}and exchange prizes.{n}May I help you?{050102000000}
+b2112a62f67cbce5	{050102004501}{0701}What a shame.{n}We do hope{n}you'll visit us again.{050102000000}
+515792ee60fcc2e4	{050102004501}{0701}{0233}, then.{n}Who will carry it?{050102000000}
+2883a90f684668ef	{050102004501}{0701}{0210} can't{n}equip {0233}. Is that all right?{050102000000}
+d0ab50c57073fc57	{050102004501}{0701}Would you like to equip {0233}?{050102000000}
+94b263629ae86cac	{050102004501}{0701}I'm afraid you have no room to carry it.{n}I'm sorry, but we can't make the exchange.{050102000000}{w}{p}
+d65c642ab3602b5e	{050102004501}{0701}Is there anything else?{050102000000}
+72ed68e6fd119ac6	{050102004501}{0701}Thank you very much.{n}Please come again.{050102000000}
+4982c1fbc01a63c6	{050102004501}{0701}I'm afraid you haven't enough coins.{n}I'm sorry, but we can't make the exchange.{050102000000}{w}{p}
+724ece6778ea1933	{050102004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050102000000}
+3f092964e266bf6e	{050102004501}{0701}That will be {0200}{0700} ryo.{n}Buy the coins?{050102000000}
+7b9878107d7cc0f5	{050102004501}{0701}I'm afraid you haven't enough money.{n}I'm sorry, but we can't make the trade.{050102000000}{w}{p}
+064405c65df47376	{050100004501}{0701}Thank you kindly.{n}First, allow me to briefly explain{n}how the Shadow Oni Arena works.{050100000000}{w}{p}{050100004501}{0701}You pay an entry fee in coins{n}and battle the "{0301}Fighting Oni{03ff}".{n}There are 10 ranks of battle rules.{050100000000}{w}{p}{050100004501}{0701}The conditions vary by rule, but{n}win and you can challenge a higher rank;{n}lose and you drop to a lower one.{050100000000}{w}{p}{050100004501}{0701}A battle ends in these cases:{n}"{0301}End condition met{03ff}", "{0301}Party wiped out{03ff}",{n}"{0301}START pressed in battle, Quit chosen{03ff}".{050100000000}{w}{p}{050100004501}{0701}However, the end conditions{n}differ by battle rule, so please check{n}the explanation of each rule.{050100000000}{w}{p}{050100004501}{0701}Guests in your party can't fight.{n}If anyone is Near Death,{n}they can't take part in battle at all.{050100000000}{w}{p}{050100004501}{0701}Coins and prizes are at the counter{n}on the right; my colleague beside me{n}takes entries. Best of luck to you!{050100000000}{w}{p}
+1d397b5fb14ee24d	{050106004501}{0701}One of the prizes here's a book,{n}but it costs a whole lot of coins.{n}Makes me wonder what's in it.{050106000000}{w}{p}
+3a4dcdcd792a15a5	{050106004501}{0701}Oh,{n}looks like you got the book.{n}So what's written in it?{050106000000}{w}{p}
+61cb1119208af8d3	{050107004501}{0701}I am traveling{n}the land in warrior training.{n}My battle rank is Sword Saint, forsooth.{050107000000}{w}{p}
+89797da7cf4861d3	{050108004501}{0701}Some Fighting Oni shrug off swords,{n}and some can't be touched by certain arts.{n}Mind that.{050108000000}{w}{p}
+8a0692d3b592adc2	{050109004501}{0701}This arena's prizes include headbands, right?{n}I recommend 'em, pal.{n}They put an art's power into your weapon.{050109000000}{w}{p}{050109004501}{0701}Say, your weapon takes on fire power.{n}So it hits fire-weak enemies real hard,{n}but fire-proof ones barely feel it.{050109000000}{w}{p}{050109004501}{0701}Use 'em right for the job.{050109000000}{w}{p}
+72cde6b34ab3ba33	{050100004501}{0701}Welcome!{n}We've got some fine goods in.{050100000000}{w}{p}{050100004501}{0701}Won't you take a look?{050100000000}
+5da91743927df807	{050100004501}{0701}I see.{n}We look forward{n}to your next visit.{050100000000}
+d3f8aaeed08e446b	{050100004501}{0701}Thank you{n}for your purchase.{050100000000}
+2d07c08cbdeac8c1	{050101004501}{0701}Take your time{n}looking things over.{n}There's no other weapon shop till Hirosaki!{050101000000}{w}{p}
+5214a2b63dfc45c2	{050100004601}{0701}Teehee, welcome!{n}Won't you stop and rest a while?{050100000000}
+b5aba72e7d756828	{050100004701}{0701}Whaaat? Really?{n}That's sooo sad...{050100000000}
+d798fb3e0039d320	{050100004601}{0701}Teehee!{n}Thank you sooo much!{050100000000}
+bd1e5227dfd00827	{050101004601}{0701}Master Jiraiya,{n}once you're in Mutsu,{n}please stop by Kumogiri's hideout.{050101000100}{w}{p}{050101004501}{0701}Though, mind you,{n}the bridge has to be fixed first.{050101000100}{w}{p}
+09e03883aa1ab9cb	{050101004601}{0701}Master Jiraiya,{n}once you're in Mutsu,{n}please stop by Kumogiri's hideout.{050101000100}{w}{p}
+0ca1f60058baaabe	{050100004501}{0701}Everyone's merry over the hot springs,{n}but danger is right on our doorstep.{050100000000}{w}{p}{050100004701}{0701}A giant centipede wrecked the bridge,{n}and at the White Hawk Shrine, they say{n}the sacred White Hawk was turned to stone...{050100000000}{w}{p}
+4ced1980e57d8cc3	{050100004501}{0701}Everyone's merry over the hot springs,{n}but danger is right on our doorstep.{050100000000}{w}{p}{050100004501}{0701}Why, rumor has it the Daimon Cult{n}is scheming in the shadows{n}to bring back Masakado!!{050100000000}{w}{p}
+92b0ae366ae093bf	{050101004701}{0701}Just when the south bridge{n}could be crossed again,{n}now the north bridge is wrecked...{050101000000}{w}{p}
+00563460ee416cb2	{050101004501}{0701}Seems the north bridge is fixed too,{n}and folks can cross it again.{050101000000}{w}{p}{050101004501}{0701}At last,{n}people can come and go properly, dearie.{050101000000}{w}{p}
+200d18a4b4162b34	{050100004501}{0701}Where'd that good-for-nothing{n}husband of mine run off to,{n}leaving his work like that?!{050100000000}{w}{p}
+6f440dcf0f80adcb	{050101004501}{0701}Daddy{n}went to see the hostess at the inn...{n}He says she's pretty.{050101000000}{w}{p}
+8ec5e2e0ece22245	{050101004501}{0701}Daddy{n}went to play at the game hall...{n}He said he'd win big.{050101000000}{w}{p}
+8a3fce9026641102	{050102004601}{0701}I saw it!{n}A whole bunch of giant centipedes{n}came and smashed the bridge...{050102000000}{w}{p}{050102004501}{0701}The centipedes went off east.{n}From the look of it, I think{n}they were headed for Jasen Cave.{050102000000}{w}{p}
+5deeaab13d68d766	{050102004601}{0701}I saw it!{n}There are Fighting Oni under the game hall!{n}Something must be down there...{050102000000}{w}{p}
+45d0fdcbd3d644d2	Young Man
+5345ddb388577350	{050100004601}{0701}Welcome!{n}To Zao Hot Springs, the steamy paradise!!{050100000000}{w}{p}{050100004601}{0701}A soak in the springs{n}melts your travel weariness away,{n}and the game hall refreshes the soul!{050100000000}{w}{p}
+d85a244b66725a6b	{050101004601}{0701}I got it!{n}The {0301}Hostess Photo{03ff}!{n}Even got the Sukayu Hot Springs girl!{050101000000}{w}{p}{050101004501}{0701}Huh?{n}Where'd I get it?{n}At the game hall... but it ain't a prize.{050101000000}{w}{p}
+70d6a91252478e5f	{050101004601}{0701}I got it!{n}The Hostess Photo!{050101000000}{w}{p}{050101004501}{0701}The real girl's gone,{n}but with this, I can see her any time.{050101000000}{w}{p}
+7db02959c7357cd9	{050102004601}{0701}Ahh, what a lovely bath.{n}Now then,{n}time to try my luck at the game hall!{050102000000}{w}{p}
+3cfa18557765ec6e	{050103004501}{0701}That blasted monkey,{n}where'd he get to...{n}I know he's around here somewhere.{050103000000}{w}{p}{050103004501}{0701}Footprints this huge?{n}Who else but that idiot!{n}Big feet, small brain, like they say!{050103000000}{w}{p}
+452319fcc65a300d	{050104004501}{0701}A giant monkey{n}got into the shrine,{n}but we can't find it anywhere.{050104000000}{w}{p}
+a5848803b157bfae	{050105004501}{0701}Woof woof woof woof woof woof woof!!{n}Woof woof woof woof woof woof woof!!{n}Woof woof woof woof woof woof woof!!{050105000000}{w}{p}
+c364af213b255626	{050105004501}{0701}Woof! Woof! Woof!{n}Woof! Woof!{050105000000}{w}{p}
+0589c75bb430befc	{050106004601}{0701}A pretty girl started{n}at the hot spring inn!{n}Any real man's gotta go see her!{050106000000}{w}{p}
+c3c6d7c92d0a8c69	{050106004501}{0701}The hostess who started{n}at the hot spring inn is gone.{n}Where'd she go, I wonder?{050106000000}{w}{p}
+43cbe4b8c52d9214	{050107004501}{0701}What, quit buggin' us.{n}Get lost.{050107000000}{w}{p}
+e1ef6e952e832724	{050107004501}{0701}Even if Masakado comes back,{n}he can't tear apart{n}the love between us two!!{050107000000}{w}{p}
+846b73073c88b2c8	{050108004501}{0701}What? Don't bother us...{n}We finally found a spot{n}with nobody around...{050108000000}{w}{p}
+29c2d5b3541d121f	{050108004501}{0701}Masakado or whoever can come back{n}for all I care!!{n}Our love will live forever!{050108000000}{w}{p}
+b4f8f64edf7476d1	{08667a08140028003c00}{050514001200}Hey, {07101e00}{050314001100}{07101e00}{050314002800}{05104800801f}that...{050314001100}{07102800}{050114001f01}{07101400}{n}{050314001600}that's Orochimaru, ain't it...?{06304800}{w}{p}
+fcbac6479b88ab51	{08667b081e0016002900}{05051e001200}{05104700281f}Yeah{05031e001200}...{06304700}{w}{p}
+fd9276512b9b844d	{08667c08140028003c00}{050514001100}That's no better{07102300}{n}than Manto's getup,{07102d00}{050114000000} is it?{07105500}{n}Reeks of snake, {07103200}real{07100f00} strong...{w}{p}
+9d63b2ec9c140dc3	{08667d081e001f003c00}{05051e001000}It's the Snake Jewel's doing, {07103200}that is!!{05031e000800}{07105a00}{n}{05031e002200}To think Orochimaru {07102300}likes dressing as a girl...{07107d00}{n}{05031e002700}I'm {07103c00}{05011e001401}in shock...{w}{p}
+df6dd026f46b06dd	{050100004501}{0701}Zao Hot Springs, the steamy paradise!{n}Day bathers sign in here.{n}Won't you have a nice long soak?{050100000000}{w}{p}{050100004501}{0701}The bath fee is 20 ryo.{n}How about it?{050100000000}
+fdc239d4cc745d53	{050100004501}{0701}It's the steamiest paradise in Jipang!{n}The water's lovely, you know...{050100000000}{w}{p}
+e3b4b814bedf1754	{0701}{08500d00}Jiraiya{n}paid 20 ryo!{w}{p}
+31d1b747f87e6200	{050100004501}{0701}How was the water?{n}Please come again{n}any time.{050100000000}{w}{p}
+657bbb90c0320d77	{050102004601}{0701}The water here's the best!{n}The foot bath takes your aches away, too!{050102000000}{w}{p}
+fb86fa423466dce1	{050103004501}{0701}The other day, Manto came by{n}and took a soak in the foot bath.{n}How, you ask?{050103000000}{w}{p}{050103004501}{0701}Lying down in it, of course!{n}He got his body stuck and couldn't get out,{n}and what a fuss that was!{050103000000}{w}{p}
+fb84ded656e0440f	{086666080a0045013c00}{05050a000000}You must be Master Jiraiya...{07105a00}{n}From Orochimaru,{07103c00}{n}I have a letter for you.{w}{p}
+3336bf6179720289	{0866670814001d003c00}{050514001100}A letter from Orochimaru...?{07102300}{050314000600}{07104100}{n}{050114003a00}{050314002800}Not again..{050314001100}.{w}{p}
+077e9c886c3cefd8	{0846}{08606808}{05010a004501}{070b2800}Here it is.{07101900}{n}{05104e00442e}{070b2800}Please, {07100200}take it.{05010a000000}{06304e00}{0847}{w}{p}
+4e74b143979b0ed6	{0846}{08606b08}{05010a004501}{070b1e00}From Orochimaru,{07100f00}{n}{070b3c00}I have a letter for you.{07104100}{n}{05104f007c2e}{070b3200}Please, {07100a00}take it.{05010a000000}{06304f00}{w}{p}
+86dc2bd7950dbbfa	{086669080a004b013c00}{05050a000000}Oh dear,{07103200}{n}your bag is full, isn't it?{07106400}{n}I can't give you {07101400}the letter like this.{w}{p}
+e4e53070ff6835ce	{08666a080a0045013c00}{05050a000000}Please go sort out {07102800}your things.{07105000}{n}I'll hold on to {07102800}the letter until then.{07107800}{n}Be sure {07103c00}to come back for it, won't you?{w}{p}
+66a3c01ffaf3915a	{0702}{0709}{0844}{08700100}{05104c00f42c}Jiraiya{n}received "{0303}Orochimaru's Letter 4{03ff}"!{06304c00}{0871}{0845}{w}{p}
+88ce05daf0ba945e	{0702}{0709}{0844}{08700100}{05104c00f42c}Tsunade{n}received "{0303}Orochimaru's Letter 4{03ff}"!{06304c00}{0871}{0845}{w}{p}
+106002612fc579c0	{08666c08140020003c00}{050514000900}Did he say{07101400}{n}anything {07101400}else?{07105a00}{n}{050314001800}{070c6e000900}M-i-s-{05104700782a}s?{06304700}{w}{p}
+0d8832e8c443dc0f	{08666d080a0045013c00}{05050a000000}Oh, {07102300}that's right!{07103700}{n}Manto {07101e00}is in the shrine's mirror,{07102d00}{n}hiding there, {07101900}he said!{w}{p}{08666e080a0045013c00}{05050a000000}Master Jiraiya {07102800}might not have noticed,{n}so {07102800}he asked me to pass it on{07101400}...{w}{p}
+e442a0259a5a19d0	{08666f08140011006900}{050514001100}{05104b00982c}Hmm...{06304b00}{w}{p}
+9f82fb4098c96ef5	{086670081e0018003c00}{05051e000d00}Hey, hey, {07102d00}{05104800b02a}I'm{07100f00} Tsunade, ya know.{07103c00}{06304800}{n}{05011e00f300}Isn't there {07101e00}a letter for me?{07105000}{n}{05031e002400}{05011e001301}Hey! {07103200}{070ca5000900}M{05011e004601}-i-s-{051049008c2b}s!{06304900}{w}{p}
+d64b1955fa3220e6	{086671080a0045013c00}{05050a000000}Oh, {07101e00}um, {07102d00}Tsunade, {07102800}you're a beauty, so{07103200}{n}don't let Manto carry you off,{07103200}{n}be careful, {07101400}he said!{w}{p}
+bdcc3e978f09b9ae	{086672081e0016002400}{05051e001200}Oh, really!{w}{p}
+e685b38a4dba3205	{08667308140016003c00}{050514001200}Didn't he{07100a00}{n}say{07100a00} anything else?{050314001200}{050114000000}{07102800}{w}{p}
+fdeebbcf3f10056b	{086674080a0045013c00}{05050a000000}Oh, {07102800}let me see...{07107800}{n}To lure Manto out {07103c00}of the mirror,{07103c00}{n}try a photo of a girl {07102300}or something,{07101e00} he said!{w}{p}{086675080a0045013c00}{05050a000000}Manto{07101400}{n}loves the ladies, so {07100f00}he's sure{07100a00} to come out...{07103700}{n}or so {07101e00}he said!{w}{p}
+06a9f8bc40ee97c0	{08667608140016003d00}{050514001200}I see...{w}{p}
+37bbceaa6b039c1a	{086677080a0045013c00}{05050a000000}Is there{07100a00}{n}anything {07100500}else I can do for you?{w}{p}
+cab5ee4fa7c8b508	{08667808140030003c00}{050514001200}{05104d00dc2d}Nah, {07101e00}that's all.{07103c00}{06304d00}{n}{05104a00042c}{050314001600}Let's go, {07102300}Tsunade...{06304a00}{w}{p}
+d07f4b0d6f0d49e8	{08607908}Phew...{07109100}{05010a000000}{w}{p}
+73b05957b2846fc2	{050100004501}{0701}Welcome to Zao Hot Springs,{n}the steamy paradise! Lodging is here.{n}It's 25 ryo a night, if you please.{050100000000}{w}{p}{050100004501}{0701}Will you be staying with us?{050100000000}
+19082e7cb4d1f85d	{050100004501}{0701}Did you rest well?{n}Take care,{n}and have a safe journey.{050100000000}
+9f7077210a65930a	{050101004501}{0701}The water here works wonders{n}on sword cuts and arrow poison.{n}Thanks to it, I am much improved.{050101000000}{w}{p}
+16a25622dd2297b1	{050102004501}{0701}The ferryman from the Mogami crossing{n}was here, you know.{n}I wonder if something happened...{050102000000}{w}{p}
+5e0511819df67716	{050103004501}{0701}Hot springs, a game hall...{n}This place is real nice, ain't it?{n}Makes ya forget all about work.{050103000100}{w}{p}
+1abb49ed5f723373	{050104004501}{0701}I heard something ominous{n}from Shinano Province.{n}They say Lord Shingen has risen again.{050104000000}{w}{p}{050104004501}{0701}Lord Shingen, the great general who{n}built Shinano, died over a century ago!{n}What can this mean?!{050104000000}{w}{p}
+082933adbe0dc6c2	{050104004501}{0701}I have heard the truth{n}about Lord Shingen.{050104000000}{w}{p}{050104004501}{0701}To make use of even the dead!{n}What does the Daimon Cult{n}take the dead for?!{050104000000}{w}{p}
+4837f100e46b488d	Hall Underling
+af0a925467be51d7	Hall Girl
+42172b94b418f14b	Lost Boy
+6934d3e53d2a49fd	Lost Girl
+e68a84b60be94de4	Photo Seller
+94f6191b3b5723e5	{050109004501}{0701}So, pal, which one you after?{050109000000}
+1cec1b0c15906216	{050109004501}{0701}Heh...{n}Guess you ain't ready for this yet, pal.{050109000000}
+1b31edab744779c3	{050109004501}{0701}{0233}, eh? Who's carryin' it?{050109000000}
+54bb464f2080f119	{050109004501}{0701}Looks like {0210} can't carry any more, pal.{050109000000}{w}{p}
+aed0ded48d5e9c0f	{050109004501}{0701}Whose stuff you sellin'?{050109000000}
+dad7cb4a001faa7b	{050109004501}{0701}Which one you sellin'?{050109000000}
+11d86152eb0511d1	{050109004501}{0701}Can't buy {0233} off ya.{050109000000}{w}{p}
+f5770f7c15a3a8c1	{050109004501}{0701}For {0233},{n}that's {0200}{0700} ryo. Deal?{050109000000}
+eca7437607f649a3	{050109004501}{0701}Heh...{n}Anything else you're buyin'?{050109000000}
+bf8f642aea575f59	{050109004501}{0701}Heh...{n}Anything else you're sellin'?{050109000000}
+73d08545b36f3d6b	{050109004501}{0701}Heh...{n}Knew it, you're a man after all, pal.{n}Come back when you want more.{050109000000}
+1b098ded9e1cf07c	{050109004501}{0701}Heh...{n}You're short on cash, pal.{050109000000}{w}{p}
+e3ec785e52e9229c	{050109004501}{0701}Psst, pal, pal.{n}I got some fine goods{n}you can't get anywhere else.{050109000000}{w}{p}{050109004501}{0701}Whaddaya say? Want some?{050109000000}
+6548cb60f14d6d36	{050100004501}{0701}Welcome! Strike it rich! Turn it{n}all around! Welcome to the game hall,{n}the palace of temptation!{050100000000}{w}{p}{050100004501}{0701}Here we sell coins{n}and exchange prizes.{n}Can I help you?{050100000000}
+19728dc557917512	{050100004501}{0701}Oh, that's too bad.{n}Please come again!{n}We'll be waiting for you!{050100000000}
+c6bd5fe499cd6f44	{050100004501}{0701}{0233}, then.{n}Who'll carry it?{050100000000}
+990b65c706606e1b	{050100004501}{0701}Would you like to equip {0233}?{050100000000}
+3e1f94dc354c38f9	{050100004501}{0701}Looks like you don't have room for it.{n}Sorry, but we can't make the exchange.{050100000000}{w}{p}
+bc433c9061b8194d	{050100004501}{0701}Anything else I can do for you?{050100000000}
+17f0d26c96f9c8e6	{050100004501}{0701}Thank you sooo much!{n}Please come again!{n}We'll be waiting!{050100000000}
+49032234cfc17f6b	{050100004501}{0701}Looks like you're short on coins.{n}Sorry, but we can't make the exchange.{050100000000}{w}{p}
+236c240ae3776962	{050100004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050100000000}
+679e7bcc2de97595	{050100004501}{0701}That'll be {0200}{0700} ryo.{n}Buy the coins?{050100000000}
+0c7f09a2a512a78e	{050100004601}{0701}Welcome!{n}Strike it rich, turn it all around,{n}at the game hall, palace of temptation!{050100000000}{w}{p}{050100004601}{0701}Now then, won't you{n}work off all that pent-up frustration{n}here at the game hall?{050101000000}
+efcc24f2cb83db0a	{050101004601}{0701}Thank you very much!{n}First, please buy some coins{n}at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Coins are good at every one of our halls!{n}With them you can play{n}the tables here in the game hall.{050101000000}{w}{p}{050101004501}{0701}There are two kinds of tables:{n}"{0301}Smart Ball{03ff}" and{n}"{0301}Shooting Gallery{03ff}"!{050101000000}{w}{p}{050101004501}{0701}Play whichever table{n}you like best. For how to play,{n}see the instructions on each table.{050101000000}{w}{p}{050101004501}{0701}Depending on how many coins you have,{n}we also have lovely prizes for you!{n}Swap them at the counter on the left, too!{050101000000}{w}{p}{050101004601}{0701}Well then, good luck!{050101000000}{w}{p}
+cd53c8751674e453	{050101004701}{0701}Oh, that's too bad.{n}{050101004601}Please come again!{n}We'll be waiting for you!{050101000000}{w}{p}
+5e2ee03e497a9809	{050103004501}{0701}How'd it go?{n}Don't get too worked up now, sir...{n}Heh heh heh...{050103000000}{w}{p}
+fee1f67097534fcc	{050104004501}{0701}Not my place to say, lowly clerk that I am,{n}but that {0301}Hostess Photo{03ff}...{n}Couldn't you put it to use?{050104000000}{w}{p}{050104004501}{0701}I hear that dumb monkey is mad for women.{n}With luck, you could lure him out...{n}Not that it matters to me, mind you...{050104000000}{w}{p}
+41ea83c129d22d1e	{050104004501}{0701}Not my place to say, lowly clerk that I am,{n}but word on the wind is there's{n}an Oni Tournament in Sagami Province.{050104000000}{w}{p}{050104004501}{0701}I really don't think this is the time{n}to be working... I've got to go see it...{n}Not that it matters to me, mind you...{050104000000}{w}{p}
+ed45d975ee22fdf4	{050104004501}{0701}Not my place to say, lowly clerk that I am,{n}but with Masakado maybe{n}about to come back...{050104000000}{w}{p}{050104004501}{0701}I really don't think this is the time{n}to be playing at the game hall...{n}Not that it matters to me, mind you...{050104000000}{w}{p}
+7cb7cc795e99eac1	{050104004501}{0701}Not my place to say, lowly clerk that I am,{n}but coins are good at every hall. You knew?{n}Not that it matters to me, mind you...{050104000000}{w}{p}
+2bf48678483467fa	{050105004501}{0701}New face, ain't ya, kid...{n}Might be stickin' my nose in, but{n}lemme give ya a tip.{050105000000}{w}{p}{050105004501}{0701}The trick to the shooting gallery is focus!{n}Keep your eye on how the targets move{n}and go for the combo bonus!!{050105000000}{w}{p}{050105004501}{0701}The combo bonus is a bonus{n}that keeps on addin' up, see.{050105000000}{w}{p}
+2c5335690d98bdd2	{050105004501}{0701}Hey?!{n}Doin' all right, kid...?{n}Any better at the shooting gallery?{050105000000}{w}{p}{050105004501}{0701}Might be none of my business again,{n}but lemme give ya a tip.{050105000000}{w}{p}{050105004501}{0701}About the kite targets...{n}dependin' on the picture,{n}they got different toughness!{050105000000}{w}{p}{050105004501}{0701}And the tougher the kite,{n}the more points it's worth when ya drop it.{n}Bet that helped a little.{050105000000}{w}{p}
+e6a6935c280b9eaa	{050105004501}{0701}About the kite targets...{n}dependin' on the picture,{n}they got different toughness!{050105000000}{w}{p}{050105004501}{0701}And the tougher the kite,{n}the more points it's worth when ya drop it.{n}Bet that helped a little.{050105000000}{w}{p}
+ff4bf67536ac9b56	{050106004701}{0701}Oh dear, what a fix...{n}These little ones are lost, you know.{n}Where could their mother have gone?{050106000000}{w}{p}
+a90ac6ef7a6048d1	{050106004501}{0701}Their mother finally came for them.{n}Where on earth had she been,{n}I wonder?{050106000000}{w}{p}
+696568fb94b715f3	{050107005100}{0701}Waaaaah!!{n}Mommy, where are youuu?!{n}Waaaaah!!{w}{p}
+1287068b97297fc6	{050108005100}{0701}Waaaaah!!{n}Hic... hic...{n}Mommm... Waaaaaah!!{w}{p}
+f09470e37d73b41a	Fired-Up Matron
+6ba89367c74af860	Young Man
+5012b017e3beef27	{050101004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050101000000}{w}{p}{050101004601}{0701}Here we sell coins{n}and exchange prizes.{n}May I help you?{050101000000}
+f86376e1b24fd877	{050101004701}{0701}What a shame.{n}We do hope{n}you'll visit us again.{050101000000}
+7a7f20399dfe4447	{050101004601}{0701}{0233}, then.{n}Who will carry it?{050101000000}
+810d2fafa8a43007	{050101004501}{0701}{0210} can't{n}equip {0233}. Is that all right?{050101000000}
+b4ee3495512bca6c	{050101004501}{0701}Would you like to equip {0233}?
+b0d8f19041440286	{050101004701}{0701}I'm afraid you have no room to carry it.{n}I'm sorry, but we can't make the exchange.{050101000000}{w}{p}
+71ee1a56e6915b7d	{050101004601}{0701}Is there anything else?{050101000000}
+24eb3506f3dccb55	{050101004601}{0701}Thank you very much.{n}Please come again.{050101000000}
+96c06acddfb324d4	{050101004701}{0701}I'm afraid you haven't enough coins.{n}I'm sorry, but we can't make the exchange.{050101000000}{w}{p}
+dc6e9db4ce81964f	{050101004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050101000000}
+9d30a005061cc16e	{050101004501}{0701}That will be {0200}{0700} ryo.{n}Buy the coins?{050101000000}
+4d86d13dedeac993	{050101004701}{0701}I'm afraid you haven't enough money.{n}I'm sorry, but we can't make the trade.{050101000000}{w}{p}
+14a76e24afcee26c	{050100004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050100000000}{w}{p}{050100004601}{0701}Is this your first visit with us?{050100000000}
+2c46c68856066f5e	{050100004601}{0701}Thank you kindly.{n}First, allow me to briefly explain{n}how the Shadow Oni Arena works.{050100000000}{w}{p}{050100004501}{0701}You pay an entry fee in coins{n}and battle the "{0301}Fighting Oni{03ff}".{n}There are 10 ranks of battle rules.{050100000000}{w}{p}{050100004501}{0701}The conditions vary by rule, but{n}win and you can challenge a higher rank;{n}lose and you drop to a lower one.{050100000000}{w}{p}{050100004501}{0701}A battle ends in these cases:{n}"{0301}End condition met{03ff}", "{0301}Party wiped out{03ff}",{n}"{0301}START pressed in battle, Quit chosen{03ff}".{050100000000}{w}{p}{050100004501}{0701}However, the end conditions{n}differ by battle rule, so please check{n}the explanation of each rule.{050100000000}{w}{p}{050100004501}{0701}Guests in your party can't fight.{n}If anyone is Near Death,{n}they can't take part in battle at all.{050100000000}{w}{p}{050100004501}{0701}Coins and prizes are at the counter{n}on the right; my colleague takes entries.{n}{050100004601}Well then, best of luck to you!{050100000000}{w}{p}
+4b78ca7cc0d3cfb8	{050100004501}{0701}Coins and prizes are at the counter{n}on the right; my colleague takes entries.{n}{050100004601}Well then, best of luck to you!{050100000000}{w}{p}
+6e47af1ff28afd9a	{050101004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050101000000}{w}{p}{050101004601}{0701}New battle rules, "{0301}Endless Battle{03ff}"{n}and "{0301}Hundred Oni Battle{03ff}",{n}have been added. Do give them a try!{050101000000}{w}{p}{050101004501}{0701}I take entries{n}right here.{n}Would you like to enter?{050101000000}
+1664c1c87dcd3aac	{050101004701}{0701}What a shame.{n}{050101004601}We do hope{n}you'll visit us again.{050101000000}{w}{p}
+6dc679906eb67c80	{050101004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050101000000}{w}{p}{050101004601}{0701}A new battle rule, "{0301}Endless Battle{03ff}",{n}has been added.{n}Do give it a try!{050101000000}{w}{p}{050101004501}{0701}I take entries{n}right here.{n}Would you like to enter?{050101000000}
+e95f07ad3f098f55	{050101004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050101000000}{w}{p}{050101004601}{0701}A new battle rule, "{0301}Hundred Oni Battle{03ff}",{n}has been added.{n}Do give it a try!{050101000000}{w}{p}{050101004501}{0701}I take entries{n}right here.{n}Would you like to enter?{050101000000}
+6e9d3d6be09ee91f	{050101004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050101000000}{w}{p}{050101004501}{0701}I take entries{n}right here.{n}Would you like to enter?{050101000000}
+01e186e8dda5b04b	{050101004701}{0701}What a shame.{n}{050101004501}We do hope{n}you'll visit us again.{050101000000}{w}{p}
+0416ec95ad899664	{050106004601}{0701}For quick foes, nothing beats the{n}"{0303}Deadly Bracelet{03ff}". Wear it,{n}and your normal attacks always hit!!{050106000000}{w}{p}
+8406fd2d3b2f4aad	{050107004601}{0701}Goooo!{n}Right there!! Knock 'em flat!!!{n}The Shadow Oni Tournament gets me all hot!{050107000000}{w}{p}{050107004501}{0701}Oh?{n}Come to think of it, where'd the kids go?{n}Oh, well...{050107000000}{w}{p}{050107004601}{0701}Goooo!{n}Right there!!{n}Knock 'em flat!!!{050107000000}{w}{p}
+a62033d744140f04	{050108004501}{0701}I am traveling{n}the land in warrior training.{n}My battle rank is Sword Master, forsooth.{050108000000}{w}{p}
+f14064a65a4960c0	{050109004501}{0701}Monsters you run into outside{n}sometimes fight in the Oni Tournament,{n}but don't go takin' 'em lightly!{050109000000}{w}{p}{050109004501}{0701}They been beefed up for the arena.{n}Can't be too careful.{050109000000}{w}{p}
+456a5516280b5607	{05010a004701}{0701}Lost again...{n}And I'm outta coins, too.{n}Back to Novice rank... Boo hoo...{05010a000000}{w}{p}
+de41c70b34e37df0	Mature Lady{07c5}
+74b4eeaa07aab5f1	{050100004501}{0701}Welcome!{n}This is the Zao Hot Springs teahouse.{050100000000}{w}{p}{050100004501}{0701}Won't you stop and rest a while?{050100000000}
+d0e3c1c45b5f8383	{050100004701}{0701}I see...{n}{050100004501}{0701}Do take your time and enjoy{n}Zao Hot Springs, the steamy paradise.{050100000000}
+a13375cc530bb9cc	{050100004501}{0701}Thank you kindly!{n}Do take your time and enjoy{n}Zao Hot Springs, the steamy paradise.{050100000000}
+49954f03e5d73b9b	{050101004501}{0701}Looks like the ferry at the Mogami{n}crossing is about to start running.{n}Off to Shinano Province, then!{050101000100}{w}{p}
+fa09a56da1d41162	Osae
+9d06e34f97e3ec57	{050100004501}{0701}They say there is another world{n}inside the mirror.{050100000000}{w}{p}{050100004501}{0701}To think that Manto was hiding{n}inside our sacred mirror...{n}I hardly know what to say.{050100000000}{w}{p}
+4569118d754ca752	{050101004501}{0701}Not that I'm jealous or anything,{n}but why'd he carry off that little chit{n}and not me?{050101000000}{w}{p}{050101004501}{0701}No taste at all,{n}that dumb monkey!{050101000000}{w}{p}
+f756532890084149	A mirror is enshrined on the altar.{w}{p}
+66ebc9d8dd926872	Jiraiya held up{n}"{0303}Photo 1{03ff}" to the mirror!{w}{p}
+39315d0b02bd6b61	Jiraiya held up{n}"{0303}Photo 2{03ff}" to the mirror!{w}{p}
+4ca1abb2322fc5a6	{08658808140016007800}{050514001200}No{07100500}thing's {07100200}happening...{07104e00}{n}Is the monkey {07102000}out{07100300} monkeying around?{w}{p}
+cf72241c9ed074c1	{086689081e0018005000}{05051e000100}Ooh!!{07102d00}{n}Now that's{07100300} a fine woman!{w}{p}
+0a079a03faf85b58	{08668a081e0016006e00}{05051e000100}Such a s{07100200}lender little face,{07101400}{n}and those fie{07100200}rce{07100d00} eyes{05031e001200}...{07102800}{05031e001800}{07104d00}I{07100800} can't{07100300} take it!{w}{p}
+44f082f0af5dc13f	{08668b081e0018006e00}{05051e000100}You {07100d00}know this girl{07100500}?{07101600}{n}Huh? {07100a00}Then!{07102800}{n}Intro{07100500}duce me!!{w}{p}{08668c081e0018008200}{05051e000a00}I'm gonna sweet-{07100200}talk her{07100100} and{07100a00}{n}make her{07100400} my{07100300} bride!{07103f00}{n}{05031e001600}Hey, {07101400}intro{07100a00}duce me, {07100f00}{05105f009849}c'mon! {05031e000100}{07107800}{05031e000a00}{07100a00}Huh??{06305f00}{w}{p}
+d546d3f18a251f0e	{08668d080a0020002d00}{05050a000900}Yo!{w}{p}
+2d7f4b694c04a8af	{08668f081e0021008200}{05051e000a00}Whoa! {07101900}Y{07100200}ou guys{07100800}...!{07101400}{n}The Fire Clan{07100500}{07100200}{07100400}!{05031e000a00}!{07103700}{n}{05031e002100}What're you doin' here{05031e000a00}!!{w}{p}
+8456dce8e7e59eae	{086690081e001f006400}{05051e000800}So{07100700} that's it!{07103700}{n}You came{07100200} to {07100300}steal my Osae{07100300}, didn't{07100300} ya{05031e000800}!{07102500}{n}{05031e001f00}{05105e00a848}I ain't{07100100} givin' her up{05031e000800}!{06305e00}{w}{p}{086691081e0016006e00}{05051e002f00}From{07100100} now{07100200} on,{n}Osae{07100200} and me {07102800}{05031e001800}will live{07100200} as{07100100} man{07100200} and wife{07100500}, alone{07101e00}{05031e000100}{07101900}{n}{05031e001f00}So don't{07100100} get {07100800}in my{07100200} way!{w}{p}
+d269bfb2532adbf0	{0866920828001e006400}{050528000700}Me, a monkey's{07100a00} bride? {07100200}No {07100500}way!{07103c00}{n}Heee{07100500}lp meee{050328000700}!!!{w}{p}
+b0043846de5736c2	{086693080a0028002d00}{05050a001100}She{07100700} doesn't {07100100}want to!{w}{p}
+39c99724127d425e	{086694081e0018005000}{05051e002f00}"No, no" {07102800}just{07100500} means {07102800}she likes {07100500}me{07102800}{05031e000100}{07102300}{n}{05031e001600}A kid{07100f00} like you {07102800}wouldn't get it{07102800}{05031e001200}{07101e00}{n}{05031e001f00}{07100a00}Now beat it! {07100f00}Fire Clan{07100300}!{w}{p}
+63ab102e90964c97	{086695081e0016007800}{05051e001200}Get in my way{07100500} any more{07100500}, and{07102800}{n}Fire Hero{07100500}{07100400} or not, {07101400}I'll show no{07100f00} mercy!{w}{p}
+8ada0a451251eea6	{086696080a001f006e00}{05050a001100}Sor{07100500}ry{07100400}, but{07104100}{n}{05010a000000}we're taking{07100500} the girl {07100f00}back!{05030a001200}{07105000}{n}{05030a002800}A dumb monkey's{07100a00} bri{07100200}de? {07100200}The poor thing!{05030a001100}{07100a00}{w}{p}
+ddff2a0a63348a00	{0866970814001f005a00}{050514000900}Poor{07100200} girl, {07100f00}you dumb{07100100} monkey!{050314000800}!{07102700}{n}{050314002000}{050114004601}{07101400}Sil{07100400}ly{07100200} lit{07100800}tle{07100400} mon{07100100}key{07100400}!{w}{p}
+e13443671c6bbbaa	{086698081e001f005000}{05051e002f00}Y-{07102300}y{07100200}ou punks{07100500}!{05031e000800}!{07102800}{n}{05031e001f00}{051061000c4a}Now{07100a00} you've done it!{05031e002f00}!{06306100}{w}{p}
+ab1882c9c287abd0	{086699081e001600a000}{05051e001200}Here I come! {07100400}Fire Clan{07100200}!{07104600}{n}Of the{07100500} Thir{07100800}teen{07100100}{07100400}, {07101900}the Daimon Cult's{07101400} migh{07100400}tiest{07101400}{07103400}{n}Man{07100600}to the{07100500} Great{07100200}! {07100a00}Be{07100c00}hold{07100f00} the{07100f00} power{07102300} of{07100a00} lo{07100a00}ve!{w}{p}
+d3e39fafbbb6609e	{08669a081e0018005000}{05051e000100}Ooh!!{07104b00}{n}Now that's{07100700} a{07100400} fine{07100200} woman!{w}{p}
+0711a47d222fad51	{08669b081e0018006e00}{05051e000100}You {07101e00}know this girl{07100800}?{07102800}{n}Huh? {07100a00}Then!{07103200}{n}Intro{07100500}duce me!{05031e000100}!{07101e00}{w}{p}
+2ff9d89c3e9e431c	{08669c081e0016007800}{05051e002f00}...Like{07100f00}{05031e001200}{07100f00}{n}{05031e001f00}I'd fa{07100500}ll for the{07100200} same trick again!{07102800}{n}I ain't{07100f00} some monkey{07100a00}!!{w}{p}
+33ea415eca09c378	{08669d0814002b00b400}{050514001500}You fell{07100a00} for it{07100700}!{07102800}{n}Ta{07100200}lking like Osae's{07100100} your{07100a00} whole life,{07100700}{n}then hoo{07100500}ked by a photo{07100f00}.{050314001500}..{w}{p}
+46f04c34a1849d2e	{08669e081e0012003c00}{05051e000a00}....{05031e000a00}................{07105f00}{w}{p}
+31edaee83529a4b5	{08669f081e001f006400}{05051e000800}Sh-{07100800}{051061000c4a}shut up!{07103800}{n}Y{07100100}ou lousy punks!!{07102d00}{n}Now{07100f00} you've done it!{05031e000800}!{06306100}{w}{p}
+e0406dc18484f1a1	{0866a0081e001f00b400}{05051e002f00}Here I come! {07100500}Fire Clan{07100200}!{07103200}{n}Daimon Cult's{07100400}{07100a00} Thir{07100800}teen{07100a00}: {07100f00}the{07101e00} war{07100c00}rior{07100500} of{07101400} love,{n}Man{07100700}to{07100e00} the Great! {07103200}Be{07100700}hold{07100a00} my{07100500} e{07100700}ter{07100e00}nal{07100100} lo{07100800}ve{07100700}!!{07101e00}{w}{p}
+71afcad34a8b8e1b	{0866aa0f1e0018006400}{05051e000100}Ga{07102800}h{07100a00}hahaha{07102800}ha{07101e00}!!{07103c00}{n}Le{07100700}arn{07100200}ed your lesson, {07100700}Fire Clan{07100600}?!{w}{p}
+eac4ecf3b3caebba	{0866ab0f1e001f008c00}{05051e002f00}Any{07100c00}one{07100200} who{07100a00} gets{07100200} in{07100200} the way{07100100} of{07100100} love{07100700}{07102500}{n}should get kicked{07100a00} by a horse {07101b00}and{07100400} die{07100200}!{07100a00}{05031e002f00}{07102a00}{n}{05031e001f00}Don't you ever{07100100} come back!!{w}{p}
+357199140ab4c522	{0866ac0f1e0018004600}{05051e000100}Oh{07100f00}, wait...{07101e00}{n}{05106000cc51}This{07100300} lady's{07100100} photo{07102800}{n}I'll be{07100200} keepin'{05031e000100}...{06306000}{w}{p}
+3ac2aef660cfe708	{0866ad0f1e001f00a000}{05051e000800}Wh{07100500}y you{07100200}...!{05031e000800}{07106e00}{n}{05031e001f00}Ag{07100200}ain, {07100300}you lot,{07103200}{n}the Fire Clan{07100200}{07100400}{07100300}, have{07100c00} beat{07100700}en me{07100800}?! Noooo{05031e000800}{07102800}!!{w}{p}
+b6bb2358ab41e215	{0866ae0f1e001f00c800}{05051e000800}My{07100a00} fle{07100200}eting{07100500} dream{07100700}...{07101400}{n}You{07100400} lot, {07100f00}the Fire Clan{07100600}{07100400}, {07101400}smashed{07100300} it{07102d00}!{n}This gru{07100400}dge {05031e002f00}{07102800}{05031e001f00}I'll ne{07100300}ver {07100a00}for{07100800}get{07100800}, mark it{05031e000800}!{w}{p}
+506c423815bfd5ef	{0866af0f1e001f001801}{05051e000800}Re{07100800}member this, {07102300}Fire Clan{07100800}{07100200}...{07103000}{n}Even{07100a00} dead, I'll{07100700} have{07100200} my{07100200} re{07100a00}venge{05031e002f00}{07103500}{n}{051063008c65}{05031e001f00}For{07100a00} all{07100c00} time {05031e000800}{07109600}{05031e001f00}I'll{07100f00} haunt{07100400} you{07100300} all{05031e000800}, aaargh!{07104100}!!{06306300}{w}{p}
+ea2f7f41bccab8d9	{0866b00f140018005000}{050514001200}Is he{07100f00} dead {07100200}{05104700e064}this{07100200} time{07100500}, I wonder?{07102b00}{n}{050314001600}Poke, {07100200}poke!{06304700}{w}{p}
+393ae62b7d757392	{0846}{0860b10f}{0701}{05104800f867}Y-{07101400}you'll{07101400} pay for thiiiiis{07102d00}!{0847}{06304800}
+c60cc24524fb54d7	{0866b20f0a0028002800}{05050a001100}Him {07100f00}again{07100600}...{w}{p}
+3cffeacd84a54bec	{0866b30f28001800c800}{050528000100}Thank{07100500} you so much {07101400}for{07100200} saving me.{07105000}{n}{051049000c69}I'm{07100800} the {07100d00}Mo{07100200}ga{07100300}mi fer{07100400}ry{07100200}man's{07100300} daugh{07100900}ter,{07102800}{n}and{07100100} my name is{07100600} Osae.{06304900}{w}{p}
+a38fcb841d1fa8a2	{0866b40f28002200b400}{050528000100}That{07100200} giant{07100a00} monkey{07100200} carried me off,{07102600}{n}and I nearly {07101e00}had to{07100500} become his bride{07100100}.{050328000b00}{07105d00}{n}{050328001800}{05104a002c69}You{07100800} really {07101100}saved{07100600} me{07100200}.{06304a00}{w}{p}
+a2129a3d519dba3f	{0866b50f28001600b400}{050528000100}My{07100100} pa {07100300}must be{07100100} worried sick,{07102d00}{n}so I'll {07100f00}be going now.{050328001200}{07104d00}{n}{05104b007c69}{050328001800}Thank you{07100100} so much!{050328000100}{06304b00}{w}{p}
+dc54bb6f0685a507	{050100004501}{0701}The Daimon Cult's evil reach{n}is still spreading,{n}it seems.{050100000000}{w}{p}{050100004501}{0701}In Shinano Province, they say,{n}Shingen of Matsumoto and Gronushi{n}of Kofu are at a standoff, my boy.{050100000000}{w}{p}
+9f1d186bbe466c7f	{050100004501}{0701}Seems Shinano Province{n}has finally driven out the Daimon Cult.{n}Gronushi means to march on Musashi.{050100000000}{w}{p}
+7304bb7003c6c945	{050101004501}{0701}Sure, these hot springs are peaceful.{n}But if what the Daimon Cult is after{n}is bringing Masakado back...{050101000000}{w}{p}{050101004501}{0701}If Masakado comes back,{n}all of Jipang will be destroyed, dearie.{050101000000}{w}{p}

@@ -6,6 +6,7 @@
     python3 -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then add to text/en.tsv
     python3 -X utf8 tools/batches.py status                 translated / total
     python3 -X utf8 tools/batches.py terms                  rewrite build/terms_bNNN.txt from glossary.md
+    python3 -X utf8 tools/batches.py pairs OUT.txt bNNN ... JP/EN pairs of merged English, for a reviewer
 
 Adapted from the skill's assets/batches.py. Source: the map scripts (build/asm,
 tools/zmp.py) in archive order, one entry per distinct message (its key), with
@@ -218,6 +219,16 @@ def main(argv):
         for p in existing():
             write_terms(p.stem, read_tsv(p), terms)
         print('term lists rewritten for %d batches' % len(existing()))
+        return 0
+    if cmd == 'pairs' and len(args) >= 2:
+        en = read_en()
+        out = []
+        for batch in args[1:]:
+            for r in read_tsv(TL / ('%s.tsv' % batch)):
+                if r[0] in en:
+                    out.append('>> %s | %s | %s\n%s\n' % (r[0], r[1], r[4], en[r[0]]))
+        Path(args[0]).write_text('\n'.join(out), encoding='utf-8')
+        print('%d pairs in %s' % (len(out), args[0]))
         return 0
     if cmd == 'status':
         total = len(script_entries())

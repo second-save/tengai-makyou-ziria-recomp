@@ -229,6 +229,8 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | カラクリ兵 | mechanical soldier | | | |
 | 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
 | 大門様 | Lord Daimon | | | |
+| 看板娘 | hostess / Hostess | | the teahouse hostess (often Orochimaru in disguise) | |
+| 白タカ | the White Hawk | | 白タカ神社 White Hawk Shrine | |
 | ゴーヨック | Goyokku | | Nanbanya's true form | |
 | 照魔燈 | Demon-Seeing Lamp | | | |
 | 白虎 | the White Tiger | | 白虎神社 Byakko Shrine | |
