@@ -131,7 +131,7 @@ def problems(jp, en, form, terms):
     for jps, ens, avoid in terms:
         if not any(has_term(jp_plain, j) for j in jps):
             continue  # Avoid forms are only wrong as translations of this term
-        if not any(e.lower() in en.lower() for e in ens):
+        if not any(e.lower() in TAG.sub('', en).lower() for e in ens):  # codes may split a name
             out.append('glossary: %s -> %s' % (jps[0], ' / '.join(ens)))
         out += ['glossary Avoid: %s' % a for a in avoid if re.search(r'\b%s\b' % re.escape(a), en)]
     try:

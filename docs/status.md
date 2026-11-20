@@ -11,4 +11,8 @@
 - Review pass (reviewer agents, Critical/Important fixed), then an in-game smoke on the Tsuchiura save.
 
 ## Open
+- `{070c SSSS NNNN}` in voiced lines: NNNN equals the number of characters that follow in the Japanese. If the game uses it (typing or voice sync), English segments are longer than the count: check in game; the build could rewrite NNNN to the English length (codes, not prose).
+- Junk rows (data that measures as text) get codes-only output; harmless.
+- Basho haiku signatures are right-aligned with ASCII spaces: check in game.
+- Item-name variables `{0235xxxx}`/`{0236xxxx}` in dialogue fill in names from the executable's item table, still Japanese and not counted in line widths: translate the item table, then re-check those lines with real names.
 - Menus, item names, battle text, yes/no boxes: other text paths, not translated yet.

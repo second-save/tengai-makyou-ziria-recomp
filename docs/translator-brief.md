@@ -24,6 +24,7 @@ Work only on the batches named in your dispatch, one at a time in the order give
 ## Validate
 - While writing, test a doubtful message: `python3 -X utf8 tools/script_text.py fit "English{n}text{w}{p}"` (prints each line's width; exit 1 if over).
 - When the batch is written: `python3 -X utf8 tools/batches.py check <batch>`. Fix every reported id and re-run until it prints `<batch>: OK`.
+- The glossary check reads the text without codes, so a voice code may sit inside a name: keep codes on their voice pieces, don't move them to join a term.
 - `glossary:` errors mean a JP term in the line needs its English form from the glossary. If the term is used in a different sense (e.g. 両 meaning "both", not ryo), reword so the check passes only if that reads naturally; otherwise keep your wording and report it as `UNSURE`.
 
 ## Style

@@ -229,6 +229,26 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | カラクリ兵 | mechanical soldier | | | |
 | 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
 | 大門様 | Lord Daimon | | | |
+| デーモン教 | Demon Cult | | Baal Daimon's pun on the cult's name | |
+| 白カワウソ | the White Otter | | | |
+| 隠密 | spy | | | |
+| お通 | Otsu | | | |
+| 十三港 | Tosaminato | | game furigana とさみなと | Jusan Port |
+| 香月疲弊守 / 香月様 | Lord Katsuki | | lord of Hirosaki Castle | |
+| 大里悦楽守 / 大里様 | Lord Osato | | lord of Yonezawa Castle | |
+| 真妙 | Shinmyo | | monk | |
+| 自来也殿 | Sir Jiraiya | | from lords and Basho | |
+| 憑き姫 | the Spirit Princess / princess possessed | | pun on 月姫; don't reveal early | |
+| 巫女 | shrine maiden / maiden | | | |
+| ヌエ | Nue | | | |
+| 柳生十兵衛 | Yagyu Jubei | | | |
+| 白オオカミ | the White Wolf | | | |
+| 最上の渡し | the Mogami crossing | | | Mogami ferry |
+| 火の都 | the City of Fire | | | |
+| 土蜘蛛 | Earth Spider | | 土蜘蛛一族 the Earth Spider Clan (Princess Ito) | |
+| 黄金都市 | the Golden City | | | |
+| 大門教徒 | Daimon cultist / Daimon believer / Daimon follower | | | |
+| 足利学校 | the Ashikaga School | | | |
 | ホタテ丸 | Potatomaru | | Tsunade/Jiraiya mangling Hoteimaru's name (food pun) | Hotatemaru, Hotcakemaru |
 | 若殿 | the young lord | | 勇気ある若殿 the Brave Young Lord | |
 | 大殿 | the old lord | | lord of Shirakawa Castle | |
