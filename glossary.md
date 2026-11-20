@@ -38,7 +38,7 @@
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 大門教 | the Daimon Cult | | pun on "demon"; members: Daimon cultists | Daimon Church |
-| 宗主 | the High Priest | | Jashinsai's title | |
+| 宗主 | the High Priest / head | | Jashinsai's title; of a clan (武田一族の宗主) "the head" | |
 | 邪神斎 | Jashinsai | | cult leader | |
 | 十三人衆 | the Thirteen | | the cult's thirteen bosses | |
 | 幻王丸 | Gen'omaru | | Jashinsai's elder son | Genomaru |
@@ -201,9 +201,45 @@ Prose rules: 鬼/オニ as a being = "oni" (plural "oni"); 鬼のような etc. 
 Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town of X"; 〜村 "X Village"; 〜城 "X Castle"; 〜神社 "X Shrine"; 〜寺 "X Temple"; 〜山 "Mount X".
 
 ## Decisions from earlier batches
-### Terms (pilot b011-b012)
+### Terms (pilot b011-b012, wave 1)
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 東町区 / 中町区 / 西町区 | the East Ward / the Central Ward / the West Ward | | Edo wards | |
+| 遊技区 | the Amusement Ward | | | |
+| 大門教会区 | the Church Ward | | | |
+| 遊技場 | game hall | | | gaming hall |
+| 闘鬼会 | Oni Tournament | | | |
+| 闇闘鬼場 | Shadow Oni Arena | | | Underground Oni Arena |
+| 闇闘鬼会 | Shadow Oni Tournament | | | |
+| 闘鬼 | Fighting Oni / fighting oni | | | |
+| 無限戦 | Endless Battle | | | |
+| 百鬼戦 | Hundred Oni Battle | | | |
+| 射的 | Shooting Gallery / shooting gallery | | | Target Shooting |
+| 闇の招待状 | Dark Invitation | | | |
+| 白ムササビ | the White Flying Squirrel | | sacred beast | |
+| 影老 | Shadow Elder | | | |
+| 信玄 | Shingen | | ニセ信玄 the false Shingen | |
+| 武田一族 | the Takeda clan | | | |
+| ナメクジ玉 / ヘビ玉 / ガマ玉 | Slug Jewel / Snake Jewel / Toad Jewel | | the three jewels | |
+| 富士浅間大社 | Fuji Sengen Grand Shrine | | | |
+| 青木が原 | Aokigahara | | | |
+| 小角 / オズノ | Ozuno | | game furigana おづの | Ozunu |
+| 鎌倉コロシアム | Kamakura Colosseum | | | |
+| 足下兄弟 | the Ashimoto Brothers | | | |
+| カラクリ兵 | mechanical soldier | | | |
+| 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
+| 大門様 | Lord Daimon | | | |
+| ホタテ丸 | Potatomaru | | Tsunade/Jiraiya mangling Hoteimaru's name (food pun) | Hotatemaru, Hotcakemaru |
+| 若殿 | the young lord | | 勇気ある若殿 the Brave Young Lord | |
+| 大殿 | the old lord | | lord of Shirakawa Castle | |
+| 稲荷女 | Inari Maiden | | | |
+| 戻り石 | Return Stone | | | |
+| 家老 | Chief Retainer / chief retainer | | | |
+| 茶枳尼の香炉 | Dakini Censer | | | |
+| 白ケラ / 白鶏 / 白ムカデ / 白イヌ / 白クジラ | the White Mole Cricket / the White Rooster / the White Centipede / the White Dog / the White Whale | | sacred beasts | |
+| 殺生石 | the Killing Stone | | | |
+| 大門僧 | Daimon monk | | | |
+| 司教 | bishop | | | |
 | 帆曳船 | sailboat | | | |
 | 紅の帆曳船 | the Crimson Sailboat | | | |
 | ムカデ御殿 | the Centipede Palace | | same place as 百足御殿 | |
@@ -222,6 +258,9 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 技力 | skill power | | | |
 | 瀕死 | Near Death | | status | |
 
+- Hoteimaru (missionary, katakana English): playful broken English, "Mister Jiraiya", words like "yes~"; keep it readable.
+- 宗主 of a clan: "the head".
+- Fox cries コン/コ～ン: "yip".
 - Shop name plates: 宿屋 Innkeeper, 武具屋 Armorer, 道具屋 Item Dealer, 雑貨屋 Sundries Dealer, お客さん Customer, 茶屋娘 Teahouse Girl.
 - ガマ仙人のじっちゃん: "my gramps, the Toad Sage" in narration; Jiraiya to him: "old Toad Sage" / "Gramps".
 - Status words: 毒 Poison, 酸 Acid, 瀕死 Near Death.

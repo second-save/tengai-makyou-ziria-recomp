@@ -129,7 +129,9 @@ def problems(jp, en, form, terms):
         out.append('a name takes no line break')
     jp_plain = TAG.sub('', jp)
     for jps, ens, avoid in terms:
-        if any(has_term(jp_plain, j) for j in jps) and not any(e.lower() in en.lower() for e in ens):
+        if not any(has_term(jp_plain, j) for j in jps):
+            continue  # Avoid forms are only wrong as translations of this term
+        if not any(e.lower() in en.lower() for e in ens):
             out.append('glossary: %s -> %s' % (jps[0], ' / '.join(ens)))
         out += ['glossary Avoid: %s' % a for a in avoid if re.search(r'\b%s\b' % re.escape(a), en)]
     try:
