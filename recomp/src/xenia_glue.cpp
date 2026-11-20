@@ -4,15 +4,21 @@
 #include <cstdio>
 #include <cstdlib>
 #include <mach-o/dyld.h>
+#include <cstring>
 #include <memory>
+#include <unordered_map>
 #include <unordered_set>
 
 #include "xenia/base/clock.h"
 #include "xenia/base/logging.h"
+#include "xenia/base/mapped_memory.h"
 #include "xenia/cpu/backend/backend.h"
 #include "xenia/cpu/function.h"
 #include "xenia/cpu/processor.h"
 #include "xenia/cpu/thread_state.h"
+#include "xenia/kernel/kernel_state.h"
+#include "xenia/memory.h"
+#include "xenia/vfs/virtual_file_system.h"
 
 #include "ppc_recomp_shared.h"
 #include "xenia_overrides.h"
@@ -211,4 +217,118 @@ PPC_FUNC(sub_821687F8) {
     ctx.r4.u64 = 0x0010;  // XINPUT_GAMEPAD_START
   }
   __imp__sub_821687F8(ctx, base);
+}
+
+// Translated text. tools/script_text.py builds game:\ziria_en.bin, a table of
+// (FNV-1a 64 of the original message, translation). The table is copied into
+// guest memory once; the expander below then reads translations from there.
+namespace {
+
+// Same rules as measure() in tools/script_text.py; keep the two in step.
+int ArgBytes(uint8_t c, uint8_t s) {
+  switch (c << 8 | s) {
+    case 0x0100: case 0x0101: case 0x0102: return 0;
+    case 0x0235: case 0x0236: return 2;
+    case 0x0501: case 0x0503: case 0x0504: case 0x0505: case 0x0510: return 4;
+    case 0x0600: case 0x0630: return 2;
+    case 0x070b: case 0x0710: return 2;
+    case 0x070c: return 4;
+    case 0x0848: case 0x0850: case 0x0860: case 0x0870: return 2;
+    case 0x0863: case 0x0864: return 6;
+    case 0x0865: case 0x0866: return 8;
+  }
+  return (c == 0x02 || c == 0x03 || c == 0x07 || c == 0x08) ? 0 : -1;
+}
+
+// Length of the message at p, terminator included; 0 if it isn't one.
+uint32_t MeasureMessage(const uint8_t* p, uint32_t limit) {
+  uint32_t i = 0;
+  while (i + 1 < limit) {
+    const uint8_t c = p[i], s = p[i + 1];
+    if (c == 0) {
+      return s == 0 ? i + 2 : 0;
+    }
+    if ((c >= 0x81 && c <= 0x9f) || (c >= 0xe0 && c <= 0xfc)) {
+      i += 2;
+    } else if ((c >= 0x20 && c < 0x7f) || (c >= 0xa1 && c <= 0xdf)) {
+      i += 1;
+    } else {
+      const int a = ArgBytes(c, s);
+      if (a < 0) {
+        return 0;
+      }
+      i += 2 + a;
+    }
+  }
+  return 0;
+}
+
+uint64_t Fnv64(const uint8_t* p, uint32_t n) {
+  uint64_t h = 0xcbf29ce484222325ull;
+  for (uint32_t i = 0; i < n; i++) {
+    h = (h ^ p[i]) * 0x100000001b3ull;
+  }
+  return h;
+}
+
+// key -> guest address of the translation.
+using TextTable = std::unordered_map<uint64_t, uint32_t>;
+
+TextTable* LoadTextTable(XCtx* x) {
+  auto* table = new TextTable();
+  auto* entry =
+      x->kernel_state->file_system()->ResolvePath("game:\\ziria_en.bin");
+  if (!entry) {
+    return table;
+  }
+  auto map = entry->OpenMapped(xe::MappedMemory::Mode::kRead);
+  const uint8_t* d = map ? map->data() : nullptr;
+  uint32_t count = 0;
+  if (!d || map->size() < 8 || memcmp(d, "ZEN1", 4) ||
+      (memcpy(&count, d + 4, 4), 8 + uint64_t(count) * 16 > map->size())) {
+    fprintf(stderr, "recomp: ziria_en.bin: not a text table, ignored\n");
+    return table;
+  }
+  const uint8_t* blob = d + 8 + count * 16;
+  const uint32_t blob_size = uint32_t(map->size() - (blob - d));
+  const uint32_t guest = x->kernel_state->memory()->SystemHeapAlloc(blob_size);
+  memcpy(x->kernel_state->memory()->TranslateVirtual<uint8_t*>(guest), blob,
+         blob_size);
+  for (uint32_t i = 0; i < count; i++) {
+    uint64_t key;
+    uint32_t offset;
+    memcpy(&key, d + 8 + i * 16, 8);
+    memcpy(&offset, d + 16 + i * 16, 4);
+    (*table)[key] = guest + offset;
+  }
+  fprintf(stderr, "recomp: ziria_en.bin: %u messages\n", count);
+  return table;
+}
+
+}  // namespace
+
+// The text expander (message, buffer, ...): copies a message into its
+// buffer, expanding names and numbers. Every message the scripts show passes
+// through it, so a translation goes in by changing the message pointer.
+// ZIRIA_TEXT_LOG=1 prints each message's key, to find a line seen on screen.
+PPC_FUNC_IMPL(__imp__sub_822BFF88);
+PPC_FUNC(sub_822BFF88) {
+  static TextTable* table =
+      LoadTextTable(reinterpret_cast<RecompFrame*>(&ctx)->x);
+  static const bool log = getenv("ZIRIA_TEXT_LOG");
+  if (!table->empty() || log) {
+    const uint8_t* p = base + ctx.r3.u32;
+    if (const uint32_t n = MeasureMessage(p, 4096)) {
+      const uint64_t key = Fnv64(p, n);
+      auto it = table->find(key);
+      if (log) {
+        fprintf(stderr, "recomp: text %016llx %s\n", (unsigned long long)key,
+                it == table->end() ? "-" : "translated");
+      }
+      if (it != table->end()) {
+        ctx.r3.u64 = it->second;
+      }
+    }
+  }
+  __imp__sub_822BFF88(ctx, base);
 }
