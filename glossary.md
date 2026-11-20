@@ -229,10 +229,24 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | カラクリ兵 | mechanical soldier | | | |
 | 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
 | 大門様 | Lord Daimon | | | |
+| ゴーヨック | Goyokku | | Nanbanya's true form | |
+| 照魔燈 | Demon-Seeing Lamp | | | |
+| 白虎 | the White Tiger | | 白虎神社 Byakko Shrine | |
+| 千葉周作 | Chiba Shusaku | | | |
+| 風神の斧 / 雷神の斧 / 双神の斧 | Wind God Axe / Thunder God Axe / Twin God Axe | | | |
+| ヘビの弓矢 | Snake Bow | | | |
+| 白フクロウ / 白シシ / 白ツル / 白カメ / 白ウシ / 白ミズチ | the White Owl / the White Shishi / the White Crane / the White Turtle / the White Ox / the White Mizuchi | | sacred beasts | |
+| 諏訪大社 | Suwa Grand Shrine | | 上諏訪大社 Kamisuwa, 下諏訪大社 Shimosuwa | |
+| 鏡の宝物庫 | the Mirror Treasury | | | |
+| 伊藤一刀斎 / 一刀斎 | Ito Ittosai / Ittosai | | 一刀斎斬り Ittosai Slash | |
+| 南蛮屋 | Nanbanya | | Tsunade's mangling バンバン屋 = Bangbangya | |
+| scrolls 月光 / 雷光 / 禁印 / 星寝 / 冬枯 / 青松 / 文殊 / 乱牛 | Moonlight / Lightning / Seal / Starsleep / Winterblight / Green Pine / Monju / Rampage Ox | | divine-power scrolls (not table-matched) | |
+| 白カニ / 白タヌキ | the White Crab / the White Tanuki | | sacred beasts | |
+| 土偶ロボ | Dogu Robo | | | |
+| 異人 | foreigner | | | |
 | デーモン教 | Demon Cult | | Baal Daimon's pun on the cult's name | |
 | 白カワウソ | the White Otter | | | |
 | 隠密 | spy | | | |
-| お通 | Otsu | | | |
 | 十三港 | Tosaminato | | game furigana とさみなと | Jusan Port |
 | 香月疲弊守 / 香月様 | Lord Katsuki | | lord of Hirosaki Castle | |
 | 大里悦楽守 / 大里様 | Lord Osato | | lord of Yonezawa Castle | |
@@ -280,6 +294,8 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 
 - Hoteimaru (missionary, katakana English): playful broken English, "Mister Jiraiya", words like "yes~"; keep it readable.
 - 宗主 of a clan: "the head".
+- お通 (a woman's name) = Otsu; not お通し ("let through").
+- 四天王・泥黒/暗鉄/銀老/金剛 without 鬼 in the remake: still Deikokuki / Antetsuki / Ginroki / Kongoki.
 - Fox cries コン/コ～ン: "yip".
 - Shop name plates: 宿屋 Innkeeper, 武具屋 Armorer, 道具屋 Item Dealer, 雑貨屋 Sundries Dealer, お客さん Customer, 茶屋娘 Teahouse Girl.
 - ガマ仙人のじっちゃん: "my gramps, the Toad Sage" in narration; Jiraiya to him: "old Toad Sage" / "Gramps".
