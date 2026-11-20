@@ -180,3 +180,67 @@ Resume here:
 
 Helpers: `recomp/tools/ppcdis.py <default.exe> <hex address> [count] [--stop]` disassembles from the flat image (needs `pip install capstone` in a venv).
 Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/MacOS/XeniOS`.
+
+## STATE 2026-11-19 (later session) — supersedes "Blocked on disk space" above
+- Disk is fine (about 105 GB free). `./xb setup` succeeded after repairing four submodule checkouts the full disk had left empty (mesa, discord-rpc, disruptorplus, spirv2air: `git read-tree HEAD && git checkout-index -a` inside each).
+- **New blocker: full Xcode is not installed** (only Command Line Tools). `./xb build --config=release` fails at the Metal shaders: `xcrun: unable to find utility "metal"`. Needs Xcode from the App Store, then `sudo xcode-select -s /Applications/Xcode.app` and, on recent Xcode, `xcodebuild -downloadComponent MetalToolchain`. Everything else was being built with `cmake --build build --config Release -- -k 0` (log: `build/xenios_build2.log`; result not checked).
+- Backend design, revised after reading the source (nothing compiled yet):
+  - **Hybrid, keep the A64 JIT backend.** It still serves kernel trampolines and import thunks. Only game functions become `RecompFunction : GuestFunction`.
+  - XeniOS patch is three small edits, no header changes: a factory hook in `XexModule::CreateFunction` (`cpu/xex_module.cc`), skip `frontend_->DefineFunction` in `Processor::DemandFunction` when `machine_code()` is already non-null, and an optional `add_subdirectory` of our runtime in `app/CMakeLists.txt`. Save it as `recomp/patches/xenios.patch`.
+  - **MMIO needs no macro override:** `MMIOHandler::TryDecodeLoadStore` decodes ordinary arm64 `ldr/str w`, so clang-compiled stores fault and get handled like JIT ones (unverified at run time).
+  - Preempt handler is already public: `xe::cpu::backend::preempt_yield_handler(ctx)`; clear `preempt_requested` before calling it.
+  - No change to XenonRecomp's `PPCContext`: the glue wraps it in a frame (`ctx`, then pointer to the preempt flag, then the Xenia context) and recovers it from `&ctx`.
+  - Vector registers: Xenia `v[n].u32[i]` equals XenonRecomp `v.u32[3-i]`. CR, XER, FPSCR need not cross the boundary.
+  - `XThread::Reenter` unwinds with a C++ exception on macOS, so the generated code must keep exceptions enabled.
+- **Written and compiling, never run** (the app cannot link until the Metal shaders build):
+  - `recomp/src/xenia_overrides.h`: force-included macros (`PPC_HOST_PTR`, `PPC_SAFEPOINT`, `PPC_CALL_INDIRECT_FUNC`).
+  - `recomp/src/xenia_glue.cpp`: function factory, `RecompFunction::CallImpl`, `RecompCallXenia` (imports and any address we did not recompile), `RecompPreempt`. Env var `ZIRIA_JIT=1` turns the factory off so the same binary runs the game on the JIT for comparison.
+  - `recomp/tools/gen_import_stubs.py --xenia <ppc_func_mapping.cpp>`: one stub per import plus the thunk list.
+  - `recomp/xenia/CMakeLists.txt`: OBJECT libraries `ziria_ppc` and `ziria_glue`, linked into `xenia-app`.
+  - `recomp/patches/xenios.patch`: apply with `git -C thirdparty/XeniOS apply ../../recomp/patches/xenios.patch` (already applied in the working tree).
+- Build: `cd thirdparty/XeniOS && PATH=<repo>/thirdparty/.venv/bin:$PATH cmake build -DXENIA_RECOMP_DIR=<repo>/recomp/xenia` (done once, cached), then `cmake --build build --config Release`. All 120 generated files, the stubs and the glue compile; their only outside symbols are libc, fmt and Xenia.
+- Once Xcode is in: finish the build, run `build/bin/macOS/Release/Xenia-edge.app` first with `ZIRIA_JIT=1` (step 2 of the handoff), then without. Expect first-run problems in: host stack depth on fibers, an MMIO access clang emitted as something other than a 32-bit `ldr/str`, v32-v127 not crossing the boundary, setjmp/longjmp addresses still unset in `ziria.toml`.
+- The standalone runtime (`recomp/src/main.cpp`, `kernel.h`, `recomp/CMakeLists.txt`) is superseded by this and can be deleted once the XeniOS route runs.
+
+## RECOMPILED CODE REACHES THE TITLE SCREEN (2026-11-19, evening) — read this first
+- Xcode 27.2 is installed with its Metal toolchain (`xcodebuild -downloadComponent MetalToolchain`). `xcode-select` still points at the Command Line Tools, so every build command needs `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+- **Result: the game's own code, compiled to arm64 C++, runs inside the XeniOS build through the Sofdec/ADX logos, both logo movies and audio start, to the title screen** (`build/reference/recomp_title.png`), alive after 55 s with no crash. Not driven past the title: nobody has pressed START on this build yet, so new game, maps and battles are untested.
+- The same binary with `ZIRIA_JIT=1` runs the game on XeniOS's JIT and reaches the same point (log comparison only).
+- Fixed on the way:
+  - `setjmp_address = 0x82691000`, `longjmp_address = 0x82690CE0` in `ziria.toml`. libjpeg's error path longjmps while loading `banner0.tga`; without these a callee-saved register came back as 0.
+  - XenonRecomp: `vpkd3d128` and `vupkd3d128` type 3 (two half floats), semantics taken from XeniOS (`ppc_emit_altivec.cc`, `a64_seq_vector.cc`). In `recomp/patches/xenonrecomp.patch`.
+- Still emitted as `__builtin_debugtrap()` (1 site each, not hit so far): a `blrl` and an `mtlr`.
+- Loop: edit, then `build/mk.sh` (builds `xenia-app`), then `build/run_rc.sh <seconds>` (runs, kills, prints crash lines). Both scripts live in the ignored `build/` dir; recreate from this description if lost. Regenerating code is the handoff recipe (`rm -f recomp/ppc/*`, XenonRecomp under `alarm`), then `build/mk.sh` (about 3 min).
+- Crash triage that worked: the glue prints `recomp: image slide 0x...` to stderr; XeniOS logs "Host-side crash ... host PC"; `atos -o <binary> -s <slide> <pc>` names the `sub_XXXXXXXX`. For traps: `lldb -b -o "settings set platform.plugin.darwin.ignored-exceptions EXC_BAD_ACCESS" -o "process handle SIGSEGV SIGBUS -p true -s false -n false" -o run -o bt`.
+- Window screenshots: `build/winid <pid>` (from `build/winid.swift`) gives the window id for `screencapture -x -o -l <id>`. Plain `screencapture -x` grabs whatever is in front, which was the user's browser.
+- Next: play past the title (needs a person or an input script), then the first battle, which is where Canary used to hang.
+
+## LETTER HANG FIXED, MOVIE SKIP (2026-11-20) — read this first
+- **Symptom (user, recompiled build):** new game, the letter scene: voice clips loop, the "press A" marker never shows, cannot advance. XeniOS's own JIT (`ZIRIA_JIT=1`) passes the scene, so it was our code.
+- **Cause 1 (the hang): XenonRecomp emitted `switch (ctx.rN.u64)` for jump tables.** The guest indexes with the low 32 bits. The letter script (`sub_821BF400`, state at `+376`, script pointer at `0x82B837B0`, entries `{int cmd, float wait}`; cmd >= 0 = voice id, -1 next line, -2 wait, -3 page end, -4 end) does `addi r10,r3,4` on a zero-extended negative cmd, so the 64-bit value was `0x1_0000_000x` and hit `default: __builtin_unreachable()`. Now `.u32` (711 switches). In `xenonrecomp.patch`.
+- **Cause 2 (black screen right after the letter): two jump tables XenonAnalyse missed** because the bounds check is not right before the table: `0x821CE828` (r25, 9 labels) and `0x821F3878` (r10, 58 labels). Appended by hand at the end of `recomp/config/ziria_switch_tables.toml`; **re-append if that file is ever regenerated by XenonAnalyse.** Before that the `bctr` went through `RecompCallXenia` to a mid-function address, which Xenia JIT-compiled as a function.
+- New diagnostic: the glue prints `recomp: XXXXXXXX runs on the JIT (called from ...)` when recompiled code calls a code address that is neither a recompiled function nor an import. Any such line means a missed function or jump table. None up to the first free-roam room.
+- **mftb**: was the host counter (24 MHz on Apple Silicon), now `PPC_QUERY_TIMEBASE()` -> `xe::Clock::QueryGuestTickCount()` (the 50 MHz clock Xenia reports). 4 sites. Correct, but it was not the letter bug.
+- **Movie skip:** `sub_821687F8(index, skip_mask, pad_source, name)` is the movie player; story movies pass mask 0 (unskippable), logos pass 0x1010 (A|START). The glue overrides it and passes START when the mask is 0. Recompiled build only (not under `ZIRIA_JIT=1`).
+- Verified: auto-press run reaches the hero standing free in the first room, same as the JIT run (screenshots compared). Not verified: audio by ear, anything later, real controller play.
+- **Tools added**
+  - `ZIRIA_AUTOPRESS=1` (in `xenios.patch`, `xam_input.cc`): taps A, START every 8th tap. Gets from boot to the first room in about 200 s with the movie skip.
+  - `build/auto.sh <tag> <seconds> <shot every N s> [xenia args]`: auto-press run, window shots and a contact sheet in `build/auto_<tag>/sheet.jpg`, output in `x.out`. Prefix `ZIRIA_JIT=1` for the reference (needs about 500 s, no movie skip).
+  - `recomp/tools/fnasm.sh <ADDR>`: PPC listing of one recompiled function.
+  - Guest profiler for free: `sample <pid> 5` shows `sub_XXXXXXXX` frames of the running fibers. `lldb` from the Command Line Tools crashes on this binary now; did not retry with Xcode's.
+  - `-DZIRIA_BISECT=ON` (cmake, in the XeniOS build dir) + `ZIRIA_JIT_RANGE=lo:hi` + `build/bisect.py lo hi chunks [timeout]`: runs an address range on the JIT. **It did not find this bug** (mixed mode crashes for some ranges, and the bug needed no single range), so do not trust a "no chunk passes" result. Left in because it is small; delete if it stays unused.
+  - What did work: trace file reads (voice clip offsets differ) -> find the caller by hooking functions in the glue with a strong `PPC_FUNC(sub_X)` that logs and calls `__imp__sub_X`, walking the guest back chain (`sp = [sp]`, saved LR at `[sp-8]`) -> read the function with `fnasm.sh` next to its generated C++.
+- Side effects on this Mac: `defaults write com.xenia.edge ApplePersistenceIgnoreState -bool YES` (stops the "reopen windows?" dialog after a kill). Running several instances at once can crash XeniOS's Metal shader threads at startup (their race, shared shader cache).
+- Next: play on from the first room to the first battle (see the section below).
+
+## FIRST ROOM "FREEZE" WAS THE INPUT AID (2026-11-20, resolved)
+- Automated runs showed the first room pixel-identical for minutes. The user then played by hand (keyboard): the hero walks down the stairs and out of the house, and the in-game menu works. So the freeze only happens under `ZIRIA_AUTOPRESS`, and its stick/d-pad walking never moved the hero, even on the JIT. Don't trust the aid past the first room.
+- Facts learned on the way, still true: `sub_82527FC0` is a nanosecond timer (`1e9` at `0x82064180`, 20 ns/tick at `0x82EBBDEC`); `sub_824B91D0` is the game's QueryPerformanceCounter; the main loop runs at 60 fps and `0x8253B08C` is its vsync wait.
+- Fixed on the way: `blrl` was a `__builtin_debugtrap()`, now an indirect call (`xenonrecomp.patch`). No trap sites are left in the generated code.
+- Keyboard (XeniOS binds physical key positions): A = the key right of L, B = the one after it; WASD = stick/d-pad, arrows = camera, X = START, Z = BACK, L = X button, P = Y button. Rebind with `keybind_*` in the per-game config if needed.
+
+## BOOT CRASH IN XENIOS'S SHADER THREADS (2026-11-20) — XeniOS bug, worked around
+- **Symptom:** about 1 boot in 5 dies within 2 s, right after "Loaded 112 pipeline descriptions, 59 shader translations needed", in a `Metal Shaders N` thread: `operator new` inside `SpirvShader::PublishBindings` <- `MetalCommandProcessor::TranslateAndCompileHostShader` <- `AsyncCompileThread`. That is the heap already being corrupt. The game's main thread has not run yet.
+- **Not ours:** `ZIRIA_JIT=1` boots crash too (4/20; recompiled 3/30). Guard malloc (`DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib`) hides it (0/4), consistent with a thread race. Looked at and cleared: the library cache lookup (locked), `PublishBindings` (guarded), `ucode_disasm_buffer_` (draw thread only). Next suspect if anyone digs: `TranslateShadersForStorage` creating translations on the shader objects while the compile threads are already working on other modifications of the same shader.
+- **Workaround:** `~/.local/share/Xenia/config/485507D2.config.toml` (per-game, outside the repo) sets `[GPU] async_shader_compilation = false`: 0/35 boot crashes, and the game still runs to the first room. The cost is a stutter the first time each shader is seen. Delete that file to undo.
+- **Lesson:** XeniOS saves command-line overrides into `~/.local/share/Xenia/xenia-edge.config.toml`. Test runs with `--volume=0` muted the user's config (restored to 100, the default). `build/auto.sh` no longer passes it. Never pass a cvar on the command line that you don't want saved.

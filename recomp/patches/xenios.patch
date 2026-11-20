@@ -1,0 +1,97 @@
+diff --git a/src/xenia/app/CMakeLists.txt b/src/xenia/app/CMakeLists.txt
+index 2ece8a932..ca556bc05 100644
+--- a/src/xenia/app/CMakeLists.txt
++++ b/src/xenia/app/CMakeLists.txt
+@@ -99,6 +99,11 @@ target_link_libraries(xenia-app PRIVATE
+   glslang-spirv
+ )
+ 
++# Optional ahead-of-time compiled game code.
++if(XENIA_RECOMP_DIR)
++  add_subdirectory(${XENIA_RECOMP_DIR} ${CMAKE_BINARY_DIR}/recomp)
++endif()
++
+ # Architecture-specific backend
+ if(XE_TARGET_X86_64)
+   target_link_libraries(xenia-app PRIVATE xenia-cpu-backend-x64)
+diff --git a/src/xenia/cpu/processor.cc b/src/xenia/cpu/processor.cc
+index a6239f03b..ae7542d31 100644
+--- a/src/xenia/cpu/processor.cc
++++ b/src/xenia/cpu/processor.cc
+@@ -986,7 +986,9 @@ bool Processor::DemandFunction(Function* function) {
+       static_cast<DynamicCodeModule*>(module)->BoundFunction(
+           static_cast<GuestFunction*>(function));
+     }
+-    if (!frontend_->DefineFunction(static_cast<GuestFunction*>(function),
++    // A precompiled function (precompiled_function_factory) already has code.
++    if (!static_cast<GuestFunction*>(function)->machine_code() &&
++        !frontend_->DefineFunction(static_cast<GuestFunction*>(function),
+                                    debug_info_flags_)) {
+       function->set_status(Symbol::Status::kFailed);
+       return false;
+diff --git a/src/xenia/cpu/xex_module.cc b/src/xenia/cpu/xex_module.cc
+index 775a18143..ae4a0d8b3 100644
+--- a/src/xenia/cpu/xex_module.cc
++++ b/src/xenia/cpu/xex_module.cc
+@@ -1508,7 +1508,17 @@ bool XexModule::GetPageSectionType(uint32_t address,
+   return false;
+ }
+ 
++// Set by a build that carries ahead-of-time compiled code for the title.
++// Returns null for addresses it does not cover.
++std::unique_ptr<GuestFunction> (*precompiled_function_factory)(
++    Module* module, uint32_t address) = nullptr;
++
+ std::unique_ptr<Function> XexModule::CreateFunction(uint32_t address) {
++  if (precompiled_function_factory) {
++    if (auto function = precompiled_function_factory(this, address)) {
++      return function;
++    }
++  }
+   return std::unique_ptr<Function>(
+       processor_->backend()->CreateGuestFunction(this, address));
+ }
+diff --git a/src/xenia/kernel/xam/xam_input.cc b/src/xenia/kernel/xam/xam_input.cc
+index bfb8786f1..1385db314 100644
+--- a/src/xenia/kernel/xam/xam_input.cc
++++ b/src/xenia/kernel/xam/xam_input.cc
+@@ -7,6 +7,8 @@
+  ******************************************************************************
+  */
+ 
++#include <ctime>
++
+ #include "xenia/base/logging.h"
+ #include "xenia/emulator.h"
+ #include "xenia/hid/input.h"
+@@ -157,6 +159,30 @@ dword_result_t XamInputGetState_entry(dword_t user_index, dword_t flags,
+     }
+   }
+ 
++  // Test aid (ziriar): ZIRIA_AUTOPRESS=1 taps A, and START every 8th tap, so a
++  // run can get through menus and dialogue with nobody at the controller.
++  static const bool autopress = getenv("ZIRIA_AUTOPRESS") != nullptr;
++  if (autopress && input_state && actual_user_index == 0) {
++    static uint32_t calls = 0;
++    const uint32_t tap = calls++ / 12;  // 12 polls down, 12 polls up
++    result = X_ERROR_SUCCESS;
++    input_state->packet_number = calls;
++    // ZIRIA_AUTOPRESS=<seconds>: after that long, stop tapping and walk
++    // instead, with a new stick direction every 240 polls.
++    static const time_t walk_at = time(nullptr) + atoi(getenv("ZIRIA_AUTOPRESS"));
++    static const bool walks = atoi(getenv("ZIRIA_AUTOPRESS")) > 1;
++    if (walks && time(nullptr) >= walk_at) {
++      const uint32_t dir = calls / 240 * 3 % 4;
++      input_state->gamepad = {};
++      (dir & 1 ? input_state->gamepad.thumb_ly : input_state->gamepad.thumb_lx) =
++          dir & 2 ? -32767 : 32767;
++    } else if (tap & 1) {
++      input_state->gamepad.buttons = (tap & 15) == 15
++                                         ? hid::X_INPUT_GAMEPAD_START
++                                         : hid::X_INPUT_GAMEPAD_A;
++    }
++  }
++
+   if (input_state && result == X_ERROR_SUCCESS) {
+     // Only system callers see the guide button, which belongs to the console.
+     if (!(flags & kInputFlagSystem)) {

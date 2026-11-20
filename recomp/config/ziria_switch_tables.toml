@@ -24726,3 +24726,85 @@ labels = [
     0x826A4E90,
 ]
 
+
+# ---- added by hand: no bounds check right before the table, XenonAnalyse misses these ----
+[[switch]]
+base = 0x821CE828
+r = 25
+default = 0x821CEF74
+labels = [
+    0x821CE864,
+    0x821CEB74,
+    0x821CEB74,
+    0x821CEB74,
+    0x821CEB74,
+    0x821CEB74,
+    0x821CE95C,
+    0x821CEA38,
+    0x821CEAC4,
+]
+
+[[switch]]
+base = 0x821F3878
+r = 10
+default = 0x821F3978
+labels = [
+    0x821F3978,
+    0x821F39A0,
+    0x821F39CC,
+    0x821F39FC,
+    0x821F3BA0,
+    0x821F3BF8,
+    0x821F3C10,
+    0x821F3C24,
+    0x821F3C7C,
+    0x821F3DA0,
+    0x821F3ED0,
+    0x821F4D3C,
+    0x821F5000,
+    0x821F5278,
+    0x821F5290,
+    0x821F52EC,
+    0x821F52FC,
+    0x821F39E4,
+    0x821F6844,
+    0x821F6950,
+    0x821F6988,
+    0x821F69C0,
+    0x821F69F8,
+    0x821F3A58,
+    0x821F3AB0,
+    0x821F3B50,
+    0x821F676C,
+    0x821F6818,
+    0x821F3B88,
+    0x821F6A70,
+    0x821F52E8,
+    0x821F52F4,
+    0x821F52A8,
+    0x821F53DC,
+    0x821F5414,
+    0x821F544C,
+    0x821F5564,
+    0x821F55B0,
+    0x821F568C,
+    0x821F56E8,
+    0x821F5728,
+    0x821F5754,
+    0x821F5914,
+    0x821F5974,
+    0x821F59D0,
+    0x821F5C6C,
+    0x821F5D48,
+    0x821F5E14,
+    0x821F6074,
+    0x821F6290,
+    0x821F63E0,
+    0x821F6514,
+    0x821F6610,
+    0x821F6648,
+    0x821F66F0,
+    0x821F6494,
+    0x821F64D4,
+    0x821F5B50,
+]
