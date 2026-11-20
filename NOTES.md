@@ -244,3 +244,25 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 - **Not ours:** `ZIRIA_JIT=1` boots crash too (4/20; recompiled 3/30). Guard malloc (`DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib`) hides it (0/4), consistent with a thread race. Looked at and cleared: the library cache lookup (locked), `PublishBindings` (guarded), `ucode_disasm_buffer_` (draw thread only). Next suspect if anyone digs: `TranslateShadersForStorage` creating translations on the shader objects while the compile threads are already working on other modifications of the same shader.
 - **Workaround:** `~/.local/share/Xenia/config/485507D2.config.toml` (per-game, outside the repo) sets `[GPU] async_shader_compilation = false`: 0/35 boot crashes, and the game still runs to the first room. The cost is a stutter the first time each shader is seen. Delete that file to undo.
 - **Lesson:** XeniOS saves command-line overrides into `~/.local/share/Xenia/xenia-edge.config.toml`. Test runs with `--volume=0` muted the user's config (restored to 100, the default). `build/auto.sh` no longer passes it. Never pass a cvar on the command line that you don't want saved.
+
+## EVENT SKIP: WHAT WE KNOW (2026-11-20, not built yet)
+- User wants START (+ confirm) to skip in-engine conversations for playtesting. Boot to first room is ~195 s with auto-press, nearly all of it events.
+- **Event interpreter:** `sub_821AC608` (77 KB, one big opcode switch), called per frame from `sub_82184CE8` <- frame loop `sub_82155B00` <- main loop `sub_82159488` (its 18-way switch on r20 is the game mode). Script context pointer at `0x82B6CFD4`; context `+4` = event id, `+28` = script program counter.
+- **Built-in skip:** at the top of the interpreter: if the mask at `0x82B6CA50` is non-zero, the event id at `0x82B6BEAC` matches context `+4`, and a button in the mask was just pressed (pad struct pointer at `0x826DD908`, `+4` = buttons), the program counter becomes the address at `0x82B6CFCC` and the registration is cleared. A script command registers it (sub-command 0: mask, event id, target; 10: clear). **The opening never registers it**, so a skip has to supply its own target, and jumping past a script would also skip the flags, items (the letter) and map changes it sets. Unsafe without understanding the opcodes.
+- **Debug ini:** the disc has `ziria.ini`, the developers' startup script (`[EVENT] = false`, `[MAP]`, `[PLYPOS]`, `[MOVIE_SKIP]`, `[RAPID]`...). The retail build never opens it and its parser is stripped; the flags it set may still exist as globals.
+- **Fast-forward experiments (none good enough, all removed):** times are boot to first room with auto-press.
+
+  | Change | Time |
+  | --- | --- |
+  | baseline | 196 s |
+  | rapid A | 181 s |
+  | no vblank cap | 170 s |
+  | storage timing off | 197 s |
+  | `time_scalar = 4` | 143 s |
+  | `time_scalar = 4` + rapid A | 138 s |
+  | `time_scalar = 8` | 201 s |
+  | draw 1 frame in 8 | no gain, plus scenes stall |
+
+  At 4× the voiced letter speeds up about 4×, but ordinary dialogue stays at roughly one line per 5 s. The pad is polled about 75 times a second whatever the clock. What limits dialogue at 4× is not found.
+- Faking voice status (`adxt_GetStat`, `sub_82647968`, status byte at handle `+1`: 3 playing, 4 decode end, 5 play end) for the voice sequencer `sub_8216E850` makes lines advance, then the opening hangs on an empty text box. The text follows the clip's playback time (`sub_82647eb0`). Doing it from boot hangs the logos.
+- **Practical answer for now:** save with 中断 (menu, last entry) once past the intro and load that save for testing.
