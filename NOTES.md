@@ -237,7 +237,7 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 - Automated runs showed the first room pixel-identical for minutes. The user then played by hand (keyboard): the hero walks down the stairs and out of the house, and the in-game menu works. So the freeze only happens under `ZIRIA_AUTOPRESS`, and its stick/d-pad walking never moved the hero, even on the JIT. Don't trust the aid past the first room.
 - Facts learned on the way, still true: `sub_82527FC0` is a nanosecond timer (`1e9` at `0x82064180`, 20 ns/tick at `0x82EBBDEC`); `sub_824B91D0` is the game's QueryPerformanceCounter; the main loop runs at 60 fps and `0x8253B08C` is its vsync wait.
 - Fixed on the way: `blrl` was a `__builtin_debugtrap()`, now an indirect call (`xenonrecomp.patch`). No trap sites are left in the generated code.
-- Keyboard (XeniOS binds physical key positions): A = the key right of L, B = the one after it; WASD = stick/d-pad, arrows = camera, X = START, Z = BACK, L = X button, P = Y button. Rebind with `keybind_*` in the per-game config if needed.
+- Keyboard (XeniOS binds physical key positions): A = the key right of L, B = the one after it; WASD = stick/d-pad, arrows = camera, X = START, Z = BACK, L = X button, P = Y button. Rebind with `keybind_*` in the global `~/.local/share/Xenia/xenia-edge.config.toml` (the per-game file loads after the keyboard driver has read its bindings). The wx front end maps keys by the character they type (`TranslateKeyCode` in `window_wx.cc`), so on a Canadian French layout the B key (`è`) is dropped; `keybind_b = "0xDE M"` adds M (2026-11-20, backup `xenia-edge.config.toml.bak`).
 
 ## BOOT CRASH IN XENIOS'S SHADER THREADS (2026-11-20) — XeniOS bug, worked around
 - **Symptom:** about 1 boot in 5 dies within 2 s, right after "Loaded 112 pipeline descriptions, 59 shader translations needed", in a `Metal Shaders N` thread: `operator new` inside `SpirvShader::PublishBindings` <- `MetalCommandProcessor::TranslateAndCompileHostShader` <- `AsyncCompileThread`. That is the heap already being corrupt. The game's main thread has not run yet.
@@ -265,9 +265,9 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 
   At 4× the voiced letter speeds up about 4×, but ordinary dialogue stays at roughly one line per 5 s. The pad is polled about 75 times a second whatever the clock. What limits dialogue at 4× is not found.
 - Faking voice status (`adxt_GetStat`, `sub_82647968`, status byte at handle `+1`: 3 playing, 4 decode end, 5 play end) for the voice sequencer `sub_8216E850` makes lines advance, then the opening hangs on an empty text box. The text follows the clip's playback time (`sub_82647eb0`). Doing it from boot hangs the logos.
-- **Practical answer for now:** save with 中断 (menu, last entry) once past the intro and load that save for testing.
+- **Practical answer for now:** save at an inn once past the intro and load that save for testing. (The last menu entry, 中断, goes back to the title screen; it does not save.)
 
 ## DEBUG INI `[EVENT] = false`: TRIED, DROPPED (2026-11-20)
 - Re-implemented in the glue (hook on the event updater `sub_82184CE8`, clearing the main event script pc at context `0x82B6CFD4` `+28`). New Game reached the field in ~25 s, but the map had no NPCs and the game hung after winning a battle: too much depends on event scripts. Code reverted (never committed); the disc's `ziria.ini` is back as shipped (`;[EVENT] = false`).
 - The retail build has no parser for `ziria.ini` at all; any key would have to be re-implemented by hand.
-- **Decision:** test the old way. Movies are skippable; play the intro once, save with 中断, load that save.
+- **Decision:** test the old way. Movies are skippable; play the intro once, save at an inn, load that save. The user has saves at the inn of the second town (2026-11-20).
