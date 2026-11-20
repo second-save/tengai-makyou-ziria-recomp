@@ -5,6 +5,7 @@
     python3 -X utf8 tools/batches.py check                  every line of text/en.tsv
     python3 -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then add to text/en.tsv
     python3 -X utf8 tools/batches.py status                 translated / total
+    python3 -X utf8 tools/batches.py terms                  rewrite build/terms_bNNN.txt from glossary.md
 
 Adapted from the skill's assets/batches.py. Source: the map scripts (build/asm,
 tools/zmp.py) in archive order, one entry per distinct message (its key), with
@@ -146,6 +147,13 @@ def existing():
     return sorted(TL.glob('b[0-9][0-9][0-9].tsv'))
 
 
+def write_terms(name, batch_rows, terms):
+    jps = ' '.join(TAG.sub('', r[4]) for r in batch_rows)
+    used = ['%s\t%s\n' % (j, ' / '.join(ens)) for jpl, ens, _ in terms for j in jpl if has_term(jps, j)]
+    (ROOT / 'build' / ('terms_%s.txt' % name)).write_text(
+        ''.join(used) or '(no glossary terms in this batch)\n', encoding='utf-8', newline='\n')
+
+
 def split(size):
     """Numbers on from the last batch; leaves out ids already batched or translated."""
     TL.mkdir(parents=True, exist_ok=True)
@@ -174,10 +182,7 @@ def split(size):
                                           e['form'], 'plate' if e['form'] == 'name' else '3x792px',
                                           e['jp']) for e in batch]
         path.write_text('\n'.join(rows) + '\n', encoding='utf-8', newline='\n')
-        jps = ' '.join(TAG.sub('', e['jp']) for e in batch)
-        used = ['%s\t%s\n' % (j, ' / '.join(ens)) for jpl, ens, _ in terms for j in jpl if has_term(jps, j)]
-        (ROOT / 'build' / ('terms_%s.txt' % name)).write_text(
-            ''.join(used) or '(no glossary terms in this batch)\n', encoding='utf-8', newline='\n')
+        write_terms(name, read_tsv(path), terms)
     print('%d new batches in %s, %d ids already batched or translated' % (len(batches), TL, len(taken)))
 
 
@@ -206,6 +211,12 @@ def main(argv):
     cmd, args = argv[0], argv[1:]
     if cmd == 'split':
         return split(int(args[args.index('--size') + 1]) if '--size' in args else 3500)
+    if cmd == 'terms':
+        terms = glossary()
+        for p in existing():
+            write_terms(p.stem, read_tsv(p), terms)
+        print('term lists rewritten for %d batches' % len(existing()))
+        return 0
     if cmd == 'status':
         total = len(script_entries())
         print('%d / %d messages translated' % (len(read_en()), total))

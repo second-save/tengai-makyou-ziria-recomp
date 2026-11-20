@@ -201,4 +201,29 @@ Prose rules: 鬼/オニ as a being = "oni" (plural "oni"); 鬼のような etc. 
 Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town of X"; 〜村 "X Village"; 〜城 "X Castle"; 〜神社 "X Shrine"; 〜寺 "X Temple"; 〜山 "Mount X".
 
 ## Decisions from earlier batches
-(none yet)
+### Terms (pilot b011-b012)
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 帆曳船 | sailboat | | | |
+| 紅の帆曳船 | the Crimson Sailboat | | | |
+| ムカデ御殿 | the Centipede Palace | | same place as 百足御殿 | |
+| 火の勇者 | Fire Hero | | plural Fire Heroes | |
+| 神通力の剣 | Divine Sword | | | |
+| 大門の乗船証 | Daimon Boarding Pass | | | |
+| 水戸の手形 | Mito Pass | | | |
+| 風の護符 | Wind Charm | | | |
+| 白ナマズ | the White Catfish | | sacred beast | |
+| 白シカ | the White Deer | | sacred beast | |
+| 大門教会 | Daimon Cult church / Daimon church | | | |
+| 預り所 | storehouse / Storehouse | | name plate "Storehouse" | |
+| 極楽浄土 | the Pure Land | | | |
+| ご老公様 / ご老公 | His Lordship | | Lord Mito | |
+| 体力 | stamina | | | |
+| 技力 | skill power | | | |
+| 瀕死 | Near Death | | status | |
+
+- Shop name plates: 宿屋 Innkeeper, 武具屋 Armorer, 道具屋 Item Dealer, 雑貨屋 Sundries Dealer, お客さん Customer, 茶屋娘 Teahouse Girl.
+- ガマ仙人のじっちゃん: "my gramps, the Toad Sage" in narration; Jiraiya to him: "old Toad Sage" / "Gramps".
+- Status words: 毒 Poison, 酸 Acid, 瀕死 Near Death.
+- A speaker label can be wrong (the script's name table is a guess): follow what the line itself shows (a woman using アタイ is a woman).
+- Junk rows (a stray kanji or two around a code, e.g. 囮羨{0200}): output just the codes.
