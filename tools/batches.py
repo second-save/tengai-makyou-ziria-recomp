@@ -1,0 +1,247 @@
+"""Translation batches (docs/translator-brief.md): split, check, merge.
+
+    python3 -X utf8 tools/batches.py split [--size 3500]   work/tl/bNNN.tsv + build/terms_bNNN.txt
+    python3 -X utf8 tools/batches.py check bNNN ...         a batch's work/tl/bNNN.out.tsv
+    python3 -X utf8 tools/batches.py check                  every line of text/en.tsv
+    python3 -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then add to text/en.tsv
+    python3 -X utf8 tools/batches.py status                 translated / total
+
+Adapted from the skill's assets/batches.py. Source: the map scripts (build/asm,
+tools/zmp.py) in archive order, one entry per distinct message (its key), with
+the map name and, when the script names one, the speaker. English lives in
+text/en.tsv (key<TAB>English, plain ASCII in the script_text form); batches
+(Japanese) live in work/, which git ignores.
+Batch TSV: id, context (map | speaker), form, limit, JP. Output: id<TAB>English.
+"""
+import os
+import re
+import struct
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(__file__))
+import script_text as st  # noqa: E402
+import zmp  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+GAME = ROOT / 'Tengai Makyou Ziria - Haruka naru Jipang'
+ASM = ROOT / 'build/asm'
+TL = ROOT / 'work/tl'
+EN = ROOT / 'text/en.tsv'
+GLOSSARY = ROOT / 'glossary.md'
+MAX_ENTRIES = 150
+
+TAG = re.compile(r'\{[^}]*\}')
+FREE = {'{n}'}  # the English places line breaks itself
+
+
+def kind(ch):
+    if '぀' <= ch <= 'ゟ':
+        return 'hiragana'
+    if '゠' <= ch <= 'ヿ':
+        return 'katakana'
+    if '一' <= ch <= '鿿' or ch == '々':
+        return 'kanji'
+    return 'other'
+
+
+def has_term(jp, term):
+    """term occurs as a whole kana or kanji run: ミン isn't in タイミング."""
+    for m in re.finditer(re.escape(term), jp):
+        a, b = m.start(), m.end()
+        if (a == 0 or kind(jp[a - 1]) != kind(term[0])) and (b == len(jp) or kind(jp[b]) != kind(term[-1])):
+            return True
+    return False
+
+
+def glossary():
+    """[(JP forms, EN forms, avoid forms)] from glossary.md tables."""
+    rows = []
+    for line in GLOSSARY.read_text(encoding='utf-8').splitlines():
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if line.startswith('|') and len(cells) >= 2 and cells[0] not in ('JP', '') and not set(cells[0]) <= set('-: '):
+            avoid = [x.strip() for x in cells[4].split(',') if x.strip()] if len(cells) > 4 else []
+            jps = [x.strip() for x in cells[0].split('/') if x.strip()]
+            ens = [x.strip() for x in cells[1].split('/') if x.strip()]
+            # "the Toad Sage" is matched as "Toad Sage"
+            ens = [re.sub(r'^the ', '', e) for e in ens]
+            rows.append((jps, ens, avoid))
+    return rows
+
+
+def script_entries():
+    """[{id, jp, map, speaker, form}] in archive order, first place of each message."""
+    names = {}
+    for z, o, s, name in zmp.entries(str(GAME)):
+        names.setdefault('%s_%08x.asm' % (z[:3], o[3]), name)
+    seen, out = set(), []
+    for fn in sorted(os.listdir(ASM)):
+        d = (ASM / fn).read_bytes()
+        code = struct.unpack_from('<I', d, 0)[0]
+        msgs = st.messages(d)
+        speakers = [b for off, b in msgs if off < code and b'\x01' not in b and len(b) <= 26]
+        for off, b in msgs:
+            key = '%016x' % st.fnv64(b)
+            if key in seen:
+                continue
+            seen.add(key)
+            text = st.render(b)
+            m = re.match(r'\{0501([0-9a-f]{2})', text)
+            who = ''
+            if m and int(m.group(1), 16) < len(speakers):
+                who = st.render(speakers[int(m.group(1), 16)])
+            form = 'name' if off < code and b in speakers else 'dlg'
+            out.append({'id': key, 'jp': text, 'map': names.get(fn, fn), 'speaker': who, 'form': form})
+    return out
+
+
+def read_en():
+    if not EN.exists():
+        return {}
+    rows = [line.rstrip('\n').split('\t') for line in EN.read_text(encoding='utf-8').splitlines()
+            if line and not line.startswith('#')]
+    return {r[0]: r[1] for r in rows}
+
+
+def write_en(en):
+    lines = ['# key\tEnglish (script_text form, plain ASCII); tools/batches.py merge adds to this\n']
+    lines += ['%s\t%s\n' % kv for kv in en.items()]
+    EN.write_text(''.join(lines), encoding='utf-8', newline='\n')
+
+
+def problems(jp, en, form, terms):
+    """Every rule, on one translated message."""
+    if not en.strip():
+        return ['empty English']
+    out = []
+    plain = TAG.sub('', en)
+    if bad := sorted({c for c in plain if not (' ' <= c <= '~') or c in '{}'}):
+        out.append('characters other than plain ASCII: %s' % bad)
+    if '\t' in en or re.search(r'\\u[0-9a-fA-F]{4}', en):
+        out.append('tab or escape in the English')
+    want = [t for t in TAG.findall(jp) if t not in FREE]
+    have = [t for t in TAG.findall(en) if t not in FREE]
+    if want != have:
+        out.append('codes differ (keep every {...} except {n}, same order): JP %s EN %s' % (want, have))
+    if form == 'name' and '{n}' in en:
+        out.append('a name takes no line break')
+    jp_plain = TAG.sub('', jp)
+    for jps, ens, avoid in terms:
+        if any(has_term(jp_plain, j) for j in jps) and not any(e.lower() in en.lower() for e in ens):
+            out.append('glossary: %s -> %s' % (jps[0], ' / '.join(ens)))
+        out += ['glossary Avoid: %s' % a for a in avoid if re.search(r'\b%s\b' % re.escape(a), en)]
+    try:
+        out += st.check_text(en)
+    except (KeyError, ValueError) as e:
+        out.append('bad tag: %s' % e)
+    return out
+
+
+def read_tsv(path):
+    return [line.split('\t') for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+
+
+def existing():
+    return sorted(TL.glob('b[0-9][0-9][0-9].tsv'))
+
+
+def split(size):
+    """Numbers on from the last batch; leaves out ids already batched or translated."""
+    TL.mkdir(parents=True, exist_ok=True)
+    taken = {r[0] for p in existing() for r in read_tsv(p)} | set(read_en())
+    n = max((int(p.stem[1:]) for p in existing()), default=0)
+    batches, cur, chars = [], [], 0
+    for e in script_entries():
+        if e['id'] in taken:
+            continue
+        c = len(TAG.sub('', e['jp']))
+        if cur and (chars + c > size or len(cur) >= MAX_ENTRIES):
+            batches.append(cur)
+            cur, chars = [], 0
+        cur.append(e)
+        chars += c
+    if cur:
+        batches.append(cur)
+    terms = glossary()
+    for batch in batches:
+        n += 1
+        name = 'b%03d' % n
+        path = TL / ('%s.tsv' % name)
+        if path.exists():
+            sys.exit('%s already exists' % path)
+        rows = ['%s\t%s%s\t%s\t%s\t%s' % (e['id'], e['map'], (' | ' + e['speaker']) if e['speaker'] else '',
+                                          e['form'], 'plate' if e['form'] == 'name' else '3x792px',
+                                          e['jp']) for e in batch]
+        path.write_text('\n'.join(rows) + '\n', encoding='utf-8', newline='\n')
+        jps = ' '.join(TAG.sub('', e['jp']) for e in batch)
+        used = ['%s\t%s\n' % (j, ' / '.join(ens)) for jpl, ens, _ in terms for j in jpl if has_term(jps, j)]
+        (ROOT / 'build' / ('terms_%s.txt' % name)).write_text(
+            ''.join(used) or '(no glossary terms in this batch)\n', encoding='utf-8', newline='\n')
+    print('%d new batches in %s, %d ids already batched or translated' % (len(batches), TL, len(taken)))
+
+
+def check_batch(batch, terms):
+    src = {r[0]: r for r in read_tsv(TL / ('%s.tsv' % batch))}
+    want = list(src)
+    out_path = TL / ('%s.out.tsv' % batch)
+    if not out_path.exists():
+        return ['%s missing' % out_path.name], {}
+    rows = [(r[0], '\t'.join(r[1:])) for r in read_tsv(out_path)]
+    bad = []
+    got = [r[0] for r in rows]
+    if got != want:
+        dup = sorted(i for i, c in Counter(got).items() if c > 1)
+        bad.append('ids differ: missing %s extra %s duplicate %s (order must match too)'
+                   % (sorted(set(want) - set(got))[:8], sorted(set(got) - set(want))[:8], dup[:8]))
+    for eid, en in rows:
+        if eid in src:
+            bad += ['%s: %s: %r' % (eid, p, en) for p in problems(src[eid][4], en, src[eid][2], terms)]
+    return bad, dict(rows)
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    cmd, args = argv[0], argv[1:]
+    if cmd == 'split':
+        return split(int(args[args.index('--size') + 1]) if '--size' in args else 3500)
+    if cmd == 'status':
+        total = len(script_entries())
+        print('%d / %d messages translated' % (len(read_en()), total))
+        return 0
+    terms = glossary()
+    names = [a for a in args if a != '--overwrite']
+    if cmd == 'check' and not names:
+        jp = {e['id']: e for e in script_entries()}
+        bad = ['%s: %s' % (k, p) for k, v in read_en().items()
+               for p in problems(jp[k]['jp'], v, jp[k]['form'], terms)] if jp else []
+        print('%d lines, %d problems' % (len(read_en()), len(bad)))
+        print('\n'.join(bad[:200]))
+        return 1 if bad else 0
+    if cmd not in ('check', 'merge') or not names:
+        sys.exit(__doc__)
+    new, failed = {}, 0
+    for batch in names:
+        bad, rows = check_batch(batch, terms)
+        new.update(rows)
+        failed += bool(bad)
+        print('%s: %s' % (batch, 'OK' if not bad else '%d problems' % len(bad)))
+        for line in bad:
+            print('  ' + line)
+    if failed:
+        return 1
+    if cmd == 'merge':
+        en = read_en()
+        clash = [k for k in new if k in en and en[k] != new[k]]
+        if clash and '--overwrite' not in args:
+            sys.exit('%d ids would lose their English (e.g. %s): pass --overwrite if that is meant' % (len(clash), clash[0]))
+        en.update(new)
+        write_en(en)
+        print('merged %d; text/en.tsv has %d' % (len(new), len(en)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.exit(main(sys.argv[1:]))

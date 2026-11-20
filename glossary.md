@@ -1,0 +1,204 @@
+# Glossary - Tengai Makyou Ziria: Haruka naru Jipang (Xbox 360, 2006)
+
+## Policy (user rulings, 2026-11-21; options and reasons in docs/decisions.md)
+- **Honorifics dropped.** Respect goes into English wording: 様 -> "Lord/Lady/Princess" or "my lord/my lady"; ちゃん/くん/さん -> nothing or a friendly form ("little Miyo" only if the tone calls for it). Given names, no family-first inversion issues (period Japanese names stay in Japanese order: Yanagisawa Yoshiyasu).
+- **Romanization:** Hepburn without macrons (Jiraiya, Ryu, Otoko); where the 2023 LIPEMCO! PC Engine patch has a form for the same name, use it. Readings for places come from the game's own furigana dictionary (build/ruby_raw.txt).
+- **Register:** lively, natural modern English with an Edo-period flavor (ryo, shrines, lords, inns). Character quirks and dialects become English devices; jokes and puns are adapted so they still land. No translator notes.
+- **Full words, no abbreviations.** The dialogue box holds 3 lines of 792 px (about 45 characters each); `tools/script_text.py check` is the gate.
+- **Approval:** fully pre-approved run; report at the end.
+
+## Characters
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 自来也 / ジライア | Jiraiya | | hero, Fire Clan, raised by the Toad Sage on Mount Tsukuba; introduced as a 旅役者 | Ziria, Jiraia |
+| 綱手 / ツナデ | Tsunade | | Fire Clan (Slug Clan), super-strong girl | |
+| 大蛇丸 / オロチ丸 | Orochimaru | | Fire Clan (Snake Clan); raised by Grand Councilor Yanagisawa in this version | |
+| ガマ仙人 | the Toad Sage | | Jiraiya's master on Mount Tsukuba | Gama Sennin, Toad Hermit |
+| ナメクジ仙人 | the Slug Sage | | raised Tsunade | |
+| 雲切 | Kumogiri | | leader of the righteous thieves, Jiraiya's senior | |
+| 美代 | Miyo | | | Miyo-chan |
+| 月姫 | Princess Tsuki | | the Shogun's daughter | Tsukihime |
+| ショーグン / 将軍 | the Shogun | | ruler of Bando, in Edo | |
+| 柳沢吉保 / 吉保 | Yanagisawa Yoshiyasu / Yoshiyasu | | 大老 | |
+| 大老 | Grand Councilor | | | |
+| 水戸黄門 | Lord Mito | | the retired vice-shogun; スケさん Suke, カクさん Kaku | |
+| 芭蕉 | Basho | | joins temporarily | |
+| 悪路王 / あくろう王 | King Akuro | | oni king of Taga Castle | |
+| 高星丸 | Takomaru | | King Akuro's son (たこうまる) | |
+| 金太 | Kinta | | tanuki cub | |
+| ホテイ丸 | Hoteimaru | | inventor missionary | |
+| グロヌシ / 愚呂主 | Gronushi | | | |
+| ボクデン | Bokuden | | sword master; ボクデン斬り Bokuden Slash | |
+| ムサシ | Musashi (the swordsman) | | ムサシ斬り Musashi Slash; don't confuse with the province | |
+| ジュウベイ | Jubei | | ジュウベイ斬り Jubei Slash | |
+| 千葉シュウサク | Chiba Shusaku | | シュウサク斬り Shusaku Slash | |
+| マサカド | Masakado | | the demon sealed long ago | |
+
+## The Daimon Cult
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 大門教 | the Daimon Cult | | pun on "demon"; members: Daimon cultists | Daimon Church |
+| 宗主 | the High Priest | | Jashinsai's title | |
+| 邪神斎 | Jashinsai | | cult leader | |
+| 十三人衆 | the Thirteen | | the cult's thirteen bosses | |
+| 幻王丸 | Gen'omaru | | Jashinsai's elder son | Genomaru |
+| 水王丸 | Suiomaru | | Jashinsai's second son | |
+| 四天王 | the Four Generals | | Gen'omaru's four: 泥黒鬼 Deikokuki, 暗鉄鬼 Antetsuki, 銀老鬼 Ginroki, 金剛鬼 Kongoki | |
+| 強門 / ゴーモン | Gomon | | | |
+| 玉藻姫 / タマモ姫 | Princess Tamamo | | | |
+| 弾正 / ダンジョウ | Danjo | | | |
+| カーメンカーメン | Kamen Kamen | | | |
+| 萬頭 / マントー | Manto | | | |
+| ドーマン | Doman | | posed as Shingen (ニセ信玄 the false Shingen) | |
+| 糸姫 / イト姫 | Princess Ito | | | |
+| 南蛮屋 | Nanbanya | | shopkeeper | |
+| 蛇姫 | Princess Hebi | | Orochimaru's sister | Snake Princess |
+| 鬼道仙 | Kidosen | | | |
+| コウモリ夜太 | Yota the Bat | | | |
+| バールダイモン | Baal Daimon | | the cult's god | |
+
+## Clans and lore
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 火の一族 | the Fire Clan | | | |
+| 化体成山 | Kataiseizan | | the half-beast clans | |
+| ガマ族 / ヘビ族 / ナメクジ族 | the Toad Clan / the Snake Clan / the Slug Clan | | | |
+| 神獣 | sacred beast | | 白ネコ the White Cat, 白ガマ the White Toad, 白リュウ the White Dragon, 白ザル the White Monkey, 白ヘビ the White Snake | |
+| 両 | ryo | | currency: "30 ryo" | gold |
+| 旅役者 | traveling actor | | | |
+
+## Places (readings from the game's furigana)
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| ジパング | Jipang | | | Zipangu |
+| 坂東 | Bando | | the eastern region | |
+| 筑波 | Tsukuba | | 筑波山 Mount Tsukuba | |
+| 土浦 | Tsuchiura | | 土浦町 Tsuchiura (town) | |
+| 霞ヶ浦 | Lake Kasumigaura | | | |
+| 磐毛 | Banmo | | | |
+| 陸羽 | Rikuu | | | |
+| 陸奥 | Mutsu | | | |
+| 信濃 | Shinano | | | |
+| 富士 | Fuji | | 富士山 Mount Fuji | |
+| 相模 | Sagami | | | |
+| 千葉 | Chiba | | | |
+| 武蔵 | Musashi | | the province | |
+| 江戸 | Edo | | 江戸城 Edo Castle | |
+| 獄門島 | Gokumon Island | | | |
+| 白河 | Shirakawa | | 白河の関 the Shirakawa Barrier | |
+| 取手 | Toride | | 取手の渡り橋 the Toride bridge | |
+
+## Places and names (terms pass, 2026-11-21)
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 筑波山 | Mount Tsukuba | |  | |
+| 富士山 | Mount Fuji | |  | |
+| 江戸城 | Edo Castle | |  | |
+| 土浦町 | Tsuchiura | |  | |
+| 土浦城 | Tsuchiura Castle | |  | |
+| 雲切の里 | Kumogiri's hideout | | the thieves' village in each province | |
+| 善光寺 | Zenkoji Temple | |  | |
+| 長野村 | Nagano Village | |  | |
+| 長野村善光寺 | Zenkoji Temple in Nagano Village | |  | |
+| 恐山 | Mount Osore | |  | |
+| 塩山 | Enzan | |  | |
+| 白河城 | Shirakawa Castle | |  | |
+| 白河町 | Shirakawa | |  | |
+| 白河の関 | the Shirakawa Barrier | |  | |
+| 多賀城 | Taga Castle | |  | |
+| 多賀町 | Taga | |  | |
+| 神奈川村 | Kanagawa Village | |  | |
+| 松本町 | Matsumoto | |  | |
+| 松本城 | Matsumoto Castle | |  | |
+| 碓氷峠 | Usui Pass | |  | |
+| 平泉村 | Hiraizumi Village | |  | |
+| 小田原町 | Odawara | |  | |
+| 小田原城 | Odawara Castle | |  | |
+| 太田村 | Ota Village | |  | |
+| 出羽三山 | the Three Mountains of Dewa | |  | |
+| 修善寺村 | Shuzenji Village | |  | |
+| 修善寺 | Shuzenji | |  | |
+| 久留里城 | Kururi Castle | |  | |
+| 久留里町 | Kururi | |  | |
+| 黒骨村 | Kurobone Village | |  | |
+| 黒骨鉱山 | the Kurobone Mine | |  | |
+| 高尾山 | Mount Takao | |  | |
+| 鎌倉町 | Kamakura | |  | |
+| 鎌倉城 | Kamakura Castle | |  | |
+| 酸ヶ湯温泉 | Sukayu Hot Springs | |  | |
+| 蔵王温泉 | Zao Hot Springs | |  | |
+| 熱海温泉 | Atami Hot Springs | |  | |
+| 米沢城 | Yonezawa Castle | |  | |
+| 米沢町 | Yonezawa | |  | |
+| 勿来の関 | the Nakoso Barrier | |  | |
+| 久慈の関 | the Kuji Barrier | |  | |
+| 箱根の関 | the Hakone Barrier | |  | |
+| 前橋町 | Maebashi | |  | |
+| 前橋城 | Maebashi Castle | |  | |
+| 鹿島神社 | Kashima Shrine | |  | |
+| 香取神社 | Katori Shrine | |  | |
+| 潮来村 | Itako Village | |  | |
+| 弘前町 | Hirosaki | |  | |
+| 弘前城 | Hirosaki Castle | |  | |
+| 川越町 | Kawagoe | |  | |
+| 富士見神社 | Fujimi Shrine | |  | |
+| 六郷村 | Rokugo Village | |  | |
+| 鳴子村 | Naruko Village | |  | |
+| 蛇泉洞 | Jasen Cave | |  | |
+| 白虎神社 | Byakko Shrine | |  | |
+| 甲府城 | Kofu Castle | |  | |
+| 甲府町 | Kofu | |  | |
+| 水戸町 | Mito | |  | |
+| 水戸城 | Mito Castle | |  | |
+| 月山 | Mount Gassan | |  | |
+| 羽黒山 | Mount Haguro | |  | |
+| 湯殿山 | Mount Yudono | |  | |
+| 戸隠山 | Mount Togakushi | |  | |
+| 忍町 | Oshi | |  | |
+| 忍城 | Oshi Castle | |  | |
+| 御殿場町 | Gotemba | |  | |
+| 岩槻町 | Iwatsuki | |  | |
+| 岩槻城 | Iwatsuki Castle | |  | |
+| 八幡村 | Yahata Village | |  | |
+| 赤城山 | Mount Akagi | |  | |
+| 諏訪湖 | Lake Suwa | |  | |
+| ニ荒山 | Mount Futara | |  | |
+| ニ荒山神社 | Futarasan Shrine | |  | |
+| 宇都宮城 | Utsunomiya Castle | |  | |
+| 宇都宮町 | Utsunomiya | |  | |
+| 下諏訪村 | Shimosuwa Village | |  | |
+| 上諏訪村 | Kamisuwa Village | |  | |
+| 上高地村 | Kamikochi Village | |  | |
+| 猿田神社 | Saruta Shrine | |  | |
+| 沼津村 | Numazu Village | |  | |
+| 土崎町 | Tsuchizaki | |  | |
+| 三浦村 | Miura Village | |  | |
+| 三島村 | Mishima Village | |  | |
+| 阿武隈洞 | Abukuma Cave | |  | |
+| 猫魔村 | Nekoma Village | |  | |
+| 中禅寺湖 | Lake Chuzenji | |  | |
+| 成田山 | Mount Narita | |  | |
+| 百足御殿 | the Centipede Palace | |  | |
+| 富士国 | Fuji Province | |  | |
+| 信濃国 | Shinano Province | |  | |
+| 陸奥国 | Mutsu Province | |  | |
+| 千葉国 | Chiba Province | |  | |
+| 武蔵国 | Musashi Province | |  | |
+| コロシアム | Colosseum | |  | |
+| ヤブシラズ | Yabushirazu | | the forest where the White Toad is sealed: "Yabushirazu Woods" | |
+| ムテキオー | Mutekio | | PCE-era name some lines still use | |
+| トウベイ | Tobei | | carpenter in Banmo | |
+| イタコ | itako | | spirit medium; "itako medium" on first use is fine | |
+| ライジングボール | Rising Ball | |  | |
+| ミズチ | Mizuchi | |  | |
+| アラハバキ | Arahabaki | |  | |
+| キングワーム | King Worm | |  | |
+| キュウビ | Kyubi | | nine-tailed fox form | |
+| ファイアファイター | Fire Fighter | |  | |
+| 異国 | foreign / abroad / overseas / other lands | | | |
+
+Prose rules: 鬼/オニ as a being = "oni" (plural "oni"); 鬼のような etc. may be "fiendish". 悪魔 = "demon".
+Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town of X"; 〜村 "X Village"; 〜城 "X Castle"; 〜神社 "X Shrine"; 〜寺 "X Temple"; 〜山 "Mount X".
+
+## Decisions from earlier batches
+(none yet)

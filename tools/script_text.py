@@ -15,6 +15,7 @@ usage: script_text.py extract ASM_DIR OUT.tsv      key, count, first place, text
        script_text.py build IN.tsv OUT.bin          IN.tsv rows: key<TAB>text
        script_text.py check IN.tsv                  lines too wide, pages too long
        script_text.py sync-ink GLUE.cpp             copy text/glyph_ink.tsv into kInk
+       script_text.py fit "English{n}text"          width of each line (box: 792 px, 3 lines)
 English goes in as plain ASCII. build turns it into the font's full-width
 glyphs (fullwidth()), and the runtime spaces those proportionally using
 text/glyph_ink.tsv; line_width() gives the same widths for checking.
@@ -244,10 +245,11 @@ def line_width(glyphs, ink):
     return w
 
 
-def pages(text):
-    """[[line, ...], ...] of glyph text, tags dropped, split at {n} and {p}."""
+def pages(text, glyphs=True):
+    """[[line, ...], ...] of glyph text (or the text as written), tags dropped,
+    split at {n} and {p}."""
     out = [[]]
-    for part in re.split(r'(\{[^}]*\})', fullwidth(text)):
+    for part in re.split(r'(\{[^}]*\})', fullwidth(text) if glyphs else text):
         if part == '{n}':
             out[-1].append('')
         elif part == '{p}':
@@ -269,7 +271,7 @@ def check_text(text, ink=None):
         for glyphs in page:
             w = line_width(glyphs, ink)
             if w > BOX_WIDTH:
-                problems.append('%d px > %d: %s' % (w, BOX_WIDTH, glyphs))
+                problems.append('%d px > %d' % (w, BOX_WIDTH))
     return problems
 
 
@@ -335,6 +337,15 @@ def main():
     if args[:1] == ['check'] and len(args) == 2:
         problems = check(args[1])
         print('\n'.join(problems) or 'ok')
+        sys.exit(1 if problems else 0)
+    if args[:1] == ['fit'] and len(args) == 2:
+        ink = load_ink()
+        for i, (page, raw) in enumerate(zip(pages(args[1]), pages(args[1], False)), 1):
+            for glyphs, line in zip(page, raw):
+                w = line_width(glyphs, ink)
+                print('page %d  %4d px %s  %s' % (i, w, 'OVER' if w > BOX_WIDTH else 'ok  ', line))
+        problems = check_text(args[1])
+        print('\n'.join(problems) or 'fits')
         sys.exit(1 if problems else 0)
     if args[:1] == ['sync-ink'] and len(args) == 2:
         print('in step' if sync_ink(args[1]) else 'updated ' + args[1])
