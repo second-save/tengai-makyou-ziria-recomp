@@ -1,11 +1,13 @@
 // Plugs the recompiled game code into XeniOS: game functions run as compiled
 // C++, everything else (kernel imports, kernel trampolines) stays with Xenia.
 // Design notes: NOTES.md, "Runtime on XeniOS".
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <mach-o/dyld.h>
 #include <cstring>
 #include <memory>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -274,6 +276,9 @@ uint64_t Fnv64(const uint8_t* p, uint32_t n) {
 // key -> guest address of the translation.
 using TextTable = std::unordered_map<uint64_t, uint32_t>;
 
+// The last plain-text expansion: the speaker's name on the plate.
+std::string last_name;
+
 TextTable* LoadTextTable(XCtx* x) {
   auto* table = new TextTable();
   auto* entry =
@@ -331,4 +336,207 @@ PPC_FUNC(sub_822BFF88) {
     }
   }
   __imp__sub_822BFF88(ctx, base);
+  // A speaker's name, kept for the name plate (see SpacePlate): plain text,
+  // no codes. Messages start with codes, so they never replace it.
+  const char* out = reinterpret_cast<const char*>(base + ctx.r3.u32);
+  const size_t n = strnlen(out, 65);
+  if (n && n <= 64 &&
+      std::all_of(out, out + n, [](char ch) { return uint8_t(ch) >= 0x20; })) {
+    last_name.assign(out, n);
+  }
+}
+
+// Proportional spacing in the dialogue box. The box lays text out on a grid
+// of 36 px cells (window +276 columns, +280 rows, +284 records of 52 bytes;
+// record +0/+4 = column/row as floats, or pixels when +48 == 2 as on the
+// name plate). English is written with the font's full-width letters, whose
+// ink sits inside the cell; moving each record so the ink follows a pen gives
+// proportional text. Widths come from text/glyph_ink.tsv
+// (tools/measure_glyphs.py); keep the two in step.
+namespace {
+
+constexpr float kCell = 36;
+constexpr float kGap = 3;     // between ink of neighbouring letters
+constexpr float kSpace = 11;  // full-width space in English text
+constexpr int kDialogueCols = 22, kDialogueRows = 4, kWideCols = 64;
+
+struct Ink {
+  uint16_t code;
+  uint8_t left, right;
+};
+constexpr Ink kInk[] = {
+    {0x8260, 6, 29}, {0x8261, 8, 27}, {0x8262, 8, 27}, {0x8263, 7, 28},
+    {0x8264, 8, 27}, {0x8265, 8, 27}, {0x8266, 7, 28}, {0x8267, 5, 29},
+    {0x8268, 13, 22}, {0x8269, 11, 24}, {0x826a, 6, 29}, {0x826b, 8, 27},
+    {0x826c, 3, 32}, {0x826d, 6, 29}, {0x826e, 7, 28}, {0x826f, 8, 27},
+    {0x8270, 7, 28}, {0x8271, 6, 29}, {0x8272, 9, 26}, {0x8273, 6, 29},
+    {0x8274, 6, 29}, {0x8275, 6, 29}, {0x8276, 2, 33}, {0x8277, 6, 29},
+    {0x8278, 6, 29}, {0x8279, 8, 27}, {0x8281, 10, 25}, {0x8282, 8, 27},
+    {0x8283, 11, 24}, {0x8284, 9, 26}, {0x8285, 11, 24}, {0x8286, 12, 23},
+    {0x8287, 9, 26}, {0x8288, 8, 27}, {0x8289, 14, 22}, {0x828a, 14, 22},
+    {0x828b, 8, 27}, {0x828c, 14, 21}, {0x828d, 4, 31}, {0x828e, 9, 26},
+    {0x828f, 10, 25}, {0x8290, 9, 26}, {0x8291, 8, 26}, {0x8292, 11, 24},
+    {0x8293, 12, 24}, {0x8294, 12, 23}, {0x8295, 9, 26}, {0x8296, 8, 27},
+    {0x8297, 4, 31}, {0x8298, 8, 27}, {0x8299, 9, 26}, {0x829a, 11, 24},
+    {0x824f, 9, 26}, {0x8250, 10, 24}, {0x8251, 9, 26}, {0x8252, 9, 26},
+    {0x8253, 8, 26}, {0x8254, 9, 26}, {0x8255, 9, 26}, {0x8256, 9, 26},
+    {0x8257, 9, 26}, {0x8258, 9, 26}, {0x8149, 15, 20}, {0x8148, 9, 26},
+    {0x8169, 23, 33}, {0x816a, 2, 12}, {0x8143, 2, 7}, {0x817c, 6, 29},
+    {0x8144, 2, 7}, {0x8146, 15, 20}, {0x8147, 15, 20}, {0x8195, 5, 29},
+    {0x815e, 3, 33}, {0x8193, 4, 31}, {0x817b, 6, 29}, {0x8181, 6, 29},
+    {0x8196, 8, 27}, {0x816d, 25, 33}, {0x816e, 2, 10}, {0x8183, 7, 28},
+    {0x8184, 7, 28}, {0x8190, 10, 25}, {0x8197, 3, 31}, {0x8160, 3, 32},
+    {0x8167, 22, 34}, {0x8168, 1, 12}, {0x8165, 29, 34}, {0x8166, 1, 6},
+    {0x814d, 13, 22}, {0x815d, 13, 22}, {0x8194, 8, 27},
+};
+
+const Ink* FindInk(uint16_t code) {
+  for (const Ink& i : kInk) {
+    if (i.code == code) return &i;
+  }
+  return nullptr;
+}
+
+float LoadF(uint8_t* base, uint32_t a) {
+  const uint32_t u = PPC_LOAD_U32(a);
+  float f;
+  memcpy(&f, &u, 4);
+  return f;
+}
+
+void StoreF(uint8_t* base, uint32_t a, float f) {
+  uint32_t u;
+  memcpy(&u, &f, 4);
+  PPC_STORE_U32(a, u);
+}
+
+// Steps over one token of text. Returns the character's Shift-JIS code
+// (ASCII as is), or 0 for a control code, setting *code_out to the code
+// (e.g. 0x0100 newline, 0x0102 new page); -1 at a byte that isn't text.
+int NextToken(const uint8_t*& p, uint16_t* code_out) {
+  const uint8_t c = p[0];
+  if ((c >= 0x81 && c <= 0x9f) || (c >= 0xe0 && c <= 0xfc)) {
+    *code_out = uint16_t(c << 8 | p[1]);
+    p += 2;
+    return 1;
+  }
+  if (c >= 0x20 && c < 0x7f) {
+    *code_out = c;
+    p += 1;
+    return 1;
+  }
+  const int a = c ? ArgBytes(c, p[1]) : -1;
+  if (a < 0) return -1;
+  *code_out = uint16_t(c << 8 | p[1]);
+  p += 2 + a;
+  return 0;
+}
+
+// Where a glyph's cell goes for its ink to start at pen, and how far the pen
+// then moves (px). Kana and kanji keep the full cell.
+void Spacing(uint16_t code, float pen, float* x, float* advance) {
+  *x = pen;
+  *advance = kCell;
+  if (const Ink* ink = FindInk(code)) {
+    *x = pen - ink->left;
+    *advance = float(ink->right - ink->left + 1) + kGap;
+  } else if (code == 0x8140) {
+    *advance = kSpace;
+  }
+}
+
+// Pen position (px from the line start) before each column, per row.
+float pen_at[kDialogueRows][kWideCols + 1];
+
+// The name plate: row 3 of the dialogue grid, pixel positions (+48 == 2),
+// filled from the speaker's name when the message's 05 01 code is laid out.
+// The name is the last plain text the expander produced; respace the plate when
+// its records still sit a full cell apart, i.e. were just laid out.
+void SpacePlate(uint8_t* base, uint32_t recs) {
+  const uint32_t row = recs + 3 * kWideCols * 52;
+  uint16_t codes[kWideCols];
+  int n = 0;
+  const uint8_t* p =
+      reinterpret_cast<const uint8_t*>(last_name.data());
+  const uint8_t* const end = p + last_name.size();
+  uint16_t code;
+  while (p < end && n < kWideCols) {
+    const int t = NextToken(p, &code);
+    if (t < 0) return;
+    if (t > 0) codes[n++] = code;
+  }
+  if (n < 2) return;
+  for (int k = 0; k < n; k++) {
+    const uint32_t rec = row + k * 52;
+    if (PPC_LOAD_U32(rec + 48) != 2 ||
+        LoadF(base, rec) != LoadF(base, row) + k * kCell) {
+      return;
+    }
+  }
+  if (PPC_LOAD_U32(row + n * 52 + 48) == 2) return;  // a longer name
+  const float x0 = LoadF(base, row);
+  float pen = 0;
+  for (int k = 0; k < n; k++) {
+    float x, advance;
+    Spacing(codes[k], pen, &x, &advance);
+    StoreF(base, row + k * 52, x0 + x);
+    pen += advance;
+  }
+}
+
+}  // namespace
+
+// Sizes a window's glyph grid (window, cols, rows, cell px). The dialogue box
+// asks for 22 x 4; proportional English fits about twice as many letters a
+// line, so it gets more columns (the layout drops any past the last).
+PPC_FUNC_IMPL(__imp__sub_822BE4A8);
+PPC_FUNC(sub_822BE4A8) {
+  if (ctx.r4.s32 == kDialogueCols && ctx.r5.s32 == kDialogueRows) {
+    ctx.r4.u64 = kWideCols;
+  }
+  __imp__sub_822BE4A8(ctx, base);
+}
+
+// Lays out the text at r6 into cell (r4 column, r5 row) of window r3 and
+// returns where it stopped. The dialogue box calls it once a character as the
+// text types out; a newline or page break in that stretch moves the layout
+// to the start of the next row or page.
+PPC_FUNC_IMPL(__imp__sub_822C1FA0);
+PPC_FUNC(sub_822C1FA0) {
+  const uint32_t w = ctx.r3.u32, text = ctx.r6.u32;
+  int col = ctx.r4.s32, row = ctx.r5.s32;
+  __imp__sub_822C1FA0(ctx, base);
+  if (PPC_LOAD_U32(w + 276) != kWideCols ||
+      PPC_LOAD_U32(w + 280) != kDialogueRows || ctx.r3.u32 <= text ||
+      ctx.r3.u32 - text > 4096) {
+    return;
+  }
+  const uint32_t recs = PPC_LOAD_U32(w + 284);
+  const uint8_t* p = base + text;
+  const uint8_t* const end = base + ctx.r3.u32;
+  uint16_t code;
+  while (p < end) {
+    const int t = NextToken(p, &code);
+    if (t < 0) break;
+    if (t == 0) {
+      if (code == 0x0100) {
+        row += 1;
+        col = 0;
+      } else if (code == 0x0102) {
+        row = 0;
+        col = 0;
+      }
+      continue;
+    }
+    if (col < 0 || col >= kWideCols || row < 0 || row >= kDialogueRows - 1) {
+      break;
+    }
+    if (col == 0) pen_at[row][0] = 0;
+    float x, advance;
+    Spacing(code, pen_at[row][col], &x, &advance);
+    pen_at[row][col + 1] = pen_at[row][col] + advance;
+    StoreF(base, recs + (row * kWideCols + col) * 52, x / kCell);
+    col += 1;
+  }
+  SpacePlate(base, recs);
 }

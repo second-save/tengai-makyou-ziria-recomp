@@ -21,4 +21,14 @@ for fn in sorted(os.listdir(asm)):
 assert total > 10000, total
 assert st.encode('Hello{n}there{w}{p}') == b'Hello\x01\x00there\x01\x01\x01\x02\x00\x00'
 assert st.fullwidth('Hi, 30 ryo!{n}') == 'Ｈｉ，　３０　ｒｙｏ！{n}'
+# Quotes open at a line start or after a space, close otherwise.
+assert st.fullwidth('"It\'s {0701}\'well-known\'."{n}"A') == '“Ｉｔ’ｓ　{0701}‘ｗｅｌｌ‐ｋｎｏｗｎ’．”{n}“Ａ'
+ink = st.load_ink()
+assert st.line_width(st.fullwidth('Hi'), ink) == (29 - 5 + 1 + 3) + (22 - 14 + 1 + 3)
+assert not st.check_text('Welcome!{n}This is the Tsuchiura inn.')
+assert st.check_text('W' * 30)  # 30 W's are wider than the box
+assert st.check_text('a{n}b{n}c{n}d')  # four lines on one page
+here = os.path.dirname(__file__)
+assert st.sync_ink(os.path.join(here, '..', 'recomp', 'src', 'xenia_glue.cpp'), write=False), \
+    'kInk differs from text/glyph_ink.tsv: run script_text.py sync-ink'
 print('ok', total, 'messages roundtrip')

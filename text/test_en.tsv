@@ -1,3 +1,3 @@
-# Test lines for the first in-game check (Tsuchiura inn, map021_101).
+# Test lines for in-game checks (Tsuchiura inn, map021_101). Plain ASCII: build converts it.
 2331773f8a437975	Innkeeper
-55fb01d0796647e8	{050100004501}{0701}Welcome!{n}This is the Tsuchiura inn.{050100000000}{w}{p}{050100004501}{0701}A night costs 30 ryo.{n}Saving alone is free.{n}Would you like to stay?{050100000000}
+55fb01d0796647e8	{050100004501}{0701}Welcome, traveler! This is the Tsuchiura inn,{n}the best-loved lodging on Lake Kasumigaura.{050100000000}{w}{p}{050100004501}{0701}A night's stay costs 30 ryo, and "saving{n}only" is free.{n}Would you like to stay?{050100000000}

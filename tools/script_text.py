@@ -12,10 +12,12 @@ Text form: Shift-JIS and ASCII as is; {n} newline, {w} wait for button,
 {p} end of page; any other control code as {hex}, e.g. {0501010045010701}.
 
 usage: script_text.py extract ASM_DIR OUT.tsv      key, count, first place, text
-       script_text.py build IN.tsv OUT.bin [--fullwidth]   IN.tsv rows: key<TAB>text
---fullwidth turns ASCII into full-width letters: the stock font draws no
-single-byte glyphs, so plain English shows as blanks until the font work.
-shortcut: drop --fullwidth once the game draws ASCII (font/VWF step).
+       script_text.py build IN.tsv OUT.bin          IN.tsv rows: key<TAB>text
+       script_text.py check IN.tsv                  lines too wide, pages too long
+       script_text.py sync-ink GLUE.cpp             copy text/glyph_ink.tsv into kInk
+English goes in as plain ASCII. build turns it into the font's full-width
+glyphs (fullwidth()), and the runtime spaces those proportionally using
+text/glyph_ink.tsv; line_width() gives the same widths for checking.
 """
 import os
 import re
@@ -179,23 +181,136 @@ def extract(asm_dir, out_tsv):
     return len(seen)
 
 
+# The game's own ASCII -> Shift-JIS table (0x8271E0A0, 0x20-0x7e), used by its
+# layout for single-byte text; every entry has a glyph in the font.
+WIDE = ('\u3000！”＃＄％＆’（）＊＋，－．／０１２３４５６７８９：；＜＝＞？'
+        '＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［￥］＾＿'
+        '｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～')
+OPENERS = ' ([{\u3000'  # a quote after these (or at a line start) opens
+# Every glyph fullwidth() can produce: only these are spaced proportionally,
+# so leftover Japanese keeps its full-width marks (ー, ・, 「」).
+ENGLISH_GLYPHS = set(WIDE) | set('“”‘’‐')
+
+
 def fullwidth(text):
-    """ASCII outside {tags} -> full-width forms, which the stock font draws."""
+    """English (ASCII outside {tags}) -> the font's glyphs: curly quotes
+    chosen by position, a short hyphen, full-width forms for the rest."""
     out = []
     tag = False
+    prev = None  # last ASCII character outside tags; None at a line start
     for ch in text:
-        tag = tag or ch == '{'
-        if not tag and ch == ' ':
-            out.append('　')
-        elif not tag and '!' <= ch <= '~':
-            out.append(chr(ord(ch) + 0xfee0))
-        else:
+        if tag or ch == '{':
+            tag = ch != '}'
             out.append(ch)
-        tag = tag and ch != '}'
+            if ch == '}' and out[-3:] in (['{', 'n', '}'], ['{', 'p', '}']):
+                prev = None
+            continue
+        if ch == '"':
+            out.append('“' if prev is None or prev in OPENERS else '”')
+        elif ch == "'":
+            out.append('‘' if prev is None or prev in OPENERS else '’')
+        elif ch == '-':
+            out.append('‐')
+        else:
+            out.append(WIDE[ord(ch) - 0x20] if ' ' <= ch <= '~' else ch)
+        prev = ch
     return ''.join(out)
 
 
-def build(in_tsv, out_bin, wide=False):
+# Must match the runtime (recomp/src/xenia_glue.cpp: kCell, kGap, kSpace).
+CELL, GAP, SPACE = 36, 3, 11
+BOX_WIDTH, BOX_LINES = 22 * CELL, 3  # the dialogue box
+
+
+def load_ink(path=os.path.join(os.path.dirname(__file__), '..', 'text', 'glyph_ink.tsv')):
+    ink = {}
+    for row in open(path, encoding='utf-8'):
+        if not row.startswith('#'):
+            ch, left, right = row.rstrip('\n').split('\t')
+            ink[ch] = (int(left), int(right))
+    return ink
+
+
+def line_width(glyphs, ink):
+    """Pixel width of one line of glyph text (after fullwidth, no tags)."""
+    w = 0
+    for ch in glyphs:
+        if ch in ink and ch in ENGLISH_GLYPHS:
+            w += ink[ch][1] - ink[ch][0] + 1 + GAP
+        elif ch == '\u3000':
+            w += SPACE
+        else:
+            w += CELL
+    return w
+
+
+def pages(text):
+    """[[line, ...], ...] of glyph text, tags dropped, split at {n} and {p}."""
+    out = [[]]
+    for part in re.split(r'(\{[^}]*\})', fullwidth(text)):
+        if part == '{n}':
+            out[-1].append('')
+        elif part == '{p}':
+            out.append([])
+        elif not part.startswith('{'):
+            if not out[-1]:
+                out[-1].append('')
+            out[-1][-1] += part
+    return [p for p in out if p]
+
+
+def check_text(text, ink=None):
+    """Problems with one message: lines wider than the box, too many lines."""
+    ink = ink or load_ink()
+    problems = []
+    for page in pages(text):
+        if len(page) > BOX_LINES:
+            problems.append('%d lines on a page' % len(page))
+        for glyphs in page:
+            w = line_width(glyphs, ink)
+            if w > BOX_WIDTH:
+                problems.append('%d px > %d: %s' % (w, BOX_WIDTH, glyphs))
+    return problems
+
+
+def check(in_tsv):
+    """Problems in a translation TSV, one line each."""
+    ink = load_ink()
+    problems = []
+    for n, line in enumerate(open(in_tsv, encoding='utf-8'), 1):
+        line = line.rstrip('\n')
+        if not line or line.startswith('#'):
+            continue
+        key, text = line.split('\t')[0], line.split('\t')[-1]
+        problems += ['%s:%d %s: %s' % (in_tsv, n, key, p) for p in check_text(text, ink)]
+    return problems
+
+
+def ink_cpp(ink):
+    """The kInk initializer lines for recomp/src/xenia_glue.cpp."""
+    items = ['{0x%04x, %d, %d},' % (int.from_bytes(ch.encode('cp932'), 'big'), a, b)
+             for ch, (a, b) in ink.items() if ch in ENGLISH_GLYPHS]
+    lines, cur = [], '   '
+    for it in items:
+        if len(cur) + 1 + len(it) > 79:
+            lines.append(cur)
+            cur = '   '
+        cur += ' ' + it
+    return '\n'.join(lines + [cur]) + '\n'
+
+
+def sync_ink(glue, write=True):
+    """Rewrite kInk in glue from text/glyph_ink.tsv; True if it was in step."""
+    s = open(glue).read()
+    a = s.index('constexpr Ink kInk[] = {\n') + len('constexpr Ink kInk[] = {\n')
+    b = s.index('};', a)
+    body = ink_cpp(load_ink())
+    if write and s[a:b] != body:
+        open(glue, 'w').write(s[:a] + body + s[b:])
+    return s[a:b] == body
+
+
+def build(in_tsv, out_bin):
     """Table: 'ZEN1', u32 count, count x (u64 key, u32 offset, u32 length), blob."""
     rows = []
     for line in open(in_tsv, encoding='utf-8'):
@@ -203,7 +318,7 @@ def build(in_tsv, out_bin, wide=False):
         if not line or line.startswith('#'):
             continue
         key, text = line.split('\t')[0], line.split('\t')[-1]
-        b = encode(fullwidth(text) if wide else text)
+        b = encode(fullwidth(text))
         assert measure(b) == len(b), 'not a well-formed message: %r' % text
         rows.append((int(key, 16), b))
     blob = bytearray()
@@ -216,14 +331,21 @@ def build(in_tsv, out_bin, wide=False):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != '--fullwidth']
+    args = sys.argv[1:]
+    if args[:1] == ['check'] and len(args) == 2:
+        problems = check(args[1])
+        print('\n'.join(problems) or 'ok')
+        sys.exit(1 if problems else 0)
+    if args[:1] == ['sync-ink'] and len(args) == 2:
+        print('in step' if sync_ink(args[1]) else 'updated ' + args[1])
+        return
     if len(args) != 3:
         raise SystemExit(__doc__)
     cmd, a, b = args
     if cmd == 'extract':
         print(extract(a, b), 'distinct messages')
     elif cmd == 'build':
-        print(build(a, b, '--fullwidth' in sys.argv), 'messages in table')
+        print(build(a, b), 'messages in table')
     else:
         raise SystemExit(__doc__)
 
