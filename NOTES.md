@@ -266,3 +266,8 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
   At 4× the voiced letter speeds up about 4×, but ordinary dialogue stays at roughly one line per 5 s. The pad is polled about 75 times a second whatever the clock. What limits dialogue at 4× is not found.
 - Faking voice status (`adxt_GetStat`, `sub_82647968`, status byte at handle `+1`: 3 playing, 4 decode end, 5 play end) for the voice sequencer `sub_8216E850` makes lines advance, then the opening hangs on an empty text box. The text follows the clip's playback time (`sub_82647eb0`). Doing it from boot hangs the logos.
 - **Practical answer for now:** save with 中断 (menu, last entry) once past the intro and load that save for testing.
+
+## DEBUG INI `[EVENT] = false`: TRIED, DROPPED (2026-11-20)
+- Re-implemented in the glue (hook on the event updater `sub_82184CE8`, clearing the main event script pc at context `0x82B6CFD4` `+28`). New Game reached the field in ~25 s, but the map had no NPCs and the game hung after winning a battle: too much depends on event scripts. Code reverted (never committed); the disc's `ziria.ini` is back as shipped (`;[EVENT] = false`).
+- The retail build has no parser for `ziria.ini` at all; any key would have to be re-implemented by hand.
+- **Decision:** test the old way. Movies are skippable; play the intro once, save with 中断, load that save.
