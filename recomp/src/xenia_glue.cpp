@@ -313,6 +313,27 @@ TextTable* LoadTextTable(XCtx* x) {
     (*table)[key] = guest + offset;
   }
   fprintf(stderr, "recomp: ziria_en.bin: %u messages\n", count);
+  // Tables in .data (items, skills, places...) point at their strings in
+  // .rdata; code that composes text from them (an item name in a message,
+  // "Weapon: <name>") never passes the string through a hook. Point every
+  // such slot at the translation instead.
+  uint8_t* const mem = x->virtual_membase;
+  uint32_t slots = 0;
+  for (uint32_t a = 0x826c0000; a < 0x826c0000 + 0x844178; a += 4) {
+    uint32_t v;
+    memcpy(&v, mem + a, 4);
+    v = __builtin_bswap32(v);
+    if (v - 0x82000400 >= 0x12e9d4) continue;
+    const uint32_t n = MeasureMessage(mem + v, 4096);
+    if (!n) continue;
+    auto it = table->find(Fnv64(mem + v, n));
+    if (it == table->end()) continue;
+    const uint32_t t = __builtin_bswap32(it->second);
+    memcpy(mem + a, &t, 4);
+    slots++;
+  }
+  fprintf(stderr, "recomp: ziria_en.bin: %u table pointers redirected\n",
+          slots);
   return table;
 }
 
@@ -339,6 +360,8 @@ uint32_t Translate(XCtx* x, uint32_t a, bool log_miss = true) {
   }
   return it == table->end() ? 0 : it->second;
 }
+
+bool IsEnglish(const uint8_t* p);
 
 // Text the game composed from table strings (an item's description title is
 // {0220}reading{0220}name, ruby over the name): if any plain run in it has a
@@ -386,7 +409,12 @@ uint32_t TranslateRuns(XCtx* x, uint32_t a) {
       k += ((p[k] >= 0x81 && p[k] <= 0x9f) || p[k] >= 0xe0) ? 2 : 1;
     }
     auto it = k > i ? table->find(Fnv64(p + i, k - i)) : table->end();
-    if (it != table->end()) {
+    // A name already in English (a table pointer redirected): drop its ruby.
+    const uint8_t* q = p + i;
+    if (has_ruby && it == table->end() && IsEnglish(q)) {
+      out.append(reinterpret_cast<const char*>(p + i), k - i);
+      changed = true;
+    } else if (it != table->end()) {
       const uint8_t* t = x->virtual_membase + it->second;
       out.append(reinterpret_cast<const char*>(t), MeasureMessage(t, 4096));
       changed = true;
@@ -681,7 +709,8 @@ constexpr int kMaxGlyphs = 600;
 
 int WideCols(int cols, int rows) {
   if (cols == kDialogueCols && rows == kDialogueRows) return kWideCols;
-  const int wide = std::min(cols * 2, kWideCols);
+  // Tiny grids (a 3-cell name box) need more than twice: Jiraiya is 7.
+  const int wide = std::min(std::max(cols * 2, cols + 6), kWideCols);
   return rows > 0 && wide * rows <= kMaxGlyphs ? std::max(wide, cols) : cols;
 }
 
