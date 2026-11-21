@@ -30,7 +30,10 @@
 - Item-name variables `{0235xxxx}`/`{0236xxxx}` in dialogue fill in names from the executable's item table, still Japanese and not counted in line widths: translate the item table, then re-check those lines with real names.
 - Menus, item names, battle text, yes/no boxes: other text paths, not translated yet.
 
-## Waiting on the user (2026-11-21)
+## User rulings received (2026-11-21): short forms in packed fields; romanize credits
+- 22 exe batches e001-e022 split (tools/batches.py split --exe); 7 translator agents dispatched (e001-4, e005-8, e009-12, e013-15, e016-18, e019, e020-22). Merge each with `tools/batches.py merge eNNN`, then review, build, in-game QA of menus.
+
+## (was) Waiting on the user
 - Credits: romanize staff names or keep Japanese.
 - Packed menu fields (scroll name before its cost: 7 cells; tactics table labels: 3-4 cells): allow short forms there, or keep full names and accept truncation until more engine work.
 - Then: batches eNNN of exe strings (limits: item list 16 glyphs / ~290 px; packed fields = cells to the next field; descriptions and help lines = their box) and per-screen QA.
