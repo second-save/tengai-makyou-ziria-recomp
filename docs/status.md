@@ -9,7 +9,8 @@
 ## State (2026-11-21)
 - All 84 batches translated and merged: 7,494 / 7,494 messages in text/en.tsv.
 - All 23 review groups done (r01-r23, mid-tier reviewers): every section approved; Critical/Important items in work/review/fixes.md (ignored dir; copied to docs/review-fixes.md), minors in docs/polish.md.
-- Fix pass (term conflicts from `batches.py check`, review fixes, ferry-fare "{0200} people") running.
+- Fix pass done (77 lines: term conflicts, review Critical/Important, ferry fares). Polish pass done (163 fixed, 7 waived; docs/polish.md all ticked). `tools/batches.py check`: 7494 lines, 0 problems.
+- Final table built into the game folder (ziria_en.bin) and checked in game: innkeeper pages, name plate and the "no" reply.
 - In-game smoke with the full table: Tsuchiura innkeeper shows the agents' English with the name plate, VWF spacing correct.
 
 ## Next

@@ -296,3 +296,8 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 - **Not covered yet:** other windows (the 22×3 confirmation box, 3×2 yes/no choice, menus, battle text) still use the fixed grid, and some draw through other routines (`sub_821C5508`, `sub_822C5108`). Long speaker names may outgrow the plate graphic.
 - **Driving note:** the menu route with fixed waits drifts (load times vary); step through the title with screenshots (`tools/drive.sh`).
 
+## TRANSLATION: SCRIPT DONE (2026-11-21)
+- All 7,494 event-script messages translated (text/en.tsv), 84 batches by translator agents, 23 review groups, a fix pass and a polish pass. Process and rules: docs/translator-brief.md, glossary.md, docs/style-reference.md, docs/status.md.
+- Build: `python3 -X utf8 tools/script_text.py build text/en.tsv "<game>/ziria_en.bin"`; gate: `python3 -X utf8 tools/batches.py check` (0 problems).
+- Still Japanese: menus, item names (also inside dialogue via {0235xxxx}), battle text, yes/no boxes, save screens. See docs/status.md "Open".
+

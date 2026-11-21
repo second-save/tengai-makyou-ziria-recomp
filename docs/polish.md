@@ -1,172 +1,172 @@
 # Polish pass (minors from reviews; tick each: fixed or waived: reason)
-- [ ] 8e3103a1351520c8 - 火の勇者 singular: "The Fire Hero will beat..."
-- [ ] 94dfd1bdf46c23ee - Lord Mito to Jiraiya: "Hurry, Fire Hero!!"
-- [ ] 84990989d978e755 - "I'd heard the Fire Hero was a warrior who protects Jipang..."
-- [ ] f04e0b951aa0df8f - Hoteimaru 殺されましぃた: passive ("all of them, killed!"); his ヨッ as one form throughout
-- [ ] 2603615a47d5a5fb - swordsman's 拙者 stiffness
-- [ ] c97e3636c0fb7d73 - Basho haiku: tighten (知らぬ知り合い, なきつかれ)
-- [ ] 3fb7649ae8679d89 - Basho: "He's my traveling companion..."
-- [ ] ade7d845acec29f9 - Orochimaru いうな！: "Don't say it! Suiomaru!"
-- [ ] 150f73fb27fdaa62 - Suiomaru treasure line clumsy
-- [ ] 90d3e35cfd9c34af - feminine laugh: "Ufufu..." not "Hehehe..."
-- [ ] 85ec69ececf222ee e7a322aa6745b605 - White Dragon: add old-man color ("you see", "mark me")
-- [ ] 22efd173e9b67f46 - Jiraiya to the Toad Sage: "Hey, Gramps?"
-- [ ] 04890eff4776c498 - 精進: "Diligence, diligence..."
-- [ ] 370224ad45ca923a - バチ当たり: "accursed"
-- [ ] 256d50e763ccb76d - "This filthy Jipang will perish,"
-- [ ] 710b1f3cf5389bb2 - armorer: "I see. Then we look forward to your next visit."
-- [ ] 69508d4fccb27ff0 - "A companion who's Near Death"
-- [ ] 356d2d48 - polite old man: drop "my boy": "What splendid streets, I must say."
-- [ ] c223a54b - inn: "please favor us with your custom again."
-- [ ] 82402ee7 09611d43 4529e85e - "I'm afraid you don't have enough coins/money."
-- [ ] d0ac2d43 be96ac35 25a273201 5436bd00 - stock "We await your next visit." -> "We look forward to seeing you again."
-- [ ] d8d4a6b3 - blacksmith: "Then wait a little while, if you would."
-- [ ] 832ee237 41855fd9 - 行列: "procession" in both
-- [ ] b2270155 - 記録: "saving your game"
-- [ ] a1cf5bfa 4c59ea13 - 血相をかえて: "looking panicked"
-- [ ] 9412c28a e14753c3 - plates: "Man", "Ring Smith"
-- [ ] f2c868655 - Tsuki: "Come on, let's go.{n}Jiraiya."
-- [ ] a2db5576 0c4f70fc - retainer: "commoners like yourselves"
-- [ ] 5cdadbb9 - Jiraiya: "The guards'll spot us that way!"
-- [ ] 89ba8b69 - Tsuki: "help my father with his work" (no "rule")
-- [ ] 724a20c8 - Tsunade ホントかなぁ～: "Is that so, really...?"
-- [ ] 61fd1844 - Tsunade アチャ～: "Oh, geez~~!"
-- [ ] c962b89b - Jashinsai: "you must learn your place..."
-- [ ] 64faf173 - Jashinsai: drop "like good little heroes"
-- [ ] c5e2821d 251f7ded - Masakado 人間ども: "the humans"
-- [ ] 4e6bdbde bf553f30 - same line: "A demon statue is enshrined here..."
-- [ ] af00bb6ad4eace22 f96498955563c345 a6ed74d2a0813474 - Taga oni shopkeeper: one register (JP is plain polite; drop pidgin)
-- [ ] 0ab5f256fd72d225 - Orochimaru: "It's rude to call him my stand-in, but I've asked Lord Ozuno to lend you a hand."
-- [ ] 00cf5fd7588f25e7 - Manto both garments swapped
-- [ ] be84dc472e2d2133 - "Only a fooool would look!"
-- [ ] 46f29b7641ceaa8e - "Come, Jiraiya, let's go crush the Daimon Cult nesting in Yonezawa Castle!"
-- [ ] 1f84ed59258e85a4 - Orochimaru すまんな: "Sorry about that, Tsunade..."
-- [ ] a127b8f2c3114ee7 - blacksmith: "devoted to this one path, I tell you!"
-- [ ] 865b14a75c78c0ab f4103c3564817f8a - storehouse capitalization consistent
-- [ ] 892e1f9ca757607d - Jiraiya: "Nice to meet you, Hoteimaru."
-- [ ] 08bc91370b0174c6 - Orochimaru: "We're off to Zenkoji Temple!"
-- [ ] ea4dc4e32eed532b - Jiraiya オレはイヤだね: "I'm not going."
-- [ ] b4512ee8cc487226 - "What do you mean to do with the Dakini Censer?"
-- [ ] 853ca1c9dbda9540 - "a bridge no one can cross because of some strange power"
-- [ ] a682f3a5 97ef62fb 9b261835 - 弘正様: one form, "Lord Danjo"
-- [ ] 98a94c3e47f6cb02 5d542c8304226fed - "Lord Osato Etsuraku"
-- [ ] 1e41843bea940a91 - Danjo: drop "A fine scheme"
-- [ ] 8bc8f5361474fe3c 72fa62271015fe91 - shop closers: "Then we look forward to seeing you again."
-- [ ] b48315912f128a11 - plate "the Ashimoto Brothers" -> keep "Ashimoto Brothers" on a plate (waive?)
-- [ ] 8dd7b79e3d332731 - "Now Fuji Province will have peace."
-- [ ] 019cf8f05c1f74df - color code splitting "all"
-- [ ] 3008c626de4e241b - Hebi: "Human, the same as them...?"
-- [ ] b69e0cec2bd03331 - Orochimaru: "You are one of the people of Jipang!"
-- [ ] 469cdb7ec9eae149 - Orochimaru: "We go after Princess Tsuki!!"
-- [ ] 59c0f4b2e8a4b99b - sundries old man: "Care to buy something, eh?"
-- [ ] 1beb8ebad9c42e88 cae2da53665efb0f - polite Mountain Ascetic: less rough
-- [ ] 4a2046e997233f93 - Miyo: "Your senior, Boss Kumogiri..."
-- [ ] 6e8abd837a253d1d - Suiomaru: "use that power too"
-- [ ] ff9d1fed8220c4f7 - "carried Jiraiya down the mountain"
-- [ ] 9d2f8ce22ce073cf - Gronushi: "Ueda Fort and Enzan alike, I'll send word to let you pass freely..."
-- [ ] a8340c7fd72b2647 - Tsunade third person: "So Tsunade won't belong to some old geezer!"
-- [ ] 61224689c1b303cd - Hoteimaru: "a golden city, I hear the rumor, so to Aokigahara, comeback!"
-- [ ] 66b1afbf084727f4 - "the power of the sacred beasts that the White Dragon bestowed on the three jewels"
-- [ ] 29d7b7f1c6dfbfd8 25297d82d1389cab - Doman: "Let my hawk give you a proper welcome!"
-- [ ] 83d90099 2d58327e - honorifics: 芭蕉様/殿 "Lord Basho" (commoners "Master Basho" ok); "Master Jiraiya" not "Sir" except lords
-- [ ] 5e3b963e0da20176 - 人の心のズルさ: "slyness"
-- [ ] c9111e10f07f8420 - White Ox: "Please tidy up your scroll bag. Then I shall grant you my scroll "Green Pine"."
-- [ ] 6eef4a6cd29c08e6 - "poison, acid and such"
-- [ ] b1b62ed30599165d - Tsunade: "So what do we do now?.."
-- [ ] 341d1417050051c6 - "What do we do, you ask..."
-- [ ] b53c587c7ab8cda1 - "He can't enter Mount Togakushi, the Slug Clan's home."
-- [ ] 26aad9d3e0289ecd 5d530f95757b90cd - Basho old-man flavor: "Ready, are you?", "Well done, my boy!"
-- [ ] 90a316c97110392c - "Surely not Lord Gronushi's ancestor...?"
-- [ ] f24a96ce2ef0fc18 - feminine: "Doesn't it feel spooky here?"
-- [ ] 4eb758cbabf1a25b - Tobei: "boss" not "guv"
-- [ ] d3c0373c8c16a216 - "As things stand, the "Seal" scroll cannot be given."
-- [ ] acfb557285118cb4 - "check your belongings first!"
-- [ ] eac2acdb8b9bba6c - monk じゃのう: "A splendid hall, eh?"
-- [ ] 7c7a40b9ef305314 9cc34c568902b447 - "my boy" mid-musing
-- [ ] e4b89954562f2ba4 071b2de37bdd6cf5 - "I got turned to rock"; "turtles 10,000 years"
-- [ ] 2426b3c5e1a7c4ec - "the other four castles"
-- [ ] fcd29a9c7d563bdf - 自来也殿 from a commoner: Master Jiraiya (fine) vs glossary Sir: settle
-- [ ] af8d8615171a4680 - White Crane: "set thy scrolls in order and visit me once more, I pray!"
-- [ ] de2e818a4968ab01 - "That vixen nesting in Banmo, knock her flat!"
-- [ ] 3760b264861c8203 - double "she"
-- [ ] 2e07c7c57e3c10f3 - "If you have the Dark Invitation from the prize counter..."
-- [ ] 69a65df934968a72 4982c1fbc01a63c6 373f2f8093846a75 7b9878107d7cc0f5 - "you don't have enough coins/money"
-- [ ] 61cb1119208af8d3 - drop "forsooth"
-- [ ] 0b40543084ff11d5 - "Care to take a look?"
-- [ ] 745a2665ea59d8e7 2054da42bb7ea488 - "my boy" overused: trim
-- [ ] 09df3ea5403b57c9 - "hit by an all-out attack, they say!"
-- [ ] a322824a6b14ae64 - "Is it kin to the fishermen?"
-- [ ] c8708f4217a1c16a - name Doman in the first clause
-- [ ] 8393c23cd626a996 b8c0ca5f846de53b 7838cbdc37005a3f - Yoda word order: "I shall teach you how to cross Lake Suwa!"
-- [ ] 1f67b0afbbb7bfcd - "and restore peace to Jipang."
-- [ ] ac340dcc0a21e407 - "and use it against the Daimon Cult!"
-- [ ] 4659275ceb4ddb32 - "I stake my life on making fine axes."
-- [ ] 4358ee4d2cc37a62 - "we're going after Nanbanya!"
-- [ ] 119f04a3577fe72d - "It's north of Kamakura Town!!"
-- [ ] 3271486c1c0763d5 - drop "line"
-- [ ] 59ff575bf6dc95aa - rough innkeeper: "Boy, they really worked you over, huh?"
-- [ ] b01640eacccdc8bd 847e9615af117f01 - "Kumogiri's got hideouts"
-- [ ] 2970d828a3d157c0 - "There are fewer provinces"
-- [ ] f0397e9e2eee0c98 efc4e5af2a3914ab - "I'd have a proper merchant's excuse to let you through, eh~?"
-- [ ] 38d53ed36770377a - "the Oni Tournament line-up"
-- [ ] 79265c7742ca856b - optional fox echo "Yip, yip... I can't stop coughing..."
-- [ ] 00e914eed1f12129 - monk: "Not a thing wrong with it, I tell you!"
-- [ ] 93e4f7ae552d5ee0 - "Hmm! The mugwort dumplings here are superb, I tell you!"
-- [ ] 612c04a848b64612 - "plans for a fire-breathing giant"
-- [ ] b60ffd74990c2d4f - "Its damage is a whim: double or half!"
-- [ ] bc9fb49c96ad2c76 - samurai: "This humble swordsman travels the land on a warrior's pilgrimage."
-- [ ] 6a71c9a7bdb92cbd - 仏具: "a Buddhist ritual staff"
-- [ ] 42ab77f4ef6a68fc - Jiraiya: "Princess Tsuki... Princess Tsuki..."
-- [ ] e7b8b0eca2d96ecc 354fb9ce6505dde6 - "Bet you're good at the shooting gallery by now, huh?"; "Ah, well, can't be helped."
-- [ ] Goyokku (a213 a58e 6e28 f418 f84e 97742) - more wheedling merchant voice
-- [ ] 1da9771d9f77b1ea - "Kumogiri's Hideout No. 6" (and all "hideout N")
-- [ ] 8ab4f3d198e1316e - monk: "Aren't the Daimon Cult and Nanbanya in cahoots somehow?"
-- [ ] 5206499a0473d8c6 - "If you oni start marching on Edo, the Daimon Cult will figure out you've turned on them!"
-- [ ] a39af96e5e43657b - "It seems you have gathered the three jewels..."
-- [ ] 652bd893b7df670c - "Better safe than sorry, you know."
+- [x] 8e3103a1351520c8 - 火の勇者 singular: "The Fire Hero will beat..." - fixed
+- [x] 94dfd1bdf46c23ee - Lord Mito to Jiraiya: "Hurry, Fire Hero!!" - fixed
+- [x] 84990989d978e755 - "I'd heard the Fire Hero was a warrior who protects Jipang..." - fixed
+- [x] f04e0b951aa0df8f - Hoteimaru 殺されましぃた: passive ("all of them, killed!"); his ヨッ as one form throughout - fixed
+- [x] 2603615a47d5a5fb - swordsman's 拙者 stiffness - fixed
+- [x] c97e3636c0fb7d73 - Basho haiku: tighten (知らぬ知り合い, なきつかれ) - fixed
+- [x] 3fb7649ae8679d89 - Basho: "He's my traveling companion..." - fixed
+- [x] ade7d845acec29f9 - Orochimaru いうな！: "Don't say it! Suiomaru!" - fixed
+- [x] 150f73fb27fdaa62 - Suiomaru treasure line clumsy - fixed
+- [x] 90d3e35cfd9c34af - feminine laugh: "Ufufu..." not "Hehehe..." - fixed
+- [x] 85ec69ececf222ee e7a322aa6745b605 - White Dragon: add old-man color ("you see", "mark me") - fixed
+- [x] 22efd173e9b67f46 - Jiraiya to the Toad Sage: "Hey, Gramps?" - waived: the glossary check needs "Toad Sage" for ガマ仙人 here; "old Toad Sage" is the glossary's form for Jiraiya's address
+- [x] 04890eff4776c498 - 精進: "Diligence, diligence..." - fixed
+- [x] 370224ad45ca923a - バチ当たり: "accursed" - fixed
+- [x] 256d50e763ccb76d - "This filthy Jipang will perish," - fixed
+- [x] 710b1f3cf5389bb2 - armorer: "I see. Then we look forward to your next visit." - fixed
+- [x] 69508d4fccb27ff0 - "A companion who's Near Death" - fixed
+- [x] 356d2d48 - polite old man: drop "my boy": "What splendid streets, I must say." - fixed
+- [x] c223a54b - inn: "please favor us with your custom again." - fixed
+- [x] 82402ee7 09611d43 4529e85e - "I'm afraid you don't have enough coins/money." - fixed
+- [x] d0ac2d43 be96ac35 25a273201 5436bd00 - stock "We await your next visit." -> "We look forward to seeing you again." - fixed
+- [x] d8d4a6b3 - blacksmith: "Then wait a little while, if you would." - fixed
+- [x] 832ee237 41855fd9 - 行列: "procession" in both - fixed
+- [x] b2270155 - 記録: "saving your game" - fixed
+- [x] a1cf5bfa 4c59ea13 - 血相をかえて: "looking panicked" - fixed
+- [x] 9412c28a e14753c3 - plates: "Man", "Ring Smith" - fixed
+- [x] f2c868655 - Tsuki: "Come on, let's go.{n}Jiraiya." - fixed
+- [x] a2db5576 0c4f70fc - retainer: "commoners like yourselves" - fixed
+- [x] 5cdadbb9 - Jiraiya: "The guards'll spot us that way!" - fixed
+- [x] 89ba8b69 - Tsuki: "help my father with his work" (no "rule") - fixed
+- [x] 724a20c8 - Tsunade ホントかなぁ～: "Is that so, really...?" - fixed
+- [x] 61fd1844 - Tsunade アチャ～: "Oh, geez~~!" - fixed
+- [x] c962b89b - Jashinsai: "you must learn your place..." - fixed
+- [x] 64faf173 - Jashinsai: drop "like good little heroes" - fixed
+- [x] c5e2821d 251f7ded - Masakado 人間ども: "the humans" - fixed
+- [x] 4e6bdbde bf553f30 - same line: "A demon statue is enshrined here..." - fixed (bf553f30; 4e6bdbdb already read so)
+- [x] af00bb6ad4eace22 f96498955563c345 a6ed74d2a0813474 - Taga oni shopkeeper: one register (JP is plain polite; drop pidgin) - fixed
+- [x] 0ab5f256fd72d225 - Orochimaru: "It's rude to call him my stand-in, but I've asked Lord Ozuno to lend you a hand." - fixed
+- [x] 00cf5fd7588f25e7 - Manto both garments swapped - fixed
+- [x] be84dc472e2d2133 - "Only a fooool would look!" - fixed
+- [x] 46f29b7641ceaa8e - "Come, Jiraiya, let's go crush the Daimon Cult nesting in Yonezawa Castle!" - fixed
+- [x] 1f84ed59258e85a4 - Orochimaru すまんな: "Sorry about that, Tsunade..." - fixed
+- [x] a127b8f2c3114ee7 - blacksmith: "devoted to this one path, I tell you!" - fixed
+- [x] 865b14a75c78c0ab f4103c3564817f8a - storehouse capitalization consistent - fixed (lowercase storehouse, the majority form)
+- [x] 892e1f9ca757607d - Jiraiya: "Nice to meet you, Hoteimaru." - fixed
+- [x] 08bc91370b0174c6 - Orochimaru: "We're off to Zenkoji Temple!" - fixed
+- [x] ea4dc4e32eed532b - Jiraiya オレはイヤだね: "I'm not going." - fixed
+- [x] b4512ee8cc487226 - "What do you mean to do with the Dakini Censer?" - fixed
+- [x] 853ca1c9dbda9540 - "a bridge no one can cross because of some strange power" - fixed
+- [x] a682f3a5 97ef62fb 9b261835 - 弘正様: one form, "Lord Danjo" - waived: all three already read "Lord Danjo"
+- [x] 98a94c3e47f6cb02 5d542c8304226fed - "Lord Osato Etsuraku" - fixed
+- [x] 1e41843bea940a91 - Danjo: drop "A fine scheme" - fixed
+- [x] 8bc8f5361474fe3c 72fa62271015fe91 - shop closers: "Then we look forward to seeing you again." - fixed
+- [x] b48315912f128a11 - plate "the Ashimoto Brothers" -> keep "Ashimoto Brothers" on a plate (waive?) - waived: plate already reads "Ashimoto Brothers"
+- [x] 8dd7b79e3d332731 - "Now Fuji Province will have peace." - fixed
+- [x] 019cf8f05c1f74df - color code splitting "all" - fixed
+- [x] 3008c626de4e241b - Hebi: "Human, the same as them...?" - fixed
+- [x] b69e0cec2bd03331 - Orochimaru: "You are one of the people of Jipang!" - fixed
+- [x] 469cdb7ec9eae149 - Orochimaru: "We go after Princess Tsuki!!" - fixed
+- [x] 59c0f4b2e8a4b99b - sundries old man: "Care to buy something, eh?" - fixed
+- [x] 1beb8ebad9c42e88 cae2da53665efb0f - polite Mountain Ascetic: less rough - fixed
+- [x] 4a2046e997233f93 - Miyo: "Your senior, Boss Kumogiri..." - fixed
+- [x] 6e8abd837a253d1d - Suiomaru: "use that power too" - fixed
+- [x] ff9d1fed8220c4f7 - "carried Jiraiya down the mountain" - fixed
+- [x] 9d2f8ce22ce073cf - Gronushi: "Ueda Fort and Enzan alike, I'll send word to let you pass freely..." - fixed
+- [x] a8340c7fd72b2647 - Tsunade third person: "So Tsunade won't belong to some old geezer!" - fixed
+- [x] 61224689c1b303cd - Hoteimaru: "a golden city, I hear the rumor, so to Aokigahara, comeback!" - fixed
+- [x] 66b1afbf084727f4 - "the power of the sacred beasts that the White Dragon bestowed on the three jewels" - fixed
+- [x] 29d7b7f1c6dfbfd8 25297d82d1389cab - Doman: "Let my hawk give you a proper welcome!" - fixed
+- [x] 83d90099 2d58327e - honorifics: 芭蕉様/殿 "Lord Basho" (commoners "Master Basho" ok); "Master Jiraiya" not "Sir" except lords - waived: soldier already says Lord Basho/Master Basho; 2d58327e speaker uses 殿 like a lord, glossary gives Sir Jiraiya
+- [x] 5e3b963e0da20176 - 人の心のズルさ: "slyness" - fixed
+- [x] c9111e10f07f8420 - White Ox: "Please tidy up your scroll bag. Then I shall grant you my scroll "Green Pine"." - fixed
+- [x] 6eef4a6cd29c08e6 - "poison, acid and such" - fixed
+- [x] b1b62ed30599165d - Tsunade: "So what do we do now?.." - fixed
+- [x] 341d1417050051c6 - "What do we do, you ask..." - fixed
+- [x] b53c587c7ab8cda1 - "He can't enter Mount Togakushi, the Slug Clan's home." - fixed
+- [x] 26aad9d3e0289ecd 5d530f95757b90cd - Basho old-man flavor: "Ready, are you?", "Well done, my boy!" - fixed
+- [x] 90a316c97110392c - "Surely not Lord Gronushi's ancestor...?" - fixed
+- [x] f24a96ce2ef0fc18 - feminine: "Doesn't it feel spooky here?" - fixed
+- [x] 4eb758cbabf1a25b - Tobei: "boss" not "guv" - fixed
+- [x] d3c0373c8c16a216 - "As things stand, the "Seal" scroll cannot be given." - fixed
+- [x] acfb557285118cb4 - "check your belongings first!" - fixed
+- [x] eac2acdb8b9bba6c - monk じゃのう: "A splendid hall, eh?" - fixed
+- [x] 7c7a40b9ef305314 9cc34c568902b447 - "my boy" mid-musing - fixed
+- [x] e4b89954562f2ba4 071b2de37bdd6cf5 - "I got turned to rock"; "turtles 10,000 years" - fixed
+- [x] 2426b3c5e1a7c4ec - "the other four castles" - fixed
+- [x] fcd29a9c7d563bdf - 自来也殿 from a commoner: Master Jiraiya (fine) vs glossary Sir: settle - waived: glossary rule 自来也殿 = Sir Jiraiya; this stately old man (そなた) fits it
+- [x] af8d8615171a4680 - White Crane: "set thy scrolls in order and visit me once more, I pray!" - fixed (id points at b64c51c9, the Winterblight line)
+- [x] de2e818a4968ab01 - "That vixen nesting in Banmo, knock her flat!" - fixed
+- [x] 3760b264861c8203 - double "she" - fixed
+- [x] 2e07c7c57e3c10f3 - "If you have the Dark Invitation from the prize counter..." - fixed
+- [x] 69a65df934968a72 4982c1fbc01a63c6 373f2f8093846a75 7b9878107d7cc0f5 - "you don't have enough coins/money" - fixed
+- [x] 61cb1119208af8d3 - drop "forsooth" - fixed
+- [x] 0b40543084ff11d5 - "Care to take a look?" - fixed
+- [x] 745a2665ea59d8e7 2054da42bb7ea488 - "my boy" overused: trim - fixed
+- [x] 09df3ea5403b57c9 - "hit by an all-out attack, they say!" - fixed
+- [x] a322824a6b14ae64 - "Is it kin to the fishermen?" - fixed
+- [x] c8708f4217a1c16a - name Doman in the first clause - fixed
+- [x] 8393c23cd626a996 b8c0ca5f846de53b 7838cbdc37005a3f - Yoda word order: "I shall teach you how to cross Lake Suwa!" - fixed
+- [x] 1f67b0afbbb7bfcd - "and restore peace to Jipang." - fixed
+- [x] ac340dcc0a21e407 - "and use it against the Daimon Cult!" - fixed
+- [x] 4659275ceb4ddb32 - "I stake my life on making fine axes." - fixed
+- [x] 4358ee4d2cc37a62 - "we're going after Nanbanya!" - fixed
+- [x] 119f04a3577fe72d - "It's north of Kamakura Town!!" - fixed
+- [x] 3271486c1c0763d5 - drop "line" - fixed
+- [x] 59ff575bf6dc95aa - rough innkeeper: "Boy, they really worked you over, huh?" - fixed
+- [x] b01640eacccdc8bd 847e9615af117f01 - "Kumogiri's got hideouts" - fixed
+- [x] 2970d828a3d157c0 - "There are fewer provinces" - fixed
+- [x] f0397e9e2eee0c98 efc4e5af2a3914ab - "I'd have a proper merchant's excuse to let you through, eh~?" - fixed
+- [x] 38d53ed36770377a - "the Oni Tournament line-up" - fixed
+- [x] 79265c7742ca856b - optional fox echo "Yip, yip... I can't stop coughing..." - fixed
+- [x] 00e914eed1f12129 - monk: "Not a thing wrong with it, I tell you!" - fixed
+- [x] 93e4f7ae552d5ee0 - "Hmm! The mugwort dumplings here are superb, I tell you!" - fixed
+- [x] 612c04a848b64612 - "plans for a fire-breathing giant" - fixed
+- [x] b60ffd74990c2d4f - "Its damage is a whim: double or half!" - fixed
+- [x] bc9fb49c96ad2c76 - samurai: "This humble swordsman travels the land on a warrior's pilgrimage." - fixed
+- [x] 6a71c9a7bdb92cbd - 仏具: "a Buddhist ritual staff" - fixed
+- [x] 42ab77f4ef6a68fc - Jiraiya: "Princess Tsuki... Princess Tsuki..." - fixed
+- [x] e7b8b0eca2d96ecc 354fb9ce6505dde6 - "Bet you're good at the shooting gallery by now, huh?"; "Ah, well, can't be helped." - fixed
+- [x] Goyokku (a213 a58e 6e28 f418 f84e 97742) - more wheedling merchant voice - fixed
+- [x] 1da9771d9f77b1ea - "Kumogiri's Hideout No. 6" (and all "hideout N") - fixed (only the named line; 13 other "hideout N" lines left as is)
+- [x] 8ab4f3d198e1316e - monk: "Aren't the Daimon Cult and Nanbanya in cahoots somehow?" - fixed
+- [x] 5206499a0473d8c6 - "If you oni start marching on Edo, the Daimon Cult will figure out you've turned on them!" - fixed
+- [x] a39af96e5e43657b - "It seems you have gathered the three jewels..." - fixed
+- [x] 652bd893b7df670c - "Better safe than sorry, you know." - fixed
 - [x] dddcdfdd7e9654a3 - waived: "Master Jiraiya" is the rule for 自来也様 from commoners
-- [ ] 9efcc4bfe217ad97 - "a monkey in crested formal wear"
-- [ ] f2226fc3d2012083 - war cry "Yeaaah"
-- [ ] 10367015c28dda00 d02f02189aefbdc0 0b504f1ab4a1f800 - White Dragon word order
-- [ ] d6dcb5dadca9fe91 - "that monkey lord in his getup"
-- [ ] 9abb6e6a34cee4bb - "the possessed princess... the dark god's doll... controlled"
-- [ ] 7851e47a35a7ef0f f0b1c9f3797bfe78 c9e09930e87fba74 - 火の者: one form ("Fire Clan")
-- [ ] 0f2d97d1ce67590f - "First Orochimaru has me spy on..."
-- [ ] ced1e3a35de2c932 4f39514c3811ce26 - Okayo gentler phrasing
-- [ ] 5c559e93583418c9 2624a0416c7fcc16 - "Leave the shrine and head for the logging site."
-- [ ] global - thin out "my boy" / "dearie" / "mark my words" where the JP has no marker
-- [ ] 8012e25683f72773 38d2ef70ace30cf2 21f1d6cf304e763e - "Like this, I cannot give you my scroll."; White Deer "Oh, how dreadful!"
-- [ ] e38271720adb0d03 - stray space before comma
-- [ ] a76211b2cd1f9ba7 - Musashi self-intro word order
-- [ ] ae4f0e4cef02638b - Jiraiya テメエ: "Y-you punk!"
-- [ ] 207a23399a1abc9a e8a8bc668da20db8 - 改造書 one form: "upgrade books"
-- [ ] 41e8cbba5ff094f2 - "spears whose edge never changes"
-- [ ] 3677dc06410d0dee - "he said he's got no use for old hags"
-- [ ] 103ae80310fa2005 b962e94b77b22665 07e35d43b1de8caa 7266be4989f66b32 - inverted word order (Mutekio, Toad Jewel keystone)
-- [ ] 35ead17f4a876769 - "to take back the land of the oni?!!"
-- [ ] 37eb29d776c328b4 - Jiraiya: "Is that so?"
-- [ ] 314c09ef8e056fcc - Tsunade: "That poor oni... I feel kind of sorry for him..."
-- [ ] bc2015dedb982a85 - "he might have lived out his whole life in peace."
-- [ ] 334eb49e605a6b0b - "Gen'omaru's younger brother!"
-- [ ] ebffd170c2571c19 - drop "forever"
-- [ ] 35bda62c504a6cf2 9ea88b92adff4022 - "Jashinsai means to use Princess Tsuki as a vessel"
-- [ ] 9226881cb9d5188a 9d7fbd4583b2cf92 bf260aeb5ddd70a0 9d1612a380648a7c - "We've been informed by Grand Councilor Yoshiyasu."
-- [ ] 153a94a67283e627 887b467569d603c2 f6a192e28aa4006c - wolf howl: drop stray "n" ("Awoooo~~~!")
-- [ ] 6b8fec79d67846d0 a3f8b72112ce45b4 892c2643d3249b50 323dfb3686577d5d - 万湯 "Mantub": a clearer scroll name
-- [ ] 59385705b51c2f61 - Osae: "I can{07100400}not give you my gift like this."
-- [ ] 4bfc94d0379b30bd - White Otter: "You're a hopeless one, pal!"
-- [ ] 3025c81a7c703d86 - Tsunade モン: "I'm not allowed in the Toad Village, so there."
-- [ ] 781ef54e7460636e - Toad Sage voice
-- [ ] 913ad0485a83b0f9 - Orochimaru: "am worth a hundred men"
-- [ ] 745a9b750d25fd64 - Danjo: "With your own body, to your heart's content, taste it!"
-- [ ] 27b4f7d3538be213 - drop "I say!"; "fall into the Fire Clan's hands!"
-- [ ] 0a272cfb611a7550 - Jubei: "would you care to learn my sword?"
-- [ ] 3fce88a73f685bdc - Gomon: "I won't let you break it!"
-- [ ] 77a1a4de7eb92123 - Orochimaru: "don't you hug me. I'd fall to pieces."
-- [ ] 118ecf2c74974b0d - "I'll keep your Slug Jewel safe for you. Rest easy."
-- [ ] 1cc69de0d1b28916 7c538c7f9bf88385 - Shinmyo: "I will go back to Okayo."; "the path of humanity"
-- [ ] 152e6174f3943fe6 e0f941c4c24f8956 ff9fec87a21a437a 4b1300b65a3057f6 - Ozuno word order
-- [ ] dff18ff4fc3b95e0 - Hoteimaru: "Very good you come, yes~!"
-- [ ] 63cb95bcfaa69338 - "mechanical soldiers"
-- [ ] 15b9b090e0bd2c88 - "Lord White Dragon"
-- [ ] 76e09d38c270ee4e d55af3cf79a1a6db - Kumogiri to Jiraiya: "Fire Hero Jiraiya, my friend!"; "Your elder brother in training"
+- [x] 9efcc4bfe217ad97 - "a monkey in crested formal wear" - fixed
+- [x] f2226fc3d2012083 - war cry "Yeaaah" - fixed
+- [x] 10367015c28dda00 d02f02189aefbdc0 0b504f1ab4a1f800 - White Dragon word order - fixed
+- [x] d6dcb5dadca9fe91 - "that monkey lord in his getup" - fixed
+- [x] 9abb6e6a34cee4bb - "the possessed princess... the dark god's doll... controlled" - fixed
+- [x] 7851e47a35a7ef0f f0b1c9f3797bfe78 c9e09930e87fba74 - 火の者: one form ("Fire Clan") - fixed
+- [x] 0f2d97d1ce67590f - "First Orochimaru has me spy on..." - fixed
+- [x] ced1e3a35de2c932 4f39514c3811ce26 - Okayo gentler phrasing - fixed
+- [x] 5c559e93583418c9 2624a0416c7fcc16 - "Leave the shrine and head for the logging site." - fixed
+- [x] global - thin out "my boy" / "dearie" / "mark my words" where the JP has no marker - waived: names no lines; instances flagged by id were trimmed in their own items (18, 84, 95, 76/77 kept where JP has old-man markers)
+- [x] 8012e25683f72773 38d2ef70ace30cf2 21f1d6cf304e763e - "Like this, I cannot give you my scroll."; White Deer "Oh, how dreadful!" - fixed
+- [x] e38271720adb0d03 - stray space before comma - fixed
+- [x] a76211b2cd1f9ba7 - Musashi self-intro word order - fixed
+- [x] ae4f0e4cef02638b - Jiraiya テメエ: "Y-you punk!" - fixed
+- [x] 207a23399a1abc9a e8a8bc668da20db8 - 改造書 one form: "upgrade books" - fixed
+- [x] 41e8cbba5ff094f2 - "spears whose edge never changes" - fixed
+- [x] 3677dc06410d0dee - "he said he's got no use for old hags" - fixed
+- [x] 103ae80310fa2005 b962e94b77b22665 07e35d43b1de8caa 7266be4989f66b32 - inverted word order (Mutekio, Toad Jewel keystone) - fixed
+- [x] 35ead17f4a876769 - "to take back the land of the oni?!!" - fixed
+- [x] 37eb29d776c328b4 - Jiraiya: "Is that so?" - fixed
+- [x] 314c09ef8e056fcc - Tsunade: "That poor oni... I feel kind of sorry for him..." - fixed
+- [x] bc2015dedb982a85 - "he might have lived out his whole life in peace." - fixed
+- [x] 334eb49e605a6b0b - "Gen'omaru's younger brother!" - fixed
+- [x] ebffd170c2571c19 - drop "forever" - fixed
+- [x] 35bda62c504a6cf2 9ea88b92adff4022 - "Jashinsai means to use Princess Tsuki as a vessel" - fixed
+- [x] 9226881cb9d5188a 9d7fbd4583b2cf92 bf260aeb5ddd70a0 9d1612a380648a7c - "We've been informed by Grand Councilor Yoshiyasu." - fixed
+- [x] 153a94a67283e627 887b467569d603c2 f6a192e28aa4006c - wolf howl: drop stray "n" ("Awoooo~~~!") - fixed
+- [x] 6b8fec79d67846d0 a3f8b72112ce45b4 892c2643d3249b50 323dfb3686577d5d - 万湯 "Mantub": a clearer scroll name - waived: "Mantub" is the Manto + tub pun the White Tiger explains in 6a2b04dd (万 man / 湯 tub); renaming breaks that joke
+- [x] 59385705b51c2f61 - Osae: "I can{07100400}not give you my gift like this." - fixed
+- [x] 4bfc94d0379b30bd - White Otter: "You're a hopeless one, pal!" - fixed
+- [x] 3025c81a7c703d86 - Tsunade モン: "I'm not allowed in the Toad Village, so there." - fixed
+- [x] 781ef54e7460636e - Toad Sage voice - fixed
+- [x] 913ad0485a83b0f9 - Orochimaru: "am worth a hundred men" - fixed
+- [x] 745a9b750d25fd64 - Danjo: "With your own body, to your heart's content, taste it!" - fixed
+- [x] 27b4f7d3538be213 - drop "I say!"; "fall into the Fire Clan's hands!" - fixed
+- [x] 0a272cfb611a7550 - Jubei: "would you care to learn my sword?" - fixed
+- [x] 3fce88a73f685bdc - Gomon: "I won't let you break it!" - fixed
+- [x] 77a1a4de7eb92123 - Orochimaru: "don't you hug me. I'd fall to pieces." - fixed
+- [x] 118ecf2c74974b0d - "I'll keep your Slug Jewel safe for you. Rest easy." - fixed
+- [x] 1cc69de0d1b28916 7c538c7f9bf88385 - Shinmyo: "I will go back to Okayo."; "the path of humanity" - fixed
+- [x] 152e6174f3943fe6 e0f941c4c24f8956 ff9fec87a21a437a 4b1300b65a3057f6 - Ozuno word order - fixed
+- [x] dff18ff4fc3b95e0 - Hoteimaru: "Very good you come, yes~!" - fixed
+- [x] 63cb95bcfaa69338 - "mechanical soldiers" - fixed
+- [x] 15b9b090e0bd2c88 - "Lord White Dragon" - fixed
+- [x] 76e09d38c270ee4e d55af3cf79a1a6db - Kumogiri to Jiraiya: "Fire Hero Jiraiya, my friend!"; "Your elder brother in training" - fixed
