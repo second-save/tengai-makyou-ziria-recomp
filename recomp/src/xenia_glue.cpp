@@ -566,6 +566,11 @@ struct PenEnd {
 };
 std::unordered_map<uint32_t, PenEnd> pen_end;
 
+// Proportional x (cells) the layout hook gave each English glyph record, by
+// record address: sub_822BEC48 later re-places a run of cells (a title drawn
+// larger) on the grid, and the hook puts the spacing back at that scale.
+std::unordered_map<uint32_t, float> spaced_x;
+
 // English text (a full-width Latin letter before the terminator) is spaced by
 // ink; Japanese keeps the grid, which menus use to line up columns.
 bool IsEnglish(const uint8_t* p) {
@@ -767,6 +772,13 @@ PPC_FUNC(sub_822C1FA0) {
   // It returns where it stopped, or 0 when it laid out the whole text.
   const uint32_t stop =
       ctx.r3.u32 ? ctx.r3.u32 : text + MeasureMessage(base + text, 4096);
+  if (getenv("ZIRIA_LAYOUT_LOG") && stop > text) {
+    const uint32_t r = PPC_LOAD_U32(w + 284) +
+                       (row * PPC_LOAD_U32(w + 276) + col) * 52;
+    fprintf(stderr, "recomp: layout w %08x col %d row %d flags %x ret %08x n %u type %u x %g\n",
+            w, col, row, ctx.r8.u32 & 0xff, ctx.r3.u32, stop - text,
+            PPC_LOAD_U32(r + 48), LoadF(base, r));
+  }
   if (stop <= text || stop - text > 4096 || !IsEnglish(base + text)) {
     return;
   }
@@ -780,11 +792,36 @@ PPC_FUNC(sub_822C1FA0) {
     pen = it->second.pen;
   }
   const uint8_t* p = base + text;
-  const uint8_t* const end = base + stop;
+  const uint8_t* end = base + stop;
   uint16_t code;
-  while (p < end) {
+  // 02 10..02 17 lay out a string from a slot at 0x82C40000 + offset in
+  // place (a name, a button icon); follow it like the layout does.
+  static constexpr int kVarSlot[8] = {-8800, -13936, -8960, -9044,
+                                      -8980, -8788,  -8816, -8976};
+  const uint8_t* resume = nullptr;
+  const uint8_t* resume_end = nullptr;
+  for (;;) {
+    if (p >= end) {
+      if (!resume) break;
+      p = resume;
+      end = resume_end;
+      resume = nullptr;
+      continue;
+    }
     const int t = NextToken(p, &code);
     if (t < 0) break;
+    if (t == 0 && code >= 0x0210 && code <= 0x0217 && !resume) {
+      const uint32_t v =
+          PPC_LOAD_U32(0x82C40000u + kVarSlot[code - 0x0210]);
+      if (v && MeasureMessage(base + v, 4096)) {
+        resume = p;
+        resume_end = end;
+        p = base + v;
+        end = p + MeasureMessage(p, 4096);
+        continue;
+      }
+      code = 0x0400;  // laid as one cell (a button icon) all the same
+    }
     if (t == 0) {
       if (code == 0x0100) {
         row += 1;
@@ -813,6 +850,7 @@ PPC_FUNC(sub_822C1FA0) {
       StoreF(base, rec, LoadF(base, rec) - col * kCell + x);
     } else {
       StoreF(base, rec, x / kCell);
+      spaced_x[rec] = x / kCell;
     }
     pen += advance;
     col += 1;
@@ -833,4 +871,109 @@ PPC_FUNC(sub_822BEA10) {
     ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
   }
   __imp__sub_822BEA10(ctx, base);
+}
+
+// ZIRIA_MAP_LOG=1: map loads (map file names map%03d_%03d.*), to find the
+// numbers a warp needs.
+#define MAP_LOG_HOOK(fn)                                                    \
+  PPC_FUNC_IMPL(__imp__##fn);                                               \
+  PPC_FUNC(fn) {                                                            \
+    static const bool log = getenv("ZIRIA_MAP_LOG");                        \
+    if (log) {                                                              \
+      fprintf(stderr, "recomp: " #fn " r3 %08x r4 %d r5 %d r6 %d lr %08x\n", \
+              ctx.r3.u32, ctx.r4.s32, ctx.r5.s32, ctx.r6.s32,               \
+              uint32_t(ctx.lr));                                            \
+    }                                                                       \
+    __imp__##fn(ctx, base);                                                 \
+  }
+
+MAP_LOG_HOOK(sub_8215B1C8)
+// Loads map (r4, sub-map r5) into the world r3. The frame loop calls it from
+// 0x82156490 with the map a transition asked for (world +3124/+3128).
+// ZIRIA_WARP=map,sub[,from_map,from_sub] (numbers from Data_2/map.hed:
+// Tsuchiura 21,0; its item shop 21,104; the Tsukuba field 0,0) replaces the
+// first transition after the save's own map, e.g. walking out of the inn, for
+// testing screens without playing there. The map's script places the player
+// by the map they came from (+3132/+3136); a building (sub >= 100) is entered
+// from its town by default.
+PPC_FUNC_IMPL(__imp__sub_8215BF98);
+PPC_FUNC(sub_8215BF98) {
+  static const bool log = getenv("ZIRIA_MAP_LOG");
+  static int warp_map = -1, warp_sub = 0, from_map = -1, from_sub = 0,
+             transitions = 0;
+  static const bool warp = [] {
+    const char* w = getenv("ZIRIA_WARP");
+    const int n = w ? sscanf(w, "%d,%d,%d,%d", &warp_map, &warp_sub, &from_map,
+                             &from_sub)
+                    : 0;
+    if (n == 2 && warp_sub >= 100) {  // a building: enter it from its town
+      from_map = warp_map;
+      from_sub = 0;
+    }
+    return n >= 2;
+  }();
+  if (warp && uint32_t(ctx.lr) == 0x82156490 && ctx.r4.s32 >= 0 &&
+      ++transitions == 2) {  // 1: the save's own map; 2: the first exit
+    fprintf(stderr, "recomp: warp %d,%d -> %d,%d\n", ctx.r4.s32, ctx.r5.s32,
+            warp_map, warp_sub);
+    ctx.r4.u64 = warp_map;
+    ctx.r5.u64 = warp_sub;
+    PPC_STORE_U32(ctx.r3.u32 + 3124, warp_map);
+    PPC_STORE_U32(ctx.r3.u32 + 3128, warp_sub);
+    if (from_map >= 0) {  // where the player came from: the map's script
+      PPC_STORE_U32(ctx.r3.u32 + 3112, from_map);  // places them by it
+      PPC_STORE_U32(ctx.r3.u32 + 3116, from_sub);  // (+3112 current until
+      PPC_STORE_U32(ctx.r3.u32 + 3132, from_map);  // the load, +3132
+      PPC_STORE_U32(ctx.r3.u32 + 3136, from_sub);  // previous)
+    }
+  }
+  if (log) {
+    fprintf(stderr, "recomp: sub_8215BF98 r4 %d r5 %d lr %08x world", ctx.r4.s32,
+            ctx.r5.s32, uint32_t(ctx.lr));
+    for (int o = 3080; o < 3200; o += 4) {
+      fprintf(stderr, " %d:%d", o, int32_t(PPC_LOAD_U32(ctx.r3.u32 + o)));
+    }
+    fprintf(stderr, "\n");
+  }
+  __imp__sub_8215BF98(ctx, base);
+}
+MAP_LOG_HOOK(sub_8215B4F8)
+
+// Re-places count cells of window r3 from (r4, r5) (a larger title, centred
+// for its Japanese length): x on the grid again. Cover the whole English run,
+// put the proportional spacing back at the new scale and centre it again.
+PPC_FUNC_IMPL(__imp__sub_822BEC48);
+PPC_FUNC(sub_822BEC48) {
+  const uint32_t w = ctx.r3.u32;
+  const int col = ctx.r4.s32, row = ctx.r5.s32;
+  const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+  const uint32_t recs = PPC_LOAD_U32(w + 284);
+  int n = ctx.r6.s32;
+  const bool ok = col >= 0 && row >= 0 && row < rows && n >= 2 &&
+                  col + n <= cols &&
+                  spaced_x.count(recs + (row * cols + col) * 52);
+  if (ok) {
+    while (col + n < cols &&
+           spaced_x.count(recs + (row * cols + col + n) * 52)) {
+      n++;
+    }
+    ctx.r6.u64 = n;
+  }
+  const int asked = ok ? n : 0;
+  __imp__sub_822BEC48(ctx, base);
+  if (!ok) return;
+  const uint32_t first = recs + (row * cols + col) * 52;
+  const float s0 = spaced_x[first];
+  const float x0 = LoadF(base, first);
+  const float step = LoadF(base, first + 52) - x0;  // cells per column now
+  if (step <= 0) return;
+  const float s_last = spaced_x[first + (asked - 1) * 52];
+  // The game centred asked cells of step each; the English is narrower.
+  const float shift = (asked * step - (s_last - s0 + 1) * step) / 2;
+  const uint32_t y = PPC_LOAD_U32(first + 4);
+  for (int k = 0; k < asked; k++) {
+    StoreF(base, first + k * 52,
+           x0 + shift + (spaced_x[first + k * 52] - s0) * step);
+    PPC_STORE_U32(first + k * 52 + 4, y);  // cells past the game's run too
+  }
 }
