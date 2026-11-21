@@ -1,0 +1,99 @@
+"""Redraw Japanese words in a decoded texture with English (tools/xtex.py png).
+
+    thirdparty/.venv/bin/python tools/redraw.py ORIG.png TABLE.tsv OUT.png
+
+TABLE rows: x0 y0 x1 y1 kind JP EN (text/gfx/*.tsv). Each box is cleared
+and the English drawn inside it, sized to fit, in the colours sampled from
+the Japanese it replaces:
+  word    small mincho label: dark fill, light halo
+  banner  brush title: large, heavy, light halo
+  badge   round icon: the disc stays, its glyph is painted over with the
+          disc colour and the letters drawn in the glyph colour
+Font: FONT below (a system serif for now; see docs/fonts.md).
+"""
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+FONT = '/System/Library/Fonts/Supplemental/Baskerville.ttc'
+FONT_BOLD_INDEX = 1  # Baskerville Bold in the collection
+
+
+def font(size, bold):
+    return ImageFont.truetype(FONT, size, index=FONT_BOLD_INDEX if bold else 0)
+
+
+def fit(text, w, h, bold, max_size):
+    for size in range(max_size, 6, -1):
+        f = font(size, bold)
+        x0, y0, x1, y1 = f.getbbox(text)
+        if x1 - x0 <= w and y1 - y0 <= h:
+            return f, (x0, y0, x1, y1)
+    f = font(7, bold)
+    return f, f.getbbox(text)
+
+
+def sample(px, mask):
+    sel = px[mask]
+    return tuple(int(v) for v in np.median(sel, 0)) if len(sel) else (60, 40, 20, 255)
+
+
+def draw_text(img, box, text, fill, halo, halo_px, bold, max_size):
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    f, (bx0, by0, bx1, by1) = fit(text, w - 2 * halo_px, h - 2 * halo_px, bold, max_size)
+    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    tx = x0 + (w - (bx1 - bx0)) // 2 - bx0
+    ty = y0 + (h - (by1 - by0)) // 2 - by0
+    if halo_px:
+        glow = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).text((tx, ty), text, font=f, fill=halo,
+                                  stroke_width=halo_px, stroke_fill=halo)
+        layer = Image.alpha_composite(layer, glow.filter(ImageFilter.GaussianBlur(halo_px / 2)))
+        d = ImageDraw.Draw(layer)
+    d.text((tx, ty), text, font=f, fill=fill)
+    img.alpha_composite(layer)
+
+
+def redraw(src, table, out):
+    img = Image.open(src).convert('RGBA')
+    for line in open(table, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        x0, y0, x1, y1, kind, jp, en = line.rstrip('\n').split('\t')
+        box = tuple(int(v) for v in (x0, y0, x1, y1))
+        px = np.array(img.crop(box))
+        a = px[:, :, 3]
+        lum = px[:, :, :3].astype(int).sum(2)
+        if kind == 'badge':
+            h, w = a.shape
+            yy, xx = np.mgrid[0:h, 0:w]
+            r = min(w, h) / 2
+            inner = (xx - w / 2 + .5) ** 2 + (yy - h / 2 + .5) ** 2 < (r * 0.8) ** 2
+            ring = inner & ((xx - w / 2 + .5) ** 2 + (yy - h / 2 + .5) ** 2 > (r * 0.6) ** 2)
+            disc = sample(px, ring & (a > 200) & (lum < 450))
+            glyph = sample(px, inner & (lum > 600))
+            region = px.copy()
+            region[inner] = disc
+            img.paste(Image.fromarray(region), box[:2])
+            ib = (box[0] + int(w * 0.2), box[1] + int(h * 0.22), box[2] - int(w * 0.2), box[3] - int(h * 0.22))
+            draw_text(img, ib, en, glyph, None, 0, True, 40)
+            continue
+        dark = (a > 200) & (lum < 300)
+        fill = sample(px, dark)
+        halo = sample(px, (a > 40) & (a < 200))
+        halo = (halo[0], halo[1], halo[2], 200)
+        img.paste(Image.new('RGBA', (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0)), box[:2])
+        if kind == 'banner':
+            draw_text(img, box, en, fill, (240, 230, 200, 230), 3, True, 80)
+        else:
+            draw_text(img, box, en, fill, halo, 1, False, 36)
+    img.save(out)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    redraw(*sys.argv[1:])

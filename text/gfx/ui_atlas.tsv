@@ -1,0 +1,79 @@
+# UI atlas (font_dds.cns, 1024x648 DXT5): box x0 y0 x1 y1 (pixels), kind, Japanese, English
+# kind: word (small brown mincho), banner (brush title), badge (round icon: keep the disc, letters inside)
+4	2	64	36	word	使う	Use
+74	2	141	36	word	渡す	Give
+146	2	245	36	word	捨てる	Drop
+262	2	466	36	word	だいじなもの	Key Items
+482	2	547	36	word	装備	Equip
+553	2	620	36	word	最強	Best
+628	2	728	36	word	はずす	Remove
+740	2	809	36	word	登録	Register
+819	2	879	36	word	強さ	Stats
+891	2	995	36	word	連携技	Combos
+2	41	142	76	word	設定変更	Settings
+154	41	224	76	word	持物	Items
+235	41	303	76	word	巻物	Scrolls
+315	41	381	76	word	奥義	Arts
+394	41	465	76	word	指令	Orders
+475	41	543	76	word	参加	Join
+557	41	623	76	word	説明	Help
+636	41	704	76	word	成績	Record
+713	41	782	76	word	鑑賞	Viewer
+796	41	897	76	word	交換所	Exchange
+4	81	175	115	word	コイン購入	Buy Coins
+187	81	287	115	word	捨てる	Drop
+299	81	439	115	word	戦績表示	Show Record
+452	81	664	115	word	戦績詳細表示	Record Details
+676	81	923	115	word	召喚獣能力分配	Summon Stats
+418	121	452	155	badge	金	G
+454	121	488	155	badge	徳	Vi
+490	121	524	155	badge	次	Nx
+526	121	560	155	badge	段	Lv
+562	121	596	155	badge	徳	Vi
+598	121	632	155	badge	錬	Tr
+634	121	668	155	badge	体	St
+670	121	704	155	badge	技	Sk
+706	121	740	155	badge	拾	It
+746	121	816	155	word	選択	Select
+828	121	895	155	word	決定	OK
+910	121	972	155	word	戻る	Back
+6	157	40	196	badge	攻	At
+50	157	84	196	badge	防	Df
+96	157	130	196	badge	早	Sp
+142	157	176	196	badge	知	Wi
+422	162	484	196	word	項目	Tab
+500	162	566	196	word	画面	Screen
+581	162	644	196	word	陣形	Formation
+659	162	757	196	word	キャラ	Char
+771	162	869	196	word	ページ	Page
+883	162	952	196	word	切替	Switch
+508	202	575	235	word	整頓	Sort
+588	202	654	235	word	変更	Change
+667	202	735	235	word	詳細	Details
+750	202	812	235	word	終了	Quit
+827	202	968	235	word	数値増減	Adjust
+507	241	612	276	word	初期化	Reset
+627	241	697	276	word	獲得	Gained
+708	241	776	276	word	詳細	Details
+540	323	662	363	word	蝦蟇の陣	Toad Form
+678	323	797	363	word	大蛇の陣	Snake Form
+812	323	934	363	word	蛞蝓の陣	Slug Form
+540	370	662	410	word	無形の陣	Formless
+675	370	745	410	word	再生	Play
+752	370	828	410	word	保存	Save
+835	370	905	410	word	削除	Delete
+505	512	715	542	word	アップロード	Upload
+504	548	544	588	badge	瀕	ND
+546	548	586	588	badge	酸	Ac
+588	548	628	588	badge	毒	Ps
+630	548	670	588	badge	封	Si
+512	607	782	640	word	ゲーマーカード表示	Gamer Card
+18	210	138	322	banner	持物	Items
+180	210	313	322	banner	巻物	Scrolls
+354	210	482	322	banner	装備	Equip
+18	343	140	455	banner	奥義	Arts
+177	359	313	457	banner	状態	Status
+346	345	480	455	banner	指令	Orders
+12	485	152	595	banner	設定	Settings
+178	475	322	595	banner	記録	Records
+344	488	487	595	banner	再開	Continue

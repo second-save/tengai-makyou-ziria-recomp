@@ -5,7 +5,8 @@
 #   tools/drive.sh shot    print the newest screenshot path
 #   tools/drive.sh stop    kill it and restore the user's XeniOS config
 # Commands are XeniOS input_script lines (A, B, START, UP, LS X Y MS, WAIT MS,
-# SCREENSHOT...). XeniOS writes command-line cvars into its config, so start
+# SCREENSHOT...). Runs muted (--volume=0). XeniOS writes command-line cvars
+# into its config, so start
 # backs the config up and stop puts it back. Env passes through (ZIRIA_TEXT_LOG=1).
 repo=$(cd "$(dirname "$0")/.." && pwd)
 app="$repo/thirdparty/XeniOS/build/bin/macOS/Release/Xenia-edge.app/Contents/MacOS"
@@ -18,7 +19,7 @@ start)
   cp "$cfg" "$out/config.bak"
   : > "$out/cmds"
   "$app/Xenia-edge" "$repo/Tengai Makyou Ziria - Haruka naru Jipang/default.xex" \
-    --log_file="$out/x.log" --input_script="$out/cmds" > "$out/x.out" 2>&1 &
+    --log_file="$out/x.log" --input_script="$out/cmds" --volume=0 > "$out/x.out" 2>&1 &
   echo $! > "$out/pid"; echo "started pid $(cat "$out/pid")" ;;
 cmd)
   shift; for c in "$@"; do printf '%s\n' "$c" >> "$out/cmds"; done ;;

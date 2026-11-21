@@ -719,14 +719,38 @@ void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a, int col = 0,
 
 }  // namespace
 
+// Draws r5 strings from the pointer array r4 into object r3 (field menu
+// command list, money and time labels, status equipment names, the save
+// confirmation). Pass a copy of the array with translated strings.
 PPC_FUNC_IMPL(__imp__sub_821C5508);
 PPC_FUNC(sub_821C5508) {
+  XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+  const int n = ctx.r5.s32;
   if (draw_log) {
-    XCtx* x = reinterpret_cast<RecompFrame*>(&ctx)->x;
-    for (uint32_t a : {ctx.r3.u32, ctx.r4.u32, ctx.r5.u32, ctx.r6.u32,
-                       ctx.r7.u32, ctx.r8.u32}) {
-      LogDraw(x, "5508", 0, a);
+    static int calls = 0;
+    if (calls++ < 40) {
+      const uint32_t p0 = n > 0 ? PPC_LOAD_U32(ctx.r4.u32) : 0;
+      fprintf(stderr, "recomp: 5508 r4 %08x n %d first %08x lr %08x\n",
+              ctx.r4.u32, n, p0, uint32_t(ctx.lr));
     }
+  }
+  if (n > 0 && n <= 64) {
+    static uint32_t scratch = 0;
+    if (!scratch) {
+      scratch = x->kernel_state->memory()->SystemHeapAlloc(64 * 4 * 4);
+    }
+    static uint32_t slot = 0;
+    const uint32_t arr = scratch + (slot++ % 4) * 64 * 4;
+    bool changed = false;
+    for (int i = 0; i < n; i++) {
+      const uint32_t sp = PPC_LOAD_U32(ctx.r4.u32 + i * 4);
+      uint32_t t = sp ? Translate(x, sp, false) : 0;
+      if (!t && sp) t = TranslateRuns(x, sp);
+      if (draw_log && sp) LogDraw(x, "5508", 0, sp);
+      PPC_STORE_U32(arr + i * 4, t ? t : sp);
+      changed |= t != 0;
+    }
+    if (changed) ctx.r4.u64 = arr;
   }
   __imp__sub_821C5508(ctx, base);
 }
@@ -734,6 +758,11 @@ PPC_FUNC(sub_821C5508) {
 PPC_FUNC_IMPL(__imp__sub_822C5108);
 PPC_FUNC(sub_822C5108) {
   if (draw_log) {
+    static int calls = 0;
+    if (calls++ < 40) {
+      fprintf(stderr, "recomp: 5108 r3 %08x r4 %08x r5 %08x r6 %08x lr %08x\n",
+              ctx.r3.u32, ctx.r4.u32, ctx.r5.u32, ctx.r6.u32, uint32_t(ctx.lr));
+    }
     XCtx* x = reinterpret_cast<RecompFrame*>(&ctx)->x;
     for (uint32_t a : {ctx.r3.u32, ctx.r4.u32, ctx.r5.u32, ctx.r6.u32,
                        ctx.r7.u32, ctx.r8.u32}) {
@@ -1030,4 +1059,85 @@ PPC_FUNC(sub_822BE518) {
     ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
   }
   __imp__sub_822BE518(ctx, base);
+}
+
+// Redrawn textures (English menu graphics): game:\ziria_tex.bin holds
+// "ZTX1", u32 count, count x (u64 XXH64 of the original guest data, u32 size,
+// u32 offset), then the replacement data in guest format (tools/texpack.py).
+// The texture cache calls the hook before loading a texture's base level.
+#define XXH_INLINE_ALL
+#include "xxhash/xxhash.h"
+
+namespace xe::kernel {
+KernelState* kernel_state();  // kernel_state.cc
+}  // namespace xe::kernel
+
+namespace xe::gpu {
+extern void (*texture_replace_hook)(uint32_t address, uint8_t* data,
+                                    uint32_t size);
+}  // namespace xe::gpu
+
+namespace {
+
+struct TexPack {
+  std::unique_ptr<xe::MappedMemory> map;
+  std::unordered_map<uint64_t, std::pair<uint32_t, uint32_t>> entries;
+};
+
+TexPack* LoadTexPack() {
+  auto* pack = new TexPack();
+  auto* ks = xe::kernel::kernel_state();
+  auto* entry =
+      ks ? ks->file_system()->ResolvePath("game:\\ziria_tex.bin") : nullptr;
+  if (!entry) return pack;
+  pack->map = entry->OpenMapped(xe::MappedMemory::Mode::kRead);
+  const uint8_t* d = pack->map ? pack->map->data() : nullptr;
+  uint32_t count = 0;
+  if (!d || pack->map->size() < 8 || memcmp(d, "ZTX1", 4) ||
+      (memcpy(&count, d + 4, 4), 8 + uint64_t(count) * 16 > pack->map->size())) {
+    fprintf(stderr, "recomp: ziria_tex.bin: not a texture pack, ignored\n");
+    return pack;
+  }
+  for (uint32_t i = 0; i < count; i++) {
+    uint64_t hash;
+    uint32_t size, offset;
+    memcpy(&hash, d + 8 + i * 16, 8);
+    memcpy(&size, d + 16 + i * 16, 4);
+    memcpy(&offset, d + 20 + i * 16, 4);
+    if (uint64_t(offset) + size <= pack->map->size()) {
+      pack->entries[hash] = {size, offset};
+    }
+  }
+  fprintf(stderr, "recomp: ziria_tex.bin: %u textures\n", count);
+  return pack;
+}
+
+void ReplaceTexture(uint32_t address, uint8_t* data, uint32_t size) {
+  static TexPack* pack = LoadTexPack();
+  if (pack->entries.empty()) return;
+  const uint64_t hash = XXH64(data, size, 0);
+  auto it = pack->entries.find(hash);
+  if (it == pack->entries.end() || it->second.first != size) return;
+  memcpy(data, pack->map->data() + it->second.second, size);
+  fprintf(stderr, "recomp: texture %08x replaced (%016llx)\n", address,
+          (unsigned long long)hash);
+}
+
+struct TexHookInit {
+  TexHookInit() { xe::gpu::texture_replace_hook = &ReplaceTexture; }
+} tex_hook_init;
+
+}  // namespace
+
+// Glyph code -> font index. ZIRIA_DRAW_LOG: each distinct caller once.
+PPC_FUNC_IMPL(__imp__sub_822BE040);
+PPC_FUNC(sub_822BE040) {
+  if (draw_log) {
+    static std::unordered_set<uint32_t> seen;
+    if (seen.insert(uint32_t(ctx.lr)).second) {
+      fprintf(stderr, "recomp: glyph lookup from %08x code %04x\n",
+              uint32_t(ctx.lr), ctx.r3.u32 & 0xffff);
+    }
+  }
+  __imp__sub_822BE040(ctx, base);
 }

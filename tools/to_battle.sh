@@ -4,7 +4,7 @@
 # in the draw log. Leaves the game running in the battle (tools/drive.sh stop).
 repo=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repo" || exit 1
-ZIRIA_WARP=0,0,21,0 ZIRIA_DRAW_LOG=1 tools/drive.sh start || exit 1
+ZIRIA_WARP=0,0,21,0 ZIRIA_DRAW_LOG=1 ZIRIA_TEX_DUMP=${ZIRIA_TEX_DUMP:-} tools/drive.sh start || exit 1
 sleep 25
 tools/to_title_menu.sh || exit 1
 tools/drive.sh cmd 'WAIT 1500' 'A' 'WAIT 6000' 'A' 'WAIT 2500' 'A' 'WAIT 22000' \

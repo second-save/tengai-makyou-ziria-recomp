@@ -51,6 +51,84 @@ index 775a18143..ae4a0d8b3 100644
    return std::unique_ptr<Function>(
        processor_->backend()->CreateGuestFunction(this, address));
  }
+diff --git a/src/xenia/gpu/shared_memory.h b/src/xenia/gpu/shared_memory.h
+index 41db48a4b..bb235b320 100644
+--- a/src/xenia/gpu/shared_memory.h
++++ b/src/xenia/gpu/shared_memory.h
+@@ -20,6 +20,8 @@ namespace gpu {
+ // system page size granularity.
+ class SharedMemory {
+  public:
++  // Ziria translation: texture dumps read guest memory.
++  Memory& guest_memory() const { return memory_; }
+   static constexpr uint32_t kBufferSizeLog2 = 29;
+   static constexpr uint32_t kBufferSize = 1 << kBufferSizeLog2;
+ 
+diff --git a/src/xenia/gpu/texture_cache.cc b/src/xenia/gpu/texture_cache.cc
+index 2a659a699..37f16dec0 100644
+--- a/src/xenia/gpu/texture_cache.cc
++++ b/src/xenia/gpu/texture_cache.cc
+@@ -9,6 +9,9 @@
+ 
+ #include "xenia/gpu/texture_cache.h"
+ 
++#include <cstdio>
++#include <cstdlib>
++
+ #include "xenia/base/clock.h"
+ #include "xenia/base/cvar.h"
+ #include "xenia/base/logging.h"
+@@ -89,6 +92,10 @@ DEFINE_bool(tiled_shared_memory, true,
+ namespace xe {
+ namespace gpu {
+ 
++// Set by the Ziria recompilation glue (recomp/src/xenia_glue.cpp).
++void (*texture_replace_hook)(uint32_t address, uint8_t* data,
++                             uint32_t size) = nullptr;
++
+ const TextureCache::LoadShaderInfo
+     TextureCache::load_shader_info_[kLoadShaderCount] = {
+         {1, 4},   // k8bpb
+@@ -1311,6 +1318,39 @@ bool TextureCache::LoadTextureData(Texture& texture) {
+   bool load_base = base_outdated;
+   bool load_mips = mips_outdated;
+   SkipUnchangedGuestData(texture, load_base, load_mips);
++  // ZIRIA_TEX_DUMP=dir writes each texture's guest base level once, named by
++  // address and key, for finding and redrawing text.
++  if (load_base) {
++    static const char* dump_dir = getenv("ZIRIA_TEX_DUMP");
++    if (dump_dir && *dump_dir) {
++      const uint32_t addr = texture_key.base_page << 12;
++      char path[512];
++      const void* guest =
++          shared_memory().guest_memory().TranslatePhysical(addr);
++      snprintf(path, sizeof path, "%s/%08x_%ux%u_f%u_t%u_e%u_p%u_%016llx.bin",
++               dump_dir, addr, texture_key.GetWidth(),
++               texture_key.GetHeight(), uint32_t(texture_key.format),
++               uint32_t(texture_key.tiled), uint32_t(texture_key.endianness),
++               uint32_t(texture_key.pitch),
++               (unsigned long long)XXH3_64bits(guest, texture.GetGuestBaseSize()));
++      if (FILE* f = fopen(path, "rb")) {
++        fclose(f);
++      } else if (FILE* out = fopen(path, "wb")) {
++        fwrite(shared_memory().guest_memory().TranslatePhysical(addr), 1,
++               texture.GetGuestBaseSize(), out);
++        fclose(out);
++      }
++    }
++  }
++  // Ziria translation: the recompiled game's glue may swap a texture's guest
++  // data for a redrawn one (English menu graphics) before it is loaded.
++  if (load_base && texture_replace_hook) {
++    const uint32_t addr = texture_key.base_page << 12;
++    texture_replace_hook(
++        addr,
++        static_cast<uint8_t*>(shared_memory().guest_memory().TranslatePhysical(addr)),
++        texture.GetGuestBaseSize());
++  }
+   if (load_base || load_mips) {
+     if (!LoadTextureDataFromResidentMemoryImpl(texture, load_base,
+                                                load_mips)) {
 diff --git a/src/xenia/kernel/xam/xam_input.cc b/src/xenia/kernel/xam/xam_input.cc
 index bfb8786f1..1385db314 100644
 --- a/src/xenia/kernel/xam/xam_input.cc
