@@ -321,4 +321,5 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 - `tools/to_battle.sh`: boots, loads slot 02, warps to the field, walks until a battle.
 - **Layout variables:** `02 10`..`02 17` in laid text pull a string from slots at `0x82C40000` + (-8800, -13936, -8960, -9044, -8980, -8788, -8816, -8976); the battle tutorial's `{0210}` is the Y button. The spacing pass follows them (or counts one cell).
 - **Titles drawn larger:** `sub_822BEC48(w, col, row, n, ...)` re-places a run of cells on the grid at a larger scale and centres it for the Japanese length; the hook re-spaces the English at that scale, extends the run and re-centres.
-- **Name plate cap:** dialogue name plates show 9 glyphs at most (136 English speaker names are longer: "Item Deal|er"); where the 9 comes from is not found yet (not the layout loop, which runs to the grid width).
+- **Name plates:** no cap; a space in a name is a blank record (+48 == 1), which made the plate spacing give up ("I t e m  D e a l" was the plate graphic hiding the rest). The plate graphic is about 310 px wide.
+- **Furigana dictionary:** .data holds (word, reading) pointer pairs (土浦町, つちうらまち) the layout uses to add ruby automatically. The table redirect skips slots next to a bare hiragana reading, or translated words got Japanese ruby in English text.

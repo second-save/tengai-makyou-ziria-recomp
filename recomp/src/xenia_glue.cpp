@@ -2,6 +2,7 @@
 // C++, everything else (kernel imports, kernel trampolines) stays with Xenia.
 // Design notes: NOTES.md, "Runtime on XeniOS".
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <mach-o/dyld.h>
@@ -319,11 +320,25 @@ TextTable* LoadTextTable(XCtx* x) {
   // such slot at the translation instead.
   uint8_t* const mem = x->virtual_membase;
   uint32_t slots = 0;
-  for (uint32_t a = 0x826c0000; a < 0x826c0000 + 0x844178; a += 4) {
+  auto slot = [&](uint32_t a) {
     uint32_t v;
     memcpy(&v, mem + a, 4);
-    v = __builtin_bswap32(v);
+    return __builtin_bswap32(v);
+  };
+  // A bare hiragana string (no sort prefix): a furigana dictionary reading.
+  auto furigana = [&](uint32_t v) {
+    if (v - 0x82000400 >= 0x12e9d4) return false;
+    const uint8_t* p = mem + v;
+    int n = 0;
+    for (; p[0] == 0x82 && p[1] >= 0x9f && p[1] <= 0xf1; p += 2) n++;
+    return n > 0 && p[0] == 0;
+  };
+  for (uint32_t a = 0x826c0000; a < 0x826c0000 + 0x844178; a += 4) {
+    const uint32_t v = slot(a);
     if (v - 0x82000400 >= 0x12e9d4) continue;
+    // The furigana dictionary pairs a word with its reading; a translated
+    // word there would put Japanese ruby over the English text.
+    if (furigana(slot(a - 4)) || furigana(slot(a + 4))) continue;
     const uint32_t n = MeasureMessage(mem + v, 4096);
     if (!n) continue;
     auto it = table->find(Fnv64(mem + v, n));
@@ -587,6 +602,20 @@ bool IsEnglish(const uint8_t* p) {
 // filled from the speaker's name when the message's 05 01 code is laid out.
 // The name is the last plain text the expander produced; respace the plate when
 // its records still sit a full cell apart, i.e. were just laid out.
+void FindPlateName(uint8_t* base, uint32_t w) {
+  // ZIRIA_PLATE_LOG: where the window keeps the speaker name (debug).
+  static const bool log = getenv("ZIRIA_PLATE_LOG");
+  if (!log || last_name.size() < 6) return;
+  const uint8_t* n = reinterpret_cast<const uint8_t*>(last_name.data());
+  for (uint32_t o = 0; o < 0x20000; o++) {
+    if (!memcmp(base + w + o, n, 6)) {
+      const uint8_t* q = base + w + o;
+      fprintf(stderr, "recomp: plate name at w+%x: %02x%02x %02x%02x .. +16 %02x%02x%02x%02x%02x%02x\n",
+              o, q[0], q[1], q[2], q[3], q[16], q[17], q[18], q[19], q[20], q[21]);
+    }
+  }
+}
+
 void SpacePlate(uint8_t* base, uint32_t recs) {
   const uint32_t row = recs + 3 * kWideCols * 52;
   uint16_t codes[kWideCols];
@@ -600,21 +629,30 @@ void SpacePlate(uint8_t* base, uint32_t recs) {
     if (t < 0) return;
     if (t > 0) codes[n++] = code;
   }
-  if (n < 2) return;
-  for (int k = 0; k < n; k++) {
-    const uint32_t rec = row + k * 52;
-    if (PPC_LOAD_U32(rec + 48) != 2 ||
-        LoadF(base, rec) != LoadF(base, row) + k * kCell) {
-      return;
+  // The plate's glyphs: consecutive records from the row's start, pixel
+  // positions (+48 == 2) a step apart while just laid (the plate may be
+  // drawn scaled); a space is a blank record (+48 == 1).
+  auto type = [&](int k) { return PPC_LOAD_U32(row + k * 52 + 48); };
+  int m = 0;
+  while (m < n && (type(m) == 1 || type(m) == 2)) m++;
+  if (m != n || n < 2 || type(0) != 2) return;
+  int second = 1;
+  while (second < m && type(second) != 2) second++;
+  if (second == m) return;
+  const float x0 = LoadF(base, row);
+  const float step = (LoadF(base, row + second * 52) - x0) / second;
+  if (step <= 0) return;
+  for (int k = 1; k < m; k++) {
+    if (type(k) == 2 &&
+        std::fabs(LoadF(base, row + k * 52) - (x0 + k * step)) > 0.5f) {
+      return;  // spaced already
     }
   }
-  if (PPC_LOAD_U32(row + n * 52 + 48) == 2) return;  // a longer name
-  const float x0 = LoadF(base, row);
   float pen = 0;
-  for (int k = 0; k < n; k++) {
+  for (int k = 0; k < m; k++) {
     float x, advance;
     Spacing(codes[k], pen, &x, &advance);
-    StoreF(base, row + k * 52, x0 + x);
+    if (type(k) == 2) StoreF(base, row + k * 52, x0 + x * step / kCell);
     pen += advance;
   }
 }
@@ -856,7 +894,10 @@ PPC_FUNC(sub_822C1FA0) {
     col += 1;
   }
   pen_end[w] = {row, col, pen};
-  if (dialogue) SpacePlate(base, recs);
+  if (dialogue) {
+    FindPlateName(base, w);
+    SpacePlate(base, recs);
+  }
 }
 
 // Colours count cells of window r3 from (r4 column, r5 row), e.g. the gold of

@@ -21,4 +21,5 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [ ] Tutorial titles longer than the game's 25-cell run: the tail ("ders]") sits higher; y copy didn't hold (set elsewhere per frame).
 - [ ] Images: command ring (戦闘/攻撃...), formation name (無形の陣), 自動, results screen header and stat badges.
 - [ ] Shops: warp into buildings spawns outside the walls (spawn comes from the door trigger); shop UI not checked.
-- [ ] Dialogue name plates cap at 9 glyphs (136 English names longer).
+- [x] Dialogue name plates: no 9-glyph cap (a space is a blank record, +48 == 1, which stopped the plate spacing); plates now spaced at their scale. The plate graphic is ~310 px: 10 longer names shortened (Inn Daughter, Roving Samurai, Mech Soldier...); map 099's "Masakado and the Fire Clan" left long (test map).
+- [x] Furigana dictionary (word/reading pairs in .data) excluded from the table redirect: it put つちうらまち over "Tsuchiura" in dialogue.

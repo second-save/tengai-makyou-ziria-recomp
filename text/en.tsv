@@ -711,10 +711,10 @@ c5043eb1b94e725b	{050106004501}{0701}Word is there's a foreigner{n}called Hoteim
 621da4ecd1fb4917	{050106004501}{0701}Before I could go see him,{n}that foreigner Hoteimaru{n}up and left, I hear.{050106000000}{w}{p}{050106004601}{0701}Me, I just couldn't stop,{n}and next thing I knew, my money'd left too!{n}Hahahaha...{050106000000}{w}{p}
 6571d6267707021e	{050107004501}{0701}I came 'cause I heard about the {0303}Wind God Axe{03ff},{n}but the prize counter ain't got it...{n}Was it a bogus tip...?{050107000000}{w}{p}
 75a93488edea6f2f	{050102004501}{0701}Got it, did ya, sir?{n}Go on and enjoy yourself.{n}Heh heh heh...{050102000000}{w}{p}
-92fa7137d95796b0	Warrior in Training
+92fa7137d95796b0	Trainee Warrior
 a9b05724a3bd0862	Sorrowful Drifter
 cb9c3e056fd39f6b	Sharp-Eyed Man
-40e4ecd5592299f0	Wandering Samurai
+40e4ecd5592299f0	Roving Samurai
 e86659935d258e44	{0701}Is there anything else?
 136d0bd452ede207	{050101004501}{0701}Welcome, welcome!{n}A red-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050101000000}{w}{p}{050101004501}{0701}A new battle rule, "{0301}Endless Battle{03ff}",{n}has been added.{n}Do give it a try!{050101000000}{w}{p}{050101004501}{0701}Entries{n}are taken right here.{n}Will you enter?
 da93451636d25c70	{050106004501}{0701}I am traveling{n}the land in warrior training.{n}My battle rank is Sword Saint, forsooth.{050106000000}{w}{p}
@@ -741,7 +741,7 @@ e07aad08b1edfc76	{050101004501}{0701}They say the red tides in Numazu Village{n}
 2650cfa0a55b9824	{050100004501}{0701}Is it true Masakado's coming back?{n}If Masakado comes back,{n}will Jipang be destroyed? Is it true?{050100000000}{w}{p}{050100004701}{0701}If Jipang gets destroyed,{n}will Dad and Mom and me{n}all die?{050100000000}{w}{p}
 f8ec1df836011c8f	{050101004501}{0701}My daughter doesn't even know{n}what Masakado is,{n}and she's so frightened...{050101000000}{w}{p}{050101004501}{0701}I don't know what Masakado's like either,{n}but he must be a great demon king{n}who'll bring an end to Jipang!!{050101000000}{w}{p}
 a66f728ee20876b1	{050102004501}{0701}The legends say Masakado was{n}a demon lord who tried to lay Jipang{n}to waste and wipe out mankind.{050102000000}{w}{p}{050102004501}{0701}What joy can the Daimon Cult{n}find in reviving such a thing?{050102000000}{w}{p}
-b48315912f128a11	Ashimoto Brothers
+b48315912f128a11	Ashimoto Bros.
 6cfb030b57a561a7	{050100004501}{0701}Welcome.{n}This is Odawara,{n}seat of Princess Hebi.{050100000000}{w}{p}
 79ad102f85c58ce9	{050100004501}{0701}Welcome.{n}This is Odawara,{n}the castle town of Odawara Castle.{050100000000}{w}{p}
 6fe1a88141096771	{050101004501}{0701}They've hauled a giant into Odawara Castle{n}to drive off the Fire Heroes!{n}Let the Fire Heroes come, we're safe now.{050101000000}{w}{p}
@@ -851,7 +851,7 @@ b99bf2bc9b6ed8bc	{050100004501}{0701}What happened at the Kamakura Colosseum?{n}
 d22875d009c1e070	{050100004501}{0701}The Daimon Cult betrayed the Shogun{n}and means to rule Jipang!{n}Jashinsai, you'll pay for this!{050100000000}{w}{p}
 0eed78d205e5f264	The Lord
 2646358c02270440	Princess Hebi
-4e1e8d00f81dae67	Mechanical Soldier
+4e1e8d00f81dae67	Mech Soldier
 256aed7bb045ef08	{050100004501}{0701}Princess Hebi{n}had the Oni Tournament to prepare for,{n}so she went off toward Kamakura.{050100000000}{w}{p}{050100004501}{0701}But{n}to beat that mechanical soldier...{n}these Fire Heroes can't be human.{050100000000}{w}{p}
 cadd1ae0164f43ed	{050100004501}{0701}Why, Master Jiraiya.{n}With power like yours, what's left{n}of the Daimon Cult is nothing.{050100000000}{w}{p}{050100004501}{0701}Please, with that power of yours,{n}save Jipang.{050100000000}{w}{p}
 ca2b02aea3f578ce	{050101004501}{0701}Why, the Fire Heroes!{n}Well met indeed!{050101000100}{w}{p}{050101004501}{0701}I am Lord Nakamoto Mirei, entrusted{n}with Odawara Castle by the Shogun.{n}Leave the defense of Odawara to me.{050101000100}{w}{p}{050101004501}{0701}You must make for Edo,{n}strike down the Daimon Cult,{n}and rescue Princess Tsuki!{050101000100}{w}{p}
@@ -1089,7 +1089,7 @@ e86ed406c7ea82a8	{0702}{0709}{0844}{08700100}Jiraiya got{n}"{0303}{02350f00}{03f
 ff884e8c7f072fe4	{0702}{0709}{0844}{08700100}Tsunade got{n}"{0303}{02350f00}{03ff}"!!{0871}{0845}{w}{p}
 1a8210be764042cc	{0702}{0709}{0844}{08700100}Orochimaru got{n}"{0303}{02350f00}{03ff}"!!{0871}{0845}{w}{p}
 68b7a38053bb011e	{0846}{0860a302}{07101c00}{070b3700}So these are the plans...{w}{p}{0847}
-62d41c74a0a0cb40	White Mole Cricket
+62d41c74a0a0cb40	White Cricket
 e7451d913cfe19f2	{050110004501}{0701}Welcome!{n}This is Ota Village, home of{n}the sacred beast, the White Mole Cricket.{050110000000}{w}{p}{050110004501}{0701}But the sacred beast, the White Mole{n}Cricket, has been sealed in stone!{n}Somebody, do something!{050110000000}{w}{p}
 d923b5773f3f62fd	{050110004501}{0701}Welcome!{n}This is Ota Village, home of{n}the sacred beast, the White Mole Cricket.{050110000000}{w}{p}
 e422415ee9cd9c7e	{050101004501}{0701}Leave the village and follow the river{n}northwest to reach Shirakawa,{n}where Shirakawa Castle stands.{050101000000}{w}{p}{050101004501}{0701}Head southwest from Shirakawa...{n}and you'll reach Futarasan Shrine.{050101000000}{w}{p}
@@ -1839,7 +1839,7 @@ c192e500534f7b4e	{050428001600}{08665302280018003c00}{050528000100}Abukuma Cave:
 4f846420f61db8bb	{050428001600}{08665402280016003c00}So then, {07101e00}Jiraiya, {07101900}{05105700602e}Basho,{06305700}{07104100}{n}again {07100f00}the Daimon Cult, {07101400}I look into it{07105000}{n}and I let you know{07100f00}, yo!{w}{p}{050328001200}
 6f65905e2ba7857d	{08665502280016003c00}{050528000100}Well then,{07102d00}{n}once more, {050328001800}see {07100500}you {07100500}{050128006d00}again{07101200}, yes!{w}{p}
 9fff50bfe9a4ee11	{086656021e0016003c00}Abukuma Cave...{07103700}{05031e001200}{07102800}{n}{05031e001600}Indeed, {07102d00}a place no one goes near.{07108700}{n}This may be {07102300}rather good information.{05011e000000}{w}{p}
-ac1096fe28149b0a	Shopkeeper's Wife
+ac1096fe28149b0a	Missus
 89cd4fd64f41fdca	{050100004501}{0701}The finest armor shop in all the land!{n}Won't you have a look?{050100000000}
 8bc8f5361474fe3c	{050100004501}{0701}Then{n}we look forward to seeing you again.{050100000000}
 d093bb14c22206e1	{050100004501}{0701}Thank you kindly.{n}We look forward to your next visit.{050100000000}
@@ -3719,7 +3719,7 @@ e15739ec0ffd2ffd	{050108004601}{0701}Whoa, it's bright!{n}How many days has it b
 c06321498189cc6b	On the pulpit{n}is a dial marked with numbers!{n}It looks like some kind of control panel!{w}{p}
 ed844c75326ddfee	Try operating it?
 7b4117aa4a75eda6	{0860c50d}{0846}{0503ed031d00}{070b2800}Ah{0503ed030600}!{n}{07101400}{070b4b00}{0503ed031d00}Over there, {07100a00}{070b7d00}some stairs appeared{0503ed030600}!{n}{0501ed034601}{0503ed030100}{07104b00}{070b7d00}{0503ed031800}What an amazing contraptio{0503ed030100}n!{w}{p}
-5ae16170b2563067	Innkeeper's Daughter
+5ae16170b2563067	Inn Daughter
 3d83c2e56bbfa304	{0701}Welcome!{n}This is the Kururi inn.{n}Pa's away, so I'm looking after things.{050100000100}{w}{p}{0701}It's 150 ryo a night.{n}Will you be staying with us?{050100000100}
 bb8d1fcbbd7aa50d	{0701}I see...{n}Oh, Pa,{n}when are you ever coming home?{050100000100}
 903b606c9bdebdd5	{0701}Thank you{n}for staying with us!{050100000100}
@@ -3799,7 +3799,7 @@ d27dae8acaa276ad	{0860390e}{0846}{050314000100}{07100300}{070ba000}My brother {0
 a6894c6fcad7b66e	{08603b0e}{0846}{05033c001600}{070b5a00}A Dogu Robo?{070b0100} {070b3700}This is trouble{05033c001200}.{w}{p}
 c0b02e12461a7a95	{08603c0e}{0846}{050332001d00}{070b1900}If a whole bunch{n}{05103e00d04e}{070b5a00}of those showed up,{070b0100} {070b5a00}we'd be in big troubl{050332000600}e!{n}{07104600}{070b8700}{050332002500}Jiraiya, {07100a00}{070b4b00}what do we d{050332000e00}o{07100300}{070c2d000300}...?{06303e00}{w}{p}
 fd287f14ba153bc1	{05105a00f04f}{08603d0e}{0846}{050328002200}{070b6400}What do we do, you say{050328000b00}{07100300}{070c5f000300}....{n}{050328001600}{070b2800}Hoteimaru{n}{07101900}{070b5f00}might{070b0100} {070b3200}know a good trick, maybe{050328001200}?{06305a00}{w}{p}
-40db688e098c7081	Kumogiri's Henchman
+40db688e098c7081	Kumogiri's Man
 79db4cf07a27fb15	{0701}I'm from Kumogiri's hideout.{n}I've set aside a place where{n}you can rest, Master Jiraiya.{w}{p}{0701}How about it? Care to rest a while?
 1e451eb080945e7f	{0701}I see...{n}More of us should be in the next town too.{n}Try looking for them.
 b7e925101d151430	{0701}Get a good rest?{n}More of us should be in the next town too.{n}Try looking for them.
@@ -5652,7 +5652,7 @@ cccd7f6faa85e84c	Notice
 b581ae0f267c061b	On Masakado
 ca81acc9e6bf01da	Masakado and the Fire Clan
 e99365d3a4f02c24	On the Fire Clan
-5b5184ca5f874a59	On the Three Jewels
+5b5184ca5f874a59	The Three Jewels
 0757c3e8c1fd291d	{050151004501}{0701}The Ashikaga School library has{n}the finest collection in all Jipang.{050151000000}{w}{p}{050151004501}{0701}Why not try reading a book?{n}You'll learn all sorts of things, you know.{050151000000}{w}{p}
 d694aa8cb9a328ee	{050155004501}{0701}Hmmm...{n}Not a single book says a thing{n}about curing fox possession!{050155000000}{w}{p}
 ab3e7410fc09dc92	{050152004501}{0701}A book's been stolen!{n}"{0301}Forbidden Rite of Soul Return{03ff}", written{n}by a great monk of Zenkoji Temple!{050152000000}{w}{p}{050152004501}{0701}They say{n}it tells of a dreadful way to call{n}the souls of the dead back to life.{050152000000}{w}{p}
@@ -6765,7 +6765,7 @@ eeb96105d349d48e	{08606003}{0846}{070b2300}Dagnabbit!{n}{07100500}{070b5a00}So f
 053f302783dcd145	{08605b03}{0846}{070b4600}Dagnabbit!{070b0100} {070b3700}Confound it all!{n}{07100f00}{070b5f00}So fi~nally{070b0100} {070b4600}you came to save me,{n}{07100f00}{070b5000}Fire Clan! {07100100}{070b5000}Hah!{w}{p}{08605c03}{0846}{070b4600}I'm {070b3c00}the White Otter, {070b3c00}a sacred beast, see!{n}{05105a00c011}{07102300}{070b7800}As sacred beasts guardin' Musashi go,{n}{07100a00}{070b5a00}I'm a real{070b0100} {070b5000}old-timer, I am!{06305a00}{w}{p}
 c964a9ad4e18205f	{08605d03}{0846}{070b1e00}Well, now,{n}{07100300}{070b6400}it's time {070b7800}for a power to fire ya up!{n}{07101e00}{070b5000}C'mon, take it! {07100a00}{070b6400}The scroll{07100a00}{070b8c00} "{0303}Second Wind{03ff}"!{w}{p}
 22497bbb98024f11	{08606203}{0846}{070b4600}My "{0303}Second Wind{03ff}" {070b5500}packs a punch!{n}{07102800}{070b7300}One ally's stamina, {070b6400}{05104800f80e}KA-BOOOM!{n}{070b3c00}It brings it right back!{06304800}{w}{p}{08606303}{0846}{070b2300}When you're thinkin' {070b2300}"this is bad,"{n}{070b6900}cast it quick{070b0100} {070b4100}{05104900f80e}and KA-BOOOM!{n}{070b4600}"{0303}Second Wind{03ff}" {070b5a00}-- let it rip!{06304900}{w}{p}
-9db2f7ab108c6cf1	White Flying Squirrel
+9db2f7ab108c6cf1	White Squirrel
 5c3758df82aadd34	{08607403}{0846}{070b3c00}Nn! {07100f00}{070b4b00}Nn! {07100f00}{070b4b00}Nn! {07100a00}{070b6400}Nn?{n}{07105000}{070b3c00}I'm{070b0100} {070b4b00}the White Flying Squirrel!{n}{07101900}{070b4600}Over the mountains, {070b7300}a sacred beast of wind!{w}{p}{08607503}{0846}{070b6e00}The Daimon Cult, see, {07100f00}{070b5a00}spread out from Sagami!{n}{07103200}{070b4b00}The Shogun, too, {07100a00}{070b7300}originally{n}{07100100}{070b5a00}lived in Kamakura,{070b0100} {070b4600}in Sagami!{w}{p}{08607603}{0846}{070b6400}The Daimon Cult's Jashinsai {070b4600}urged him,{n}{07101900}{070b7300}so he moved his castle to Edo,{n}{07101900}{070b5000}or so the winds {070b3c00}have been gossiping!{w}{p}
 d7b3514e8b0dad09	{08607703}{0846}{070b3700}Nn! {07100f00}{070b4100}Nn! {07100f00}{070b4b00}Nn! {07100a00}{070b6400}Nn?{n}{07104100}{070b3c00}I'm{070b0100} {070b4b00}the White Flying Squirrel!{n}{07101400}{070b4600}Over the mountains, {070b7300}a sacred beast of wind!{w}{p}{08607803}{0846}{070b5500}The winds{070b0a00} {070b5000}are whispering!{w}{p}{08607903}{0846}{070b6e00}In Fuji and Sagami Provinces,{n}{07101400}{070b5a00}the Daimon Cult {070b3c00}has something tremendous{n}{07100100}{070b3700}it's trying to pull off{07100300}{070c2d000300}...{w}{p}{08607a03}{0846}{070b3700}Fuji's got {070b4600}Mount Fuji,{n}{07101e00}{070b5a00}and Sagami {070b8700}is the Daimon Cult's stronghold...{n}{07103700}{070b5500}What are they {070b4100}trying to do?{w}{p}
 1f0d83c194ea295c	{08607b03}{0846}{070b3700}Nn! {07100f00}{070b4100}Nn! {07100f00}{070b4b00}Nn! {07100a00}{070b6400}Nn?{n}{07104100}{070b3c00}I'm{070b0100} {070b4b00}the White Flying Squirrel!{n}{07101900}{070b5500}Over the mountains, {070b7300}a sacred beast of wind!{w}{p}{08607c03}{0846}{070b7800}The Daimon Cult's Jashinsai, {07100100}{070b4600}under Edo Castle,{n}{07100f00}{070b7000}built a temple to revive Masakado,{n}{07101e00}{070b5f00}so the winds whisper!{w}{p}{08607d03}{0846}{070b6900}Everyone of the Fire Clan{07100300}{070c1e000300}...{n}{070b3c00}whatever it takes,{n}{07101e00}{070b4600}stop Masakado {070b3700}from coming back, okay?{w}{p}
