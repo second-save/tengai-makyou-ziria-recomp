@@ -89,3 +89,65 @@
 - [ ] af8d8615171a4680 - White Crane: "set thy scrolls in order and visit me once more, I pray!"
 - [ ] de2e818a4968ab01 - "That vixen nesting in Banmo, knock her flat!"
 - [ ] 3760b264861c8203 - double "she"
+- [ ] 2e07c7c57e3c10f3 - "If you have the Dark Invitation from the prize counter..."
+- [ ] 69a65df934968a72 4982c1fbc01a63c6 373f2f8093846a75 7b9878107d7cc0f5 - "you don't have enough coins/money"
+- [ ] 61cb1119208af8d3 - drop "forsooth"
+- [ ] 0b40543084ff11d5 - "Care to take a look?"
+- [ ] 745a2665ea59d8e7 2054da42bb7ea488 - "my boy" overused: trim
+- [ ] 09df3ea5403b57c9 - "hit by an all-out attack, they say!"
+- [ ] a322824a6b14ae64 - "Is it kin to the fishermen?"
+- [ ] c8708f4217a1c16a - name Doman in the first clause
+- [ ] 8393c23cd626a996 b8c0ca5f846de53b 7838cbdc37005a3f - Yoda word order: "I shall teach you how to cross Lake Suwa!"
+- [ ] 1f67b0afbbb7bfcd - "and restore peace to Jipang."
+- [ ] ac340dcc0a21e407 - "and use it against the Daimon Cult!"
+- [ ] 4659275ceb4ddb32 - "I stake my life on making fine axes."
+- [ ] 4358ee4d2cc37a62 - "we're going after Nanbanya!"
+- [ ] 119f04a3577fe72d - "It's north of Kamakura Town!!"
+- [ ] 3271486c1c0763d5 - drop "line"
+- [ ] 59ff575bf6dc95aa - rough innkeeper: "Boy, they really worked you over, huh?"
+- [ ] b01640eacccdc8bd 847e9615af117f01 - "Kumogiri's got hideouts"
+- [ ] 2970d828a3d157c0 - "There are fewer provinces"
+- [ ] f0397e9e2eee0c98 efc4e5af2a3914ab - "I'd have a proper merchant's excuse to let you through, eh~?"
+- [ ] 38d53ed36770377a - "the Oni Tournament line-up"
+- [ ] 79265c7742ca856b - optional fox echo "Yip, yip... I can't stop coughing..."
+- [ ] 00e914eed1f12129 - monk: "Not a thing wrong with it, I tell you!"
+- [ ] 93e4f7ae552d5ee0 - "Hmm! The mugwort dumplings here are superb, I tell you!"
+- [ ] 612c04a848b64612 - "plans for a fire-breathing giant"
+- [ ] b60ffd74990c2d4f - "Its damage is a whim: double or half!"
+- [ ] bc9fb49c96ad2c76 - samurai: "This humble swordsman travels the land on a warrior's pilgrimage."
+- [ ] 6a71c9a7bdb92cbd - 仏具: "a Buddhist ritual staff"
+- [ ] 42ab77f4ef6a68fc - Jiraiya: "Princess Tsuki... Princess Tsuki..."
+- [ ] e7b8b0eca2d96ecc 354fb9ce6505dde6 - "Bet you're good at the shooting gallery by now, huh?"; "Ah, well, can't be helped."
+- [ ] Goyokku (a213 a58e 6e28 f418 f84e 97742) - more wheedling merchant voice
+- [ ] 1da9771d9f77b1ea - "Kumogiri's Hideout No. 6" (and all "hideout N")
+- [ ] 8ab4f3d198e1316e - monk: "Aren't the Daimon Cult and Nanbanya in cahoots somehow?"
+- [ ] 5206499a0473d8c6 - "If you oni start marching on Edo, the Daimon Cult will figure out you've turned on them!"
+- [ ] a39af96e5e43657b - "It seems you have gathered the three jewels..."
+- [ ] 652bd893b7df670c - "Better safe than sorry, you know."
+- [x] dddcdfdd7e9654a3 - waived: "Master Jiraiya" is the rule for 自来也様 from commoners
+- [ ] 9efcc4bfe217ad97 - "a monkey in crested formal wear"
+- [ ] f2226fc3d2012083 - war cry "Yeaaah"
+- [ ] 10367015c28dda00 d02f02189aefbdc0 0b504f1ab4a1f800 - White Dragon word order
+- [ ] d6dcb5dadca9fe91 - "that monkey lord in his getup"
+- [ ] 9abb6e6a34cee4bb - "the possessed princess... the dark god's doll... controlled"
+- [ ] 7851e47a35a7ef0f f0b1c9f3797bfe78 c9e09930e87fba74 - 火の者: one form ("Fire Clan")
+- [ ] 0f2d97d1ce67590f - "First Orochimaru has me spy on..."
+- [ ] ced1e3a35de2c932 4f39514c3811ce26 - Okayo gentler phrasing
+- [ ] 5c559e93583418c9 2624a0416c7fcc16 - "Leave the shrine and head for the logging site."
+- [ ] global - thin out "my boy" / "dearie" / "mark my words" where the JP has no marker
+- [ ] 8012e25683f72773 38d2ef70ace30cf2 21f1d6cf304e763e - "Like this, I cannot give you my scroll."; White Deer "Oh, how dreadful!"
+- [ ] e38271720adb0d03 - stray space before comma
+- [ ] a76211b2cd1f9ba7 - Musashi self-intro word order
+- [ ] ae4f0e4cef02638b - Jiraiya テメエ: "Y-you punk!"
+- [ ] 207a23399a1abc9a e8a8bc668da20db8 - 改造書 one form: "upgrade books"
+- [ ] 41e8cbba5ff094f2 - "spears whose edge never changes"
+- [ ] 3677dc06410d0dee - "he said he's got no use for old hags"
+- [ ] 103ae80310fa2005 b962e94b77b22665 07e35d43b1de8caa 7266be4989f66b32 - inverted word order (Mutekio, Toad Jewel keystone)
+- [ ] 35ead17f4a876769 - "to take back the land of the oni?!!"
+- [ ] 37eb29d776c328b4 - Jiraiya: "Is that so?"
+- [ ] 314c09ef8e056fcc - Tsunade: "That poor oni... I feel kind of sorry for him..."
+- [ ] bc2015dedb982a85 - "he might have lived out his whole life in peace."
+- [ ] 334eb49e605a6b0b - "Gen'omaru's younger brother!"
+- [ ] ebffd170c2571c19 - drop "forever"
+- [ ] 35bda62c504a6cf2 9ea88b92adff4022 - "Jashinsai means to use Princess Tsuki as a vessel"
+- [ ] 9226881cb9d5188a 9d7fbd4583b2cf92 bf260aeb5ddd70a0 9d1612a380648a7c - "We've been informed by Grand Councilor Yoshiyasu."
