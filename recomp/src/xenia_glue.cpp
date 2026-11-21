@@ -230,7 +230,8 @@ namespace {
 int ArgBytes(uint8_t c, uint8_t s) {
   switch (c << 8 | s) {
     case 0x0100: case 0x0101: case 0x0102: return 0;
-    case 0x0235: case 0x0236: return 2;
+    case 0x0200: case 0x0201: case 0x0202: case 0x0221: case 0x0222:
+    case 0x0223: case 0x0235: case 0x0236: return 2;
     case 0x0501: case 0x0503: case 0x0504: case 0x0505: case 0x0510: return 4;
     case 0x0600: case 0x0630: return 2;
     case 0x070b: case 0x0710: return 2;
@@ -239,16 +240,19 @@ int ArgBytes(uint8_t c, uint8_t s) {
     case 0x0863: case 0x0864: return 6;
     case 0x0865: case 0x0866: return 8;
   }
-  return (c == 0x02 || c == 0x03 || c == 0x07 || c == 0x08) ? 0 : -1;
+  return (c == 0x02 || c == 0x03 || c == 0x04 || c == 0x07 || c == 0x08) ? 0
+                                                                       : -1;
 }
 
-// Length of the message at p, terminator included; 0 if it isn't one.
+// Bytes of the message at p before its terminator (a 00 where a token
+// starts; strings in the executable often have no second 00); 0 if it isn't
+// one.
 uint32_t MeasureMessage(const uint8_t* p, uint32_t limit) {
   uint32_t i = 0;
   while (i + 1 < limit) {
     const uint8_t c = p[i], s = p[i + 1];
     if (c == 0) {
-      return s == 0 ? i + 2 : 0;
+      return i;
     }
     if ((c >= 0x81 && c <= 0x9f) || (c >= 0xe0 && c <= 0xfc)) {
       i += 2;
@@ -265,10 +269,12 @@ uint32_t MeasureMessage(const uint8_t* p, uint32_t limit) {
   return 0;
 }
 
+// A message's key: FNV-1a 64 of its n bytes and a 00 00 terminator, as
+// fnv64(encode(text)) in tools/script_text.py.
 uint64_t Fnv64(const uint8_t* p, uint32_t n) {
   uint64_t h = 0xcbf29ce484222325ull;
-  for (uint32_t i = 0; i < n; i++) {
-    h = (h ^ p[i]) * 0x100000001b3ull;
+  for (uint32_t i = 0; i < n + 2; i++) {
+    h = ((i < n ? p[i] : 0) ^ h) * 0x100000001b3ull;
   }
   return h;
 }
@@ -310,30 +316,35 @@ TextTable* LoadTextTable(XCtx* x) {
   return table;
 }
 
+// The translation of the message at guest address a, or 0. ZIRIA_TEXT_LOG=1
+// prints each message's key (to find a line seen on screen) and whether it
+// has one; misses only if log_miss (the layout sees every tail of a message).
+uint32_t Translate(XCtx* x, uint32_t a, bool log_miss = true) {
+  static TextTable* table = LoadTextTable(x);
+  static const bool log = getenv("ZIRIA_TEXT_LOG");
+  if (table->empty() && !log) return 0;
+  const uint8_t* p = x->virtual_membase + a;
+  const uint32_t n = MeasureMessage(p, 4096);
+  if (!n) return 0;
+  const uint64_t key = Fnv64(p, n);
+  auto it = table->find(key);
+  if (log && (log_miss || it != table->end())) {
+    fprintf(stderr, "recomp: text %016llx %s\n", (unsigned long long)key,
+            it == table->end() ? "-" : "translated");
+  }
+  return it == table->end() ? 0 : it->second;
+}
+
 }  // namespace
 
 // The text expander (message, buffer, ...): copies a message into its
 // buffer, expanding names and numbers. Every message the scripts show passes
 // through it, so a translation goes in by changing the message pointer.
-// ZIRIA_TEXT_LOG=1 prints each message's key, to find a line seen on screen.
 PPC_FUNC_IMPL(__imp__sub_822BFF88);
 PPC_FUNC(sub_822BFF88) {
-  static TextTable* table =
-      LoadTextTable(reinterpret_cast<RecompFrame*>(&ctx)->x);
-  static const bool log = getenv("ZIRIA_TEXT_LOG");
-  if (!table->empty() || log) {
-    const uint8_t* p = base + ctx.r3.u32;
-    if (const uint32_t n = MeasureMessage(p, 4096)) {
-      const uint64_t key = Fnv64(p, n);
-      auto it = table->find(key);
-      if (log) {
-        fprintf(stderr, "recomp: text %016llx %s\n", (unsigned long long)key,
-                it == table->end() ? "-" : "translated");
-      }
-      if (it != table->end()) {
-        ctx.r3.u64 = it->second;
-      }
-    }
+  if (uint32_t t = Translate(reinterpret_cast<RecompFrame*>(&ctx)->x,
+                             ctx.r3.u32)) {
+    ctx.r3.u64 = t;
   }
   __imp__sub_822BFF88(ctx, base);
   // A speaker's name, kept for the name plate (see SpacePlate): plain text,
@@ -445,8 +456,25 @@ void Spacing(uint16_t code, float pen, float* x, float* advance) {
   }
 }
 
-// Pen position (px from the line start) before each column, per row.
-float pen_at[kDialogueRows][kWideCols + 1];
+// Where the last layout call in each window stopped, so a call that goes on
+// from there (the dialogue box types one character a call) keeps the pen.
+struct PenEnd {
+  int row, col;
+  float pen;
+};
+std::unordered_map<uint32_t, PenEnd> pen_end;
+
+// English text (a full-width Latin letter before the terminator) is spaced by
+// ink; Japanese keeps the grid, which menus use to line up columns.
+bool IsEnglish(const uint8_t* p) {
+  uint16_t code;
+  for (int i = 0; i < 4096 && *p; i++) {
+    const int t = NextToken(p, &code);
+    if (t < 0) return false;
+    if (t > 0 && code >= 0x8260 && code <= 0x829a) return true;
+  }
+  return false;
+}
 
 // The name plate: row 3 of the dialogue grid, pixel positions (+48 == 2),
 // filled from the speaker's name when the message's 05 01 code is laid out.
@@ -486,15 +514,124 @@ void SpacePlate(uint8_t* base, uint32_t recs) {
 
 }  // namespace
 
+// ZIRIA_DRAW_LOG=1: every distinct text the three glyph routines get, with
+// its window grid, as `recomp: draw FN cols rows cell key HEX` (decode with
+// tools/drawlog.py). For finding menu, item and battle text.
+namespace {
+
+const bool draw_log = getenv("ZIRIA_DRAW_LOG");
+
+// Bytes of text at a before its terminator (a 00 that isn't a code's), or 0.
+uint32_t TextLength(XCtx* x, uint32_t a) {
+  auto* heap = x->kernel_state->memory()->LookupHeap(a);
+  if (!heap || !heap->IsPageCommitted(a)) return 0;
+  // Read at most to the end of the next page (stack buffers sit near the top).
+  if (!heap->IsPageCommitted((a | 0xfff) + 1)) {
+    if ((a & 0xfff) > 0xe00) return 0;
+  }
+  const uint8_t* const s = x->virtual_membase + a;
+  const uint8_t* p = s;
+  uint16_t code;
+  bool wide = false;
+  while (p - s < 500 && *p) {
+    if (NextToken(p, &code) < 0) {
+      // An unknown code: log what came before it, then the bytes up to 00.
+      while (p - s < 500 && *p) p++;
+      break;
+    }
+    wide |= code >= 0x8100;
+  }
+  return *p == 0 && wide ? uint32_t(p - s) : 0;
+}
+
+uint32_t Load32(XCtx* x, uint32_t a) {
+  uint32_t v;
+  memcpy(&v, x->virtual_membase + a, 4);
+  return __builtin_bswap32(v);
+}
+
+void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a) {
+  static std::unordered_set<uint64_t> seen;
+  const uint32_t n = TextLength(x, a);
+  if (!n) return;
+  const uint8_t* p = x->virtual_membase + a;
+  const uint32_t cols = w ? Load32(x, w + 276) : 0;
+  const uint32_t rows = w ? Load32(x, w + 280) : 0;
+  const uint32_t cell = w ? Load32(x, w + 272) : 0;
+  const uint64_t key = Fnv64(p, n) ^ (uint64_t(cols) << 40 | rows << 20 | cell);
+  if (!seen.insert(key ^ uint64_t(fn[4])).second) return;
+  std::string hex;
+  char b[3];
+  for (uint32_t i = 0; i < n; i++) {
+    snprintf(b, 3, "%02x", p[i]);
+    hex += b;
+  }
+  fprintf(stderr, "recomp: draw %s %08x %u %u %u %08x %s\n", fn, w, cols, rows,
+          cell, a, hex.c_str());
+}
+
+}  // namespace
+
+PPC_FUNC_IMPL(__imp__sub_821C5508);
+PPC_FUNC(sub_821C5508) {
+  if (draw_log) {
+    XCtx* x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+    for (uint32_t a : {ctx.r3.u32, ctx.r4.u32, ctx.r5.u32, ctx.r6.u32,
+                       ctx.r7.u32, ctx.r8.u32}) {
+      LogDraw(x, "5508", 0, a);
+    }
+  }
+  __imp__sub_821C5508(ctx, base);
+}
+
+PPC_FUNC_IMPL(__imp__sub_822C5108);
+PPC_FUNC(sub_822C5108) {
+  if (draw_log) {
+    XCtx* x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+    for (uint32_t a : {ctx.r3.u32, ctx.r4.u32, ctx.r5.u32, ctx.r6.u32,
+                       ctx.r7.u32, ctx.r8.u32}) {
+      LogDraw(x, "5108", 0, a);
+    }
+  }
+  __imp__sub_822C5108(ctx, base);
+}
+
 // Sizes a window's glyph grid (window, cols, rows, cell px). The dialogue box
 // asks for 22 x 4; proportional English fits about twice as many letters a
-// line, so it gets more columns (the layout drops any past the last).
+// line, so it gets more columns (the layout drops any past the last). Other
+// grids get twice their columns too, within the window's vertex buffer
+// (window +296, 0x13100 bytes: 600 glyphs; the save list uses all of them).
+constexpr int kMaxGlyphs = 600;
+
+int WideCols(int cols, int rows) {
+  if (cols == kDialogueCols && rows == kDialogueRows) return kWideCols;
+  const int wide = std::min(cols * 2, kWideCols);
+  return rows > 0 && wide * rows <= kMaxGlyphs ? std::max(wide, cols) : cols;
+}
+
 PPC_FUNC_IMPL(__imp__sub_822BE4A8);
 PPC_FUNC(sub_822BE4A8) {
-  if (ctx.r4.s32 == kDialogueCols && ctx.r5.s32 == kDialogueRows) {
-    ctx.r4.u64 = kWideCols;
-  }
+  ctx.r4.u64 = WideCols(ctx.r4.s32, ctx.r5.s32);
   __imp__sub_822BE4A8(ctx, base);
+}
+
+// Creates a text window (r5 cols, r6 rows, f3 cell px, ...) whose frame is
+// sized from its columns; widen only the glyph grid afterwards, so the frame
+// keeps its size.
+PPC_FUNC_IMPL(__imp__sub_822C1E10);
+PPC_FUNC(sub_822C1E10) {
+  __imp__sub_822C1E10(ctx, base);
+  const uint32_t w = ctx.r3.u32;
+  const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+  const int wide = WideCols(cols, rows);
+  if (wide != cols) {
+    const PPCContext saved = ctx;
+    ctx.r4.u64 = wide;
+    ctx.r5.u64 = rows;
+    ctx.f1.f64 = LoadF(base, w + 272);
+    __imp__sub_822BE4A8(ctx, base);
+    ctx = saved;
+  }
 }
 
 // Lays out the text at r6 into cell (r4 column, r5 row) of window r3 and
@@ -503,17 +640,38 @@ PPC_FUNC(sub_822BE4A8) {
 // to the start of the next row or page.
 PPC_FUNC_IMPL(__imp__sub_822C1FA0);
 PPC_FUNC(sub_822C1FA0) {
+  // Menus, items and system lines come straight from the executable.
+  if (uint32_t t = Translate(reinterpret_cast<RecompFrame*>(&ctx)->x,
+                             ctx.r6.u32, false)) {
+    ctx.r6.u64 = t;
+  }
   const uint32_t w = ctx.r3.u32, text = ctx.r6.u32;
   int col = ctx.r4.s32, row = ctx.r5.s32;
+  // Flag 1 (the dialogue box, typing): a newline goes to column 0 and calls
+  // go on from the last one; else to the column the call started at.
+  const bool typing = ctx.r8.u32 & 1;
+  const int start_col = col;
+  if (draw_log) {
+    LogDraw(reinterpret_cast<RecompFrame*>(&ctx)->x, "1FA0", w, text);
+  }
   __imp__sub_822C1FA0(ctx, base);
-  if (PPC_LOAD_U32(w + 276) != kWideCols ||
-      PPC_LOAD_U32(w + 280) != kDialogueRows || ctx.r3.u32 <= text ||
-      ctx.r3.u32 - text > 4096) {
+  // It returns where it stopped, or 0 when it laid out the whole text.
+  const uint32_t stop =
+      ctx.r3.u32 ? ctx.r3.u32 : text + MeasureMessage(base + text, 4096);
+  if (stop <= text || stop - text > 4096 || !IsEnglish(base + text)) {
     return;
   }
+  const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
   const uint32_t recs = PPC_LOAD_U32(w + 284);
+  const bool dialogue = cols == kWideCols && rows == kDialogueRows;
+  auto it = pen_end.find(w);
+  float pen = col * kCell;
+  if (typing && col > 0 && it != pen_end.end() && it->second.row == row &&
+      it->second.col == col) {
+    pen = it->second.pen;
+  }
   const uint8_t* p = base + text;
-  const uint8_t* const end = base + ctx.r3.u32;
+  const uint8_t* const end = base + stop;
   uint16_t code;
   while (p < end) {
     const int t = NextToken(p, &code);
@@ -521,22 +679,35 @@ PPC_FUNC(sub_822C1FA0) {
     if (t == 0) {
       if (code == 0x0100) {
         row += 1;
-        col = 0;
+        col = typing ? 0 : start_col;
+        pen = col * kCell;
       } else if (code == 0x0102) {
         row = 0;
         col = 0;
+        pen = 0;
       }
-      continue;
+      if (code >> 8 != 0x04) continue;  // 04 xx: a button icon, one cell
     }
-    if (col < 0 || col >= kWideCols || row < 0 || row >= kDialogueRows - 1) {
+    if (row < 0 || row >= rows || (dialogue && row == kDialogueRows - 1)) {
       break;
     }
-    if (col == 0) pen_at[row][0] = 0;
+    if (col < 0 || col >= cols) {  // the layout dropped it
+      col += 1;
+      continue;
+    }
+    const uint32_t rec = recs + (row * cols + col) * 52;
     float x, advance;
-    Spacing(code, pen_at[row][col], &x, &advance);
-    pen_at[row][col + 1] = pen_at[row][col] + advance;
-    StoreF(base, recs + (row * kWideCols + col) * 52, x / kCell);
+    Spacing(code, pen, &x, &advance);
+    if (PPC_LOAD_U32(rec + 48) == 2) {
+      // Pixel position (name plate, centred menus): the layout put it a full
+      // cell a column from the row's start.
+      StoreF(base, rec, LoadF(base, rec) - col * kCell + x);
+    } else {
+      StoreF(base, rec, x / kCell);
+    }
+    pen += advance;
     col += 1;
   }
-  SpacePlate(base, recs);
+  pen_end[w] = {row, col, pen};
+  if (dialogue) SpacePlate(base, recs);
 }
