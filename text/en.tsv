@@ -667,7 +667,7 @@ de7317ffe940907e	{0866f60a0a0018009600}{05050a000100}Until then{05030a000100}{07
 50c5ae7b1932e057	{0866f70a200016002c01}If he{050320001200}{07101400}{050320001600} took the tablet with him,{050320001200}{07101e00}{n}{050320001600}then the Daimon Cult {050320001200}{07100a00}{050320001600}cannot finish{n}the Fire Clan's legacy{050320001200}...{w}{p}
 9527880642bbe338	{0866f80a1e001600b400}{05051e000900}Yeah{05031e001200}...{07103c00}{n}{05031e002000}{05011e004801}{05106000e040}Nice work{05031e000900}, {05031e002000}Hoteimaru!{w}{p}
 500b6ea6d001a548	{0866f90a1f002200eb00}{05051e000b00}But hey,{05031f000b00}{07101400}{n}{05105d00ac3f}{05031f002200}if he's carryin' that thing around,{05031f000b00}{07100a00}{n}{05031e000600}{05031f002200}won't the Daimon Cult go after Potatomaru?{06305d00}{w}{p}
-02fbf3b763a0ce50	{050100004501}{0701}This is the Front Shrine of{n}Fuji Sengen Grand Shrine. Lord Ozunu{n}of the Grand Shrine has told us all.{050100000000}{w}{p}{050100004601}{0701}Thank you for driving the Daimon Cult{n}out of sacred Mount Fuji,{n}where it had crept in.{050100000000}{w}{p}
+02fbf3b763a0ce50	{050100004501}{0701}This is the Front Shrine of{n}Fuji Sengen Grand Shrine. Lord Ozuno{n}of the Grand Shrine has told us all.{050100000000}{w}{p}{050100004601}{0701}Thank you for driving the Daimon Cult{n}out of sacred Mount Fuji,{n}where it had crept in.{050100000000}{w}{p}
 66b1afbf084727f4	{050100004501}{0701}This is the Front Shrine of{n}Fuji Sengen Grand Shrine. Lord Ozuno{n}of the Grand Shrine has told us all.{050100000000}{w}{p}{050100004701}{0701}With the power of the sacred beasts that{n}the White Dragon bestowed on the jewels,{n}you must seal Masakado away!{050100000000}{w}{p}
 b4f96cc15f87ec15	{050101004601}{0701}Such a terrible rumbling{n}came from Mount Fuji, I thought{n}it was going to erupt...{050101000000}{w}{p}{050101004501}{0701}I'd heard the Daimon Cult had got{n}under Mount Fuji, so I was worried{n}what would happen...{050101000000}{w}{p}
 e93c7c87f6a1875d	Bath Desk
@@ -2896,7 +2896,7 @@ c7fa03291eaaf8f4	{08669f070a0018009600}{05050a000100}Well,{05030a000100}{0710140
 fdad5678b6ae2af6	{0866a0070a001800c800}{05050a001200}They say{05030a000100}{07100a00}{05030a001800} you go about punishing{05030a000100}{07101400}{n}{05030a001800}the Daimon Cult all over the land{05030a000100}...{05030a001200}{05105f00c83c}{07101e00}{n}{05030a001600}I beg you,{05030a001200}{07100a00} {05105a00a03b}{05030a001600}save Tsuchizaki{05030a001200}{07101400}{05030a001600} as well!{05030a001200}{06305a00}{05105b00d43b}{06305b00}{05010a000100}{w}{p}
 05d86b2a4e5910c2	{0866a1070a001600f000}{05050a001200}To look into the poison water,{05030a001200}{07101400} I sent{n}{05030a001600}troops to the Three Mountains of Dewa,{05030a001200}{07101900}{n}{05030a001600}but there is no sign of their return.{w}{p}
 0c7febb67e7bba5d	{0866a2070a001600dc00}{05050a001200}Fire Hero{05030a001200}{07100a00} {05030a001600}Sir Jiraiya,{05030a001200}{07102800}{n}{05030a001600}would you{05030a001200}{07100a00} {05030a001600}go to the Three Mountains of Dewa{05030a001200}{07101400}{n}{05030a001600}and find the source{05030a001200}{07100a00} {05030a001600}of this trouble?{05010a000100}{w}{p}
-a4829ef9aec4d5fa	{0701}Accept the Tsuchizaki lord's request?{05011e001d01}
+a4829ef9aec4d5fa	{0701}Take the Tsuchizaki Castle lord's request?{05011e001d01}
 42db9b112afb8c0e	{0866a3070a001800f000}{05050a001200}Sir Jiraiya{05030a000100}{07100500}{05030a001800}, they say{05030a000100}{07101400} {05030a001800}you go about{n}punishing the Daimon Cult{05030a000100}{07100500}{05030a001800} far and wide{05030a000100}...{07101e00}{n}{05030a001600}I beg you,{05030a001200}{07101400} {05105a00a03b}{05030a001600}save Tsuchizaki{05030a001200}{07100a00}{05030a001600} as well!{05030a001200}{06305a00}{05105b00d43b}{06305b00}{05010a000100}{w}{p}
 b287e3c7283d4834	{0866a4070a001900f000}{05050a000200}{05030a001900}At this rate, the poison water{05030a000200}{07101e00}{n}{05030a001900}from{05030a000200}{07100500}{05030a001900} the Three Mountains of Dewa{05030a000200}{07102800}{n}{05030a001900}will be the end{05030a000200} {05030a001900}of Tsuchizaki{05030a000200}...{w}{p}
 02078d50d52eb72c	{0866a5070a001600c800}{05050a001200}I beg of you.{05030a001200}{07103c00}{n}{05030a001600}Will you search{05030a001200}{07100a00}{05030a001600} the Three Mountains of Dewa,{05030a001200}{07100a00}{n}{05030a001600}the source{05030a001200} {05030a001600}of all this trouble?{w}{p}
@@ -7598,8 +7598,8 @@ be2ef54cf6a2b155	Sword Saint
 951794060753b050	Hundred Oni
 346a8633e2973239	Endless Battle
 f8dc4145c746e3aa	Normal Battle
-384bc16e0a0bd71a	{050100010145}I see you hold items obtained at the{n}Shadow Oni Tournament or Ashimoto Shop.{050100010000}{w}{p}{050100010145}That would create a gap with those who{n}don't, so please refrain from joining{n}with the items listed below.{050100010000}{w}{p}{050100010145}Yata Sword  Six-Prong Spear  Fire Hammer{n}Iwato Helm  Taishaku Helm  Hidden Helm{n}Myriad Armor  Phoenix Robe  Dancer's Robe{050100010000}{w}{p}{050100010145}Martial Sandals  Kirin Setta  Moon Boots{n}Spirit Bangle  Jewel Charm  Recovery Bangle{n}Martial Bangle  Crisis Bangle  Wisdom Bangle{050100010000}{w}{p}{050100010145}We're terribly sorry, but please store{n}those items in the storehouse or the like{n}before you join.{050100010000}{w}
-cd7aeead4d07ab8f	{050100010145}Battle Rules are the types of battle{n}in the Shadow Oni Tournament.{n}Only Normal and Ranked are open at the start.{050100010000}{w}{p}{050100010145}Depending on the Battle Rules,{n}the win and loss conditions, difficulty,{n}entry fee and coins earned differ.{050100010000}{w}
+384bc16e0a0bd71a	{050100010145}I see you hold items obtained at the{n}Shadow Oni Tournament or Ashimoto Shop.{050100010000}{w}{p}{050100010145}That would create a gap with those who{n}don't, so please refrain from joining{n}with the items listed below.{050100010000}{w}{p}{050100010145}Yatsuka Sword, Six-Fork Spear, Iwato Helm{n}Indra Helm, Stealth Helm, Dancer's Robe{n}Myriad Armor, Phoenix Kimono, Fire Maul{050100010000}{w}{p}{050100010145}Kirin Sandals, Lunar Shoes, Wisdom Bracelet{n}Ley Bracelet, Jewel Talisman, Healing Bracelet{n}War God Boots, Martial Bracelet, Peril Bracelet{050100010000}{w}{p}{050100010145}We're terribly sorry, but please store{n}those items in the storehouse or the like{n}before you join.{050100010000}{w}
+cd7aeead4d07ab8f	{050100010145}Battle Rules are the types of battle{n}in the Shadow Oni Tournament.{n}Only Normal and Ranked Battles open at first.{050100010000}{w}{p}{050100010145}Depending on the Battle Rules,{n}the win and loss conditions, difficulty,{n}entry fee and coins earned differ.{050100010000}{w}
 94fedb2c8a011512	{050100010145}The year has changed, so{n}every Shadow Oni Tournament Ranking was{n}renewed. Uploaded results were reset.{050100010000}{w}
 56cc775c15a15951	{050100010145}Such a pity.{050100010000}{w}
 20447745b92a2f90	{050100010145}Someone is Near Death.{n}I'm sorry, but you can't take part.{050100010000}{w}
@@ -7638,9 +7638,9 @@ b2d60266c127e17a	{050100010145}Hundred Oni Battle is a battle where you{n}try to
 f3b0e27ca380aaa1	{050100010145}A Normal Battle is a regular fight.{n}Defeat every enemy that appears to win.{n}If you're wiped out, your Battle Rank drops.{050100010000}{w}
 766dc0dc87c81ebf	{050100010145}Allow me to explain the basic{n}rules of battle.{050100010000}{w}{p}{050100010145}Items used in battle are consumed.{n}After the battle, you cannot obtain{n}EXP, money or items.{050100010000}{w}{p}{050100010145}Only players may take part.{n}Even if you lose in battle,{n}you won't be sent back to a revival point.{050100010000}{w}{p}{050100010145}After the battle, I will fully restore{n}every participant's stamina, skill power{n}and status ailments.{050100010000}{w}
 99e45dbbab8c14fd	{050100010145}Battle Rank is, in short,{n}the difficulty of a battle.{n}There are 10 ranks, Novice to Sword God.{050100010000}{w}{p}{050100010145}It varies a little by Battle Rule, but{n}if you win, the rank you can challenge rises;{n}if you lose, it falls.{050100010000}{w}{p}{050100010145}A higher rank means a harder fight, but{n}also more coins won, so do your best{n}to reach Sword God rank!{050100010000}{w}
-88b8e43ed3d9af96	{050100010145}A Battle Rule is a type of battle in the{n}Shadow Oni Tournament. At first, only{n}Normal and Ranking Battles are open.{050100010000}{w}{p}{050100010145}Each Battle Rule has different{n}win and lose conditions, difficulty,{n}entry fees and coins won.{050100010000}{w}{p}{050100010145}Do visit us often.{n}We look forward to seeing you!{050100010000}{w}
+88b8e43ed3d9af96	{050100010145}A Battle Rule is a type of battle in the{n}Shadow Oni Tournament. At first, only{n}Normal and Ranked Battles are open.{050100010000}{w}{p}{050100010145}Each Battle Rule has different{n}win and lose conditions, difficulty,{n}entry fees and coins won.{050100010000}{w}{p}{050100010145}Do visit us often.{n}We look forward to seeing you!{050100010000}{w}
 54907fa430235d5f	{050100010145}The Shadow Oni Tournament is an arena{n}where guests pay an entry fee in coins{n}to fight the "Fighting Oni."{050100010000}{w}{p}{050100010145}If you lose, the entry fee coins are all forfeit.{n}Naturally, if you win,{n}you win more coins than the fee.{050100010000}{w}{p}{050100010145}Each Battle Rule has 10 ranks. Basically,{n}if you win, the rank you can challenge rises;{n}if you lose, it falls.{050100010000}{w}{p}{050100010145}A battle ends under these conditions:{n}"End condition met," "Party wiped out,"{n}"You press START in battle and choose Quit."{050100010000}{w}{p}{050100010145}However, the end conditions differ{n}by Battle Rule, so please check{n}the explanation of each Battle Rule.{050100010000}{w}{p}{050100010145}Companions cannot join the battle.{n}If even one member is Near Death,{n}you cannot enter the Shadow Oni Tournament.{050100010000}{w}{p}{050100010145}One more thing: even if you lose,{n}you won't be sent back to a revival point,{n}so rest assured.{050100010000}{w}
-c3d9188437a396b3	{050100010145}Ranking Record{050100010000}
+c3d9188437a396b3	{050100010145}Your Ranked Battle results.{050100010000}
 87273fe0e41c2217	{050100010145}Please choose the item you'd like explained.{050100010000}
 4e6739733c65bfb8	{050100010145}Please choose an Oni Tournament Battle Rank.{050100010000}
 27489527305f8483	{050100010145}Please choose an Oni Tournament Battle Rule.{050100010000}
@@ -7769,7 +7769,7 @@ b909f3ae433ed79e	Kofu Castle
 79a5b003dd74d619	Matsumoto
 a17c527d7a0184d1	Matsumoto Castle
 5324a82ea1d0a6c4	Tsuchizaki
-bdbf59fa37811328	Tsuchizaki Fort
+bdbf59fa37811328	Tsuchizaki Castle
 65cf19dc16510161	Hirosaki
 702811c1f95817f9	Hirosaki Castle
 00966675aa976b58	Hirosaki Lord
@@ -7900,7 +7900,7 @@ e16072befe0ab33c	Musashi Slash
 2f4e7eaa099c231d	Tamamo
 489a26f848691fc1	{0220}King Akuro
 355fe14ec56971cd	{0220}Basho
-675bd0add4411310	{0220}White Serpent
+675bd0add4411310	{0220}Giant Snake
 afa4a8fedf4f56e4	{0220}Giant Slug
 21e1b4d702d9d070	{0220}Giant Toad
 624b01e2a371126a	Orochimaru
@@ -8006,7 +8006,7 @@ cda03dd67a945eef	Undead Samurai
 156b9328027440a8	Worm
 56312a18536540b9	Fly Worm
 cf312f1f837065dc	Red Orb
-bc4de43bf64bff48	Will-o'-Wisp
+bc4de43bf64bff48	Wisp
 168ea51253e24c22	Magatama
 837c5a57e5cbe6d1	Mud Monk
 3ea2881a5b842c24	Swamp Bozu
@@ -8133,7 +8133,7 @@ b5cb8fd2d5dde350	Chiba Shusaku
 c6916bccf7661449	Yagyu Jubei
 d2ec2bfca359c190	Musashi
 6ac4590d8812ad70	Bokuden
-a8b7f815c5bf7c75	Giant Serpent
+a8b7f815c5bf7c75	Giant Snake
 8d9bf770eed9b48e	Giant Slug
 fc82b07aebc551b4	Giant Toad
 da30ada7ddf998d2	You're about to return to the title{n}without saving your clear data.{n}Are you sure?
@@ -8158,11 +8158,11 @@ bf97cd45a315977d	A bracelet that speeds up processing.
 fb20a2f6c8377fe6	A bracelet that gains power in a pinch.
 03cfad3973662c62	Peril Bracelet
 55e5ef3a93c568ca	A bracelet that makes attacks hit all foes.
-bcfc20f5183e4734	War God Band
+bcfc20f5183e4734	Martial Bracelet
 f28af4a8d3d1ec7c	A bracelet that boosts healing.
 44571b67cc8b6fff	Healing Bracelet
-9d00dbe4536fb46c	Radiant Scroll
-e5b3d165931f98e6	Jewel Scroll
+9d00dbe4536fb46c	Divine Talisman
+e5b3d165931f98e6	Jewel Talisman
 42d7ec13743cb5f5	A bracelet overflowing with spirit power.
 66f0d2b5ede692b5	Ley Bracelet
 650b1fae46ae8150	Shoes that give off a gentle moonlight.
@@ -8424,20 +8424,20 @@ bb942cd317a2521a	Eerie Blade
 160c1ffed81ecce0	Muramasa Blade
 c9267c7a27e11c78	Yagyu Heirloom
 8819eebb3ce70150	Yagyu Odachi
-54abbc3c1012739d	Engraved with sacred beast White Tiger.
+54abbc3c1012739d	Bracelet of the sacred White Tiger.
 b3c355433c0fa639	Byakko Bracelet
-e25a323e04acf2aa	Engraved with sacred beast White Boar.
-72aa3842b6ebd856	White Boar Band
-d8f3c1f2969809f0	Engraved with sacred beast White Mizuchi.
+e25a323e04acf2aa	Bracelet of the sacred White Shishi.
+72aa3842b6ebd856	Boar Bracelet
+d8f3c1f2969809f0	Bracelet of the sacred White Mizuchi.
 ca8fdaa5832761bf	Mizuchi Bracelet
-afdbfc1bc340eeba	Engraved with sacred beast White Crane.
-871f2fcef515917d	Crane Band
-502e8d5298efd08f	Engraved with sacred beast White Turtle.
-5156ebec89215eed	Turtle Band
-5b47838bda3b54ba	Engraved with sacred beast White Dog.
-d86cc97fbca1fa5b	Dog God Bracelet
-11929bdb475e108e	Engraved with sacred beast White Deer.
-9f6066e5d5d74ed7	White Deer Band
+afdbfc1bc340eeba	Bracelet of the sacred White Crane.
+871f2fcef515917d	Crane Bracelet
+502e8d5298efd08f	Bracelet of the sacred White Turtle.
+5156ebec89215eed	Turtle Bracelet
+5b47838bda3b54ba	Bracelet of the sacred White Dog.
+d86cc97fbca1fa5b	Inugami Bracelet
+11929bdb475e108e	Bracelet of the sacred White Deer.
+9f6066e5d5d74ed7	Deer Bracelet
 28bcc98ac2c2a5fd	A hairpin adorned with wisteria.
 5a8830a5f7234e1c	Wisteria Hairpin
 fea3ead81f333b11	A hairpin adorned with plum blossoms.
@@ -8470,7 +8470,7 @@ cf59e54c2db530a2	Boots that outrun a shooting star.
 3c846c5658af603f	Idaten Boots
 f410bb539f981e71	Boots for light steps on mountain paths.
 24e849db65b2168e	Spring Breeze
-2d929f6757477875	Pale Pink Boots
+2d929f6757477875	Pale Rose Boots
 0fe7c1357fbd9b96	Daisy Boots
 c16caa33628bc893	Sandals that never lose their shape.
 9d1b97df2d259d68	Falcon Sandals
@@ -8574,7 +8574,7 @@ f52e13ec989257d6	A great war axe as tall as you are.
 5ae413f618e71f8d	Gold Axe
 7eab72dee3f3ad7f	A war axe that booms with every swing.
 030d440384793411	Sky Axe
-10a1419413d6bdd1	Void Slash
+10a1419413d6bdd1	Air Cut
 8e58aa8f4bf7bb6c	Cherry blossoms swirl with every attack.
 deb788527caae84b	Apex Petalstorm
 84d7d8ea96f917f1	True Petalstorm
@@ -8584,10 +8584,10 @@ afa479a7daea173c	Crushes the enemy with a flaming giant toad.
 4180caabbf49ee0f	True Lotus Seal
 5a20d5d31454397b	Lotus Seal
 97f36b07e736dcfc	Rings foes in fire to raise a heat haze.
-c13871a3748b4885	Apex Heat Haze
-046e5051b1d07e53	True Heat Haze
-f9d28937efdd646f	Heat Haze
-36df7a0d5a8244f9	Lightning loosed by a giant white snake.
+c13871a3748b4885	Apex Blaze Haze
+046e5051b1d07e53	True Blaze Haze
+f9d28937efdd646f	Blaze Haze
+36df7a0d5a8244f9	Lightning loosed by the Giant Snake.
 e2d264a9c960c5e7	Apex Snake Bolt
 49900b8a85ab2ce9	True Snake Bolt
 0378f85dd8310285	Snake Bolt
@@ -8696,9 +8696,9 @@ b025c0b9652da37f	Apex Peerless
 05a9d73f012e3a51	True Peerless
 122c65c8124c1fdd	Peerless
 b34abfee844530c9	Hurls a ring of fire at the enemy.
-1656d5447c148ffe	Apex Fire Ring
-8137233c313164ac	True Fire Ring
-30e61b481875e948	Fire Ring
+1656d5447c148ffe	Apex Fire Wheel
+8137233c313164ac	True Fire Wheel
+30e61b481875e948	Fire Wheel
 ed304447cd1e55bf	Pierces with a lightning weapon.
 0c89f24b4d4200e6	Apex Twin Stab
 e1c3d41cfdd360ac	True Twin Stab
@@ -8737,20 +8737,20 @@ a381479c8e3eee42	Dream Cut
 d59e4e9c22490531	Awakening
 15ff096f6fff721a	Uses three jewels to seal Masakado's spirit.
 fffc5e0b75f316b4	Jewel Seal
-ed87ee4672b4bf01	Uses 60% of skill power. A laser burns foes.
-3cdf5fd4efc19a64	Uses 30% of skill power. Claws fly and blast.
+ed87ee4672b4bf01	Uses 60% of skill power. Lasers burn foes.
+3cdf5fd4efc19a64	Uses 30% of skill power. Claws blast foes.
 f4bdd375066dad3f	Uses 15% of skill power. Breathes fire at foes.
 eaa26cd5c7cf45ab	Orochimaru and the white snake's final art.
 8bf02b030c632b55	The white snake's blizzard hits all foes.
 2c12b1bab0f6deb2	The white snake calls lightning on all foes.
 2dc39fb9f8da4bbb	The white snake fires steel needles at a foe.
-e4919dc558b783af	The Great Slug spits a beam at all foes.
-a77f273869a197cb	The Great Slug spits poison, poisoning all foes.
-2f1391d2e8f685fa	The Great Toad spits huge flames at all foes.
-ecf462e76a3852ea	The Flame King Toad burns everything.
-4f3c6f78e2df3b61	The Great Toad spits fire at all foes.
-90bbd63674d8dfac	The Great Toad fires a fireball at one foe.
-b18134a0cf02ad13	Corundum Falls
+e4919dc558b783af	The Giant Slug spits a beam at all foes.
+a77f273869a197cb	The Giant Slug spits poison, poisoning all foes.
+2f1391d2e8f685fa	The Giant Toad spits huge flames at all foes.
+ecf462e76a3852ea	The Giant Toad turns Flame King; burns all.
+4f3c6f78e2df3b61	The Giant Toad spits fire at all foes.
+90bbd63674d8dfac	The Giant Toad fires a fireball at one foe.
+b18134a0cf02ad13	Gemstone Falls
 f2dfc3945400ef6e	Chain Slash
 2fc0d451f3240b8b	Sweep
 15bd6a15f5351521	Foul Breath
@@ -8780,7 +8780,7 @@ b8309de2f9130917	Body Slam
 4f18165fb5822676	Unrivaled
 9fc2d7023ba8558c	Bellow
 6d4d5fcd165966df	Nature's Beauty
-722224f73ea00a8d	Swift Thunder
+722224f73ea00a8d	Gale & Thunder
 237f52a2cfbe8381	Karma
 62fb97bd826d691f	Full Effort
 accd2db01feb6cbe	Willow Leaf
@@ -8899,15 +8899,15 @@ ecb829e5480eb2a1	Dogu Beam
 b5144a65cb350331	Sky Flash
 5239adbcdbeaaafe	Diagonal Slash
 0be836f6e48cf01a	Hellfire Cannon
-aa6e6c28fbf6c28b	Final art. The Great Snake's ultimate attack.
+aa6e6c28fbf6c28b	Final art. The Giant Snake's ultimate attack.
 8cb94c96789e3135	Needle Serpent
-21d65f32b9497e9e	Uses Snake stamina. A beam hits all foes.
+21d65f32b9497e9e	Uses Giant Snake stamina. A beam hits all.
 c17ef6fd8bc8f7a7	Hachiman Snake
-ec4b52b07517510f	Uses Snake skill power. Ice hits all foes.
+ec4b52b07517510f	Uses Giant Snake skill power. Ice hits all.
 d076cf1c4f4a71bb	Ice Serpent
-0b2e5a12cf380d84	Uses Snake skill power. Lightning hits all.
+0b2e5a12cf380d84	Uses Giant Snake skill power. Bolts hit all.
 8eba6b98bde9a304	Thunder Serpent
-7c70083f688c80e8	Uses Snake skill power. Needles hit one foe.
+7c70083f688c80e8	Uses Giant Snake skill power. Needles, 1 foe.
 4bba4eb72d061c00	Iron Serpent
 762df8c60662bacc	Uses lots of skill power. Raises all abilities.
 d071155c0aab32af	Still Water
@@ -8919,11 +8919,11 @@ a6ca0ea6c00e53d7	Flame Clones
 4b9c91b569749e4c	Cloth Clones
 e981e9e2d84afcc9	Uses stamina to restore skill power.
 97b3083e1fe10e0a	Life Spring
-67d00a60ff47ace4	Final art. Fuses with the Great Slug; full heal.
+67d00a60ff47ace4	Final art. Fuses with the Giant Slug; full heal.
 cc1a15b59f0d9af7	Slug Union
-2525742d0c902b59	Uses Slug stamina. A beam sweeps all foes.
+2525742d0c902b59	Uses Giant Slug stamina. A beam sweeps all.
 fb015f88abe5cea8	Slug Beam
-60380ff8f7ee01c0	Uses Slug skill power. Poisons all foes.
+60380ff8f7ee01c0	Uses Giant Slug skill power. Poisons all foes.
 75ec83e61e0f399f	Slug Poison
 a32fa989cc5b0560	Travel to any land Tsunade has visited.
 f110dfa57876ee0b	Slug Crossing
@@ -8932,22 +8932,22 @@ ab9dca201d3f4378	Earthsplitter
 9711fa1327aee418	Builds power, then strikes all foes. Lose a turn.
 dbf6009946006582	Demon Whirl
 80071a5b643092e3	Draws foes in
-2ad3bb00675fe56d	Axe Echo
-70740ce971481aeb	Swings an axe at all foes. Idle for turns.
+2ad3bb00675fe56d	Echoing Axe
+70740ce971481aeb	Axe hits all foes, then idle for a few turns.
 640f9c2515c06700	Great Whirlwind
 d1e41d66bc98cc25	Turns anger into strength to attack for turns.
 48c7f07e40e1c7e8	Great Fury
 a2fec1480052cae4	Gathers spirit to deal triple damage to one foe.
 be30d471f9e3e6bf	Great Cut
-d197c5bc2714fc02	Final art. Fuses with the Great Toad: stats up.
+d197c5bc2714fc02	Final art. Fuses with the Giant Toad: stats up.
 ea7c8a02e1cf1c31	Toad Union
-4016441b84c5895f	Uses Toad skill power. Great flames burn all.
+4016441b84c5895f	Uses Giant Toad skill power. Flames burn all.
 26830e5888798008	Deepfire Toad
-c7177fd8cdbc21bb	Uses Toad stamina. The Flame King hits all.
+c7177fd8cdbc21bb	Uses Giant Toad stamina. Flame King hits all.
 3283fb6a47bf97e0	Fire King Toad
-acf1e4a9395010db	Uses Toad skill power. Flames hit all foes.
+acf1e4a9395010db	Uses Giant Toad skill power. Fire hits all foes.
 8025096502558cef	Iron Fire Toad
-f4864d3c47a4f88d	Uses Toad skill power. A fireball hits one foe.
+f4864d3c47a4f88d	Uses Giant Toad skill power. A fireball, 1 foe.
 82e5839191f7896e	Flame Toad
 754cd2031c6932f1	Closes in on a foe for one-on-one swordplay.
 3d2b9761514fea31	Shusaku Slash
@@ -8969,7 +8969,7 @@ f07e2e3c160c742d	{0210} and company melted into the wind!
 20aec36bf9042783	{0210} was sucked into a shadow!
 0afc6bb5bd19af2e	The effect of {0212} wore off!
 417a8e71d9a42b0a	{0851}Holy water welled up and wet {0210}'s feet
-26c63549e5b12bd0	{0212} unusable here
+26c63549e5b12bd0	{0212} can't be used here.
 3582120adc7a42f8	No effect on {0211}
 e8121006ac86dedd	{0851}All effects on {0211} vanished!
 79523ac7e0be5f9d	{0210} used the {0212} scroll{n}
@@ -8996,7 +8996,7 @@ bbb36a774a2e6bda	{0211}'s skill power was fully restored!
 375265f287bb4b78	{0211} recovered {0204}{0400}{0209} skill power!
 688f73eec68e7149	{0851}{0211}'s stamina was fully restored!
 0484c27c849ad992	{0851}{0211} recovered {0203}{0400}{0209} stamina!
-99de0023815dfe11	{0210} gave {0212}
+99de0023815dfe11	{0210} gave {0212} to everyone.
 052c080c377e3435	{0210} gave {0212} to {0211}{n}
 35a63293f0c8d6c7	{0210} drank {0212}{n}
 5831f1acbaaccde3	{0210} ate {0212}{n}
@@ -9054,9 +9054,9 @@ f75b8366173325b4	Finish Settings
 876be604897ca1a1	SFX Volume
 7c7ad38a0599a355	Music Volume
 5183195a7bec8423	Back
-421c80e7912a6eb5	Game Settings
-08a82bab1df1e7dc	Control Settings
-444fe63ea3b15fa3	Music Settings
+421c80e7912a6eb5	Gameplay
+08a82bab1df1e7dc	Controls
+444fe63ea3b15fa3	Music
 ee2d409cad85de11	No more can be registered.
 2d6e05e2ae0dc902	This art can't be used now.
 bc3e8dd0921e3545	This art can't be used here.
@@ -9065,12 +9065,12 @@ daa90b9ca8051e75	This gear can't be discarded.
 e5547c875d7b7b2e	This gear can't be handed over.
 5dff894315f2ad94	This gear can't be used.
 2854c07b741311b0	Can't be passed
-13ef1453d2c84cd0	{0210} low skill power
+13ef1453d2c84cd0	{0210} doesn't have enough skill power.
 92df45cf87dc7caa	This scroll can't be used here.
 3013da5e677c10c6	{0210} can't use this scroll.
 e10480756968d829	{0210}'s scrolls are sealed, so none can be used.
 befc2855a4f6c4fb	{0210} isn't at Near Death, so can't use it.
-7d7aa8ffa773baee	{0210}: Near Death
+7d7aa8ffa773baee	{0210} can't use it at Near Death.
 adb824505ee2d3e7	This item can't be used here.
 0850764b1e541a8e	This item can't be discarded.
 d8e79f93b0cd8a69	Can't be passed
@@ -9104,15 +9104,15 @@ c993f4b684a934b7	Defense  Defend  Don't Defend
 6309175001b555cd	Target  High Stamina  Low Stamina  Anyone
 0c4b91f9fce5d890	Reset Defaults
 7c7cfd26f24bbd7d	Delegate (Auto)
-e4062088a54562a5	Control  Command (Manual)
+e4062088a54562a5	Mode  Command (Manual)
 895df4db52df2a6d	Snake
 e4c1ff17d0777436	Slug
 275f1a7fc67dac47	Toad
-71d6cbaead94c27b	Charm:
-bf17750a4e52ecb2	Footwear:
-e9870a492affced7	Armor:
-2266ed3ffc6e2596	Helmet:
-e420d945d7748b8a	Weapon:
+71d6cbaead94c27b	Acc
+bf17750a4e52ecb2	Ft
+e9870a492affced7	Bdy
+2266ed3ffc6e2596	Hd
+e420d945d7748b8a	Wpn
 d4db9d8aa446e8c6	Status  Items
 19849e9502faa9a5	Status  Combos
 125a99e16252ef8c	Status  Arts
@@ -9174,8 +9174,8 @@ e997ed4cc2145d9b	Mini-Game 2
 e0ee724cbd2c5ef0	Mini-Game 1
 b22f7de2bf35a72d	Intermission
 26423e24a61b4213	O
-b6e47cc1c6de1a06	Tsunade
-076fbfdb09473e68	Jiraiya
+b6e47cc1c6de1a06	T
+076fbfdb09473e68	J
 b98a868770524915	Tsuchiura
 81a920185c5602cf	Tsukuba Prov.
 dbd4e6be6cae1ca1	Mito
@@ -9262,7 +9262,7 @@ eda6f1c8849c959b	Mogami Ford
 44b0e3c35f5c9ac1	Turtle Village
 fe13c86e94e9d338	Jasen Cave
 ff271d8a9e26bbfc	Adachigahara
-23835ea8a19004d6	Tatsukoku Cave
+23835ea8a19004d6	Takkoku Cave
 14da94dc941f7bf4	Whale Shrine
 ce27324026b1a99c	Hawk Shrine
 9d4a0ab352d4ef97	Kumogiri Den 2
@@ -9354,7 +9354,7 @@ b8632d9be5cdf3d3	Enemies appeared!!{w}{p}
 e59de774f7bb5410	Greetings!{n}Are you well, Jiraiya?{n}Basho here.{n}After that business at Zenkoji Temple,{n}I worried you might be downcast.{n}Are you all right?{n}By Lord Gronushi's order,{n}I have a mission in Shinano Province{n}and can't travel for a while.{n}I envy you, Jiraiya,{n}free to roam as you please.{n}{n}Now, about the Daimon Cult.{n}Gomon, who was in the Centipede Palace{n}in Tsukuba, has reportedly{n}headed for Rikuu Province.{n}The Daimon Cult grows ever more{n}powerful. You've no time{n}to be downcast, Jiraiya.{n}I look forward to the day{n}we can travel together again.{n}Now, a verse to close:{n}Though apart, we both long for{n}a time of clear blue skies.{n}{n}Basho
 a4d6389f4e38f7cf	Dear Sir Jiraiya,{n}{n}It is I, Lord Mito.{n}I trust you are traveling merrily{n}under the skies of Jipang even now.{n}I heard you captured the vixen{n}in Banmo Province,{n}and I could not help{n}but take up my brush.{n}{n}As expected of the Fire Hero Jiraiya,{n}trained under the Toad Sage!{n}The Daimon Cult is spreading{n}far and wide. The fighting{n}will surely stay hard,{n}but do not lose heart, mind you.{n}Yours truly,{n}{n}From Lord Mito{n}P.S.{n}{n}If I were a hundred years younger,{n}I would fight at your side...{n}I'm counting on you, Jiraiya!
 e271d2fb73ac590d	To Sir Jiraiya,{n}{n}If you are reading this letter,{n}I take it you have met up{n}with Basho safely.{n}{n}You heard from Basho that Shingen,{n}who should be dead, appeared{n}at Matsumoto Castle.{n}This Shingen is said to keep{n}a monstrous bird called a Nue{n}as a pet.{n}I have ordered a Snake Bow,{n}a weapon that works well on the Nue.{n}Pick it up{n}from the blacksmith.{n}Jiraiya!{n}Storm Matsumoto Castle and expose{n}the true nature of the revived Shingen!{n}{n}Yours,{n}{n}Orochimaru
-51e61d8bfcb69cb8	Dear Sir Jiraiya,{n}{n}I had a report from En no Ozunu{n}that you defeated Kamen Kamen{n}of the Three Mountains of Dewa.{n}It seems you are growing{n}as the Fire Hero.{n}Now then,{n}word has come from Basho.{n}The Daimon Cult has begun{n}to move in Shinano Province.{n}Shingen, the great general of Shinano,{n}has risen from the dead and spreads{n}the Daimon Cult, they say.{n}Shingen died long ago.{n}It is plain that the Daimon Cult{n}is pulling the strings.{n}{n}Jiraiya, take a boat at the Mogami crossing{n}and make for Shinano Province...{n}After beating that fool, of course.{n}That foolish monkey{n}carried off Osae, the boatman's daughter,{n}and hides in the mirror{n}at the shrine in Zao Hot Springs...{n}Well, he is a lecher.{n}Reflect a poster girl's portrait{n}in the mirror, and he will{n}come stumbling right out.{n}If you watch out for that fool's tricks,{n}beating the foolish monkey{n}is child's play!{n}I'm counting on you, Jiraiya.{n}{n}Yours truly,{n}{n}Orochimaru
+51e61d8bfcb69cb8	Dear Sir Jiraiya,{n}{n}I had a report from Lord Ozuno{n}that you defeated Kamen Kamen{n}of the Three Mountains of Dewa.{n}It seems you are growing{n}as the Fire Hero.{n}Now then,{n}word has come from Basho.{n}The Daimon Cult has begun{n}to move in Shinano Province.{n}Shingen, the great general of Shinano,{n}has risen from the dead and spreads{n}the Daimon Cult, they say.{n}Shingen died long ago.{n}It is plain that the Daimon Cult{n}is pulling the strings.{n}{n}Jiraiya, take a boat at the Mogami crossing{n}and make for Shinano Province...{n}After beating that fool, of course.{n}That foolish monkey{n}carried off Osae, the boatman's daughter,{n}and hides in the mirror{n}at the shrine in Zao Hot Springs...{n}Well, he is a lecher.{n}Reflect a poster girl's portrait{n}in the mirror, and he will{n}come stumbling right out.{n}If you watch out for that fool's tricks,{n}beating the foolish monkey{n}is child's play!{n}I'm counting on you, Jiraiya.{n}{n}Yours truly,{n}{n}Orochimaru
 b7f71749a958c101	Dear Sir Jiraiya,{n}{n}First, I commend you for beating{n}Kidosen and Danjo.{n}But what was that uproar in Edo?!{n}To think you'd dare try{n}to spirit Princess Tsuki away!{n}What on earth{n}were you thinking?!{n}Princess Tsuki{n}seems to have been unconscious{n}for a while, but she is fine now.{n}Rest assured.{n}By the way, Jashinsai{n}has taken a strange interest{n}in Princess Tsuki.{n}Can you think of any reason?{n}Now then,{n}if you have read this letter,{n}come to Jasen Cave at once...{n}Jasen Cave is a cavern{n}east of Sukayu Hot Springs.{n}Gomon, one of the Daimon Cult's Thirteen{n}who escaped in Tsukuba Province, is{n}said to be hiding there.{n}{n}I can't stand centipedes, you see.{n}Jiraiya, I want{n}your help.{n}I will be waiting in Jasen Cave...{n}{n}Yours,{n}{n}Orochimaru
 750cab76e7aa2ee9	To Sir Jiraiya,{n}{n}You should have received{n}a letter from a strange foreigner.{n}He says he chased the Daimon Cult{n}all the way across the sea.{n}Just before reaching Jipang{n}his ship was wrecked, and I{n}happened to be passing by{n}and rescued him where he washed ashore.{n}He says the Daimon Cult{n}worships a foreign evil god{n}and plots to rule Jipang.{n}I reported this{n}to the Shogun,{n}but he had already{n}issued a decree{n}allowing the Daimon Cult{n}to spread its teachings.{n}The Shogun seems to think{n}that with the Daimon Cult's help{n}he can make his rule{n}over Bando secure.{n}Now, about that foreigner:{n}he begged me to introduce{n}the Fire Hero,{n}so I told him{n}you were on Mount Tsukuba.{n}He seems to know{n}a good deal about the Daimon Cult.{n}Make good use of him...{n}If fate allows,{n}you may meet him.{n}{n}Yours,{n}{n}Orochimaru
 75672d211c21f701	Dear Sir Jiraiya,{n}{n}About Mount Tsukuba,{n}I am truly sorry.{n}The attackers were a gang calling{n}themselves the Daimon Cult,{n}which worships a Western god{n}and is the fashion these days.{n}They seem to be plotting{n}something wicked in Jipang.{n}The Fire Clan, it seems,{n}stood in their way.{n}Your master the Toad Sage{n}is held in the Centipede Palace.{n}{n}If you're a proper member of the Fire Clan,{n}you can rescue{n}your own master yourself.{n}Well then, good luck.{n}If fate allows,{n}we may meet.{n}{n}Yours truly,{n}{n}Orochimaru
@@ -9736,7 +9736,7 @@ ffbfcba880b1bb29	Register in the "{0301}Arts{03ff}" item of the main menu,
 dfeb03c5e6ac330a	Fight more battles to build up spirit power.
 0ef96f4a29755e38	"{0301}Spirit power{03ff}" is required.
 8b56f0ae23a4171c	Note that to use a combo you've learned,
-48d186a4ef7fe4fa	they learn "{0301}Double Chain Slash{03ff}".
+48d186a4ef7fe4fa	they learn "{0301}Twin Cut{03ff}".
 cefc1016238fc2fb	If Jiraiya and Orochimaru use normal attacks,
 2775db0b0b8b2c67	a team move with allies can trigger.
 e758386e0be313a2	Depending on party actions, a combo,
@@ -9744,7 +9744,7 @@ e758386e0be313a2	Depending on party actions, a combo,
 90fc10e576a172cd	Weak: Bear Kill
 df9a9a9afe08b4ab	Weak: Aqua Gun
 9d69dfde600f6366	Weak: Fire Burst
-e6d4a798678786aa	Weak: Snakebow
+e6d4a798678786aa	Weak:Snake Bow
 e2c825661490d66c	Weak: Hairpin
 e8f22d23f0a46f95	Weak: Kumokiri
 232d96058e8da1fb	Drops:
@@ -9809,9 +9809,9 @@ da8cca9003b05525	{0210} lacks the skill power to use arts!
 137407328e9a445a	Can't act while asleep!
 1673587d66b103c3	Can't act while frozen!
 80dbb2f8160cd31a	Learned combo {0210}!
-649cec0456f52daa	Call Big Snake
-2a2947f4a5bf002d	Call Big Slug
-2d004f3300050243	Call Big Toad
+649cec0456f52daa	Call Giant Snake
+2a2947f4a5bf002d	Call Giant Slug
+2d004f3300050243	Call Giant Toad
 6e9c3d6ccd50757b	Flee
 4ab75f3006975269	Retreat
 fdb425c6cdee02e3	Defend
@@ -9847,7 +9847,7 @@ e9834d36cbace07d	{0300}Show the acting character's status.
 4d1b63f451b2a781	{0300}Cast spells using a scroll.
 1c609f52eb55c7e7	{0300}Hit an enemy.
 6def05dacace8336	Unplaced
-079289828b6c2c9f	Tsukahara
+079289828b6c2c9f	Bokuden
 adb676949a4d2d17	Horned Oni
 5dbe6c28040ea457	Beast King Oni
 0ba93db5edc481cd	Crusher Oni
@@ -9950,7 +9950,7 @@ f878803d4d745116	Saruta Shrine
 e4a2477c93049766	Sengen Shrine
 23cbc0794728ca62	Fujimi Shrine
 910a9d0e725d1162	Ashikaga Sch.
-c23117f6f400d84b	Tatsukoku Cave
+c23117f6f400d84b	Takkoku Cave
 254a1fc71ab5718f	Mount Osore
 be94f1480dd8af7d	Tosaminato
 b46708eb815d7ac0	Gokumon Island
@@ -10048,7 +10048,7 @@ ed941199c08fd91d	Amaterasu Stone
 6965553cb519cf02	Fire Clan Legacy
 f2b4648ac1afbc0e	Mirror Necklace
 abcd052aa6cb54a4	Axe of Thunder
-16499933c1103d6d	thunder god axe
+16499933c1103d6d	Thunder Axe
 f0958ee9395436b5	A Fire Clan relic. Blocks poison attacks.
 8e5adcabc6ec5223	Viper Armor
 360a342633de2ed6	Pointy Hat
@@ -10061,7 +10061,7 @@ acf0a7f6d9290a79	Kintoki's Axe
 298b7fb66f25286a	Hyoken
 7a63c41eb3d78b9a	Protective clothing made of special fibers.
 16494100477dde5b	Karakuri Garb
-b91318350108ca00	A thank-you sword from Tsuchizaki's lord.
+b91318350108ca00	Tsuchizaki Castle lord's thank-you sword.
 5c25b957bcc7481c	Herai Sword
 20b6c4a8baa8e449	A hairpin Okayo asked you to keep.
 57d3641759f958e8	Okayo's Hairpin
@@ -10087,7 +10087,7 @@ a34c2e801a98b6c0	A hollyhock-crest sword from Lord Mito.
 4f24f1b1de9bfd4a	Oni God Crest
 ef34eed9bc1d5b1b	A crest for conquering Endless Battle.
 c1fbfc44fe8e54bf	Fight God Crest
-e463920bcd8395e0	A crest for conquering regular battles.
+e463920bcd8395e0	A crest for those who master Normal Battle.
 5bc6e082b53b04eb	War God Crest
 0966f0f6a5614923	A manual on making powerful explosives.
 6b633f94de142b3d	Hazmat Manual
@@ -10111,17 +10111,17 @@ d19bb6d5b33fbe7c	More Secrets of Ore.
 32b6f31e85f6e41e	More Ore Secrets
 a293d43b62a483a6	It reads: Silver Abukuma; amber is in the hole.
 6704b62dcaf50b5e	Ore Secrets
-a62f017ab17860c6	Soar: Swift Thunder > Lightning Chain Slash.
+a62f017ab17860c6	Soar: Swift Thunder > Bolt Flurry.
 531f2c699da2740e	Purple Bolt Art
-dc5a7dcf55d430ca	Icicle: Musashi Slash > Ice Crystal Strike.
+dc5a7dcf55d430ca	Ice Crush: Musashi Slash > Ice Crystal.
 b336994ca0b0cfd1	Swordcraft Tips
-88b938481a789391	Flame Dance: Divine Flame > Ring Slash.
+88b938481a789391	Fire Blade: Divine Flame > Fire Wheel.
 289c4e240d585c33	Scorching Art
 e771ab75875c1439	Mistletoe + Life Spring > Mind Focus.
 eb9749c6e09fd6f7	Dharma Qi Text
-18d5edaa1fdb8e2f	Snake Bow + Cloth Double > Shade Pin.
+18d5edaa1fdb8e2f	Snake Bow + Cloth Clones > Shade Pin.
 9a6897b05db122fa	Spy Notes
-7d47580c67d241df	Blossom Gale + Great Cut > Cherry Storm.
+7d47580c67d241df	Blossom Gale + Great Cut > Petalstorm.
 a6184b0e0dc53fc9	Axe Basics
 f38b810d3b7d6c90	A pocket watch with fine embroidery.
 89df83833dcb7ce7	Imported Watch
@@ -10275,15 +10275,15 @@ c5c5b8abec67e26f	Kamisuwa Relic
 fd756d1ab2553f76	A photo of the Sukayu Hot Springs hostess.
 a5ff5bc1fdcb1c4f	Photo Card 1
 3d3ecd3547f3ecbf	A glass bottle of green mineral water.
-66e1f8b527675182	Green Ore Water
+66e1f8b527675182	Green Mineral
 8beaf56e8d3d83f8	A glass bottle of blue mineral water.
-3e108b9c8ebdea61	Blue Ore Water
+3e108b9c8ebdea61	Blue Mineral
 c48d0d470faf706e	A glass bottle of red mineral water.
-bfe5b0b3525edac3	Red Ore Water
+bfe5b0b3525edac3	Red Mineral
 4180a586396df859	A glass bottle of silver mineral water.
-7c637246cbb79f98	Silver Ore Water
-6dd3b9bd8ef1c38b	A glass bottle of gold mineral water.
-1176e34bccfed64e	Gold Ore Water
+7c637246cbb79f98	Silver Mineral
+6dd3b9bd8ef1c38b	A glass bottle of golden mineral water.
+1176e34bccfed64e	Golden Mineral
 16d7cb10e2efdc51	Bottle of Glass
 6a7106bfa16d0285	Glass Bottle
 8d6992a003189528	The only bomb to break a demon god statue.
@@ -10500,84 +10500,84 @@ a19265707b47b0dc	Medium fire spell on one enemy.
 6c84b71217309b4b	Fire Sky
 b6a9c046e75a1d2f	Small fire spell on one enemy.
 72ed29b96219f18e	Mist Frenzy
-76655802ec8ae28c	Ultra Mist Dance
+76655802ec8ae28c	Apex Mist Dance
 3f1079445f669346	True Mist Dance
 57455f4eed27c422	Mist Dance
 ce2ee8ba9179189d	Hits all enemies with super-hot flames.
-e40cca12529d9e21	Ultra Black Fire
+e40cca12529d9e21	Apex Black Fire
 2ccd11a30efbcc27	True Black Fire
 d1d8b263ef8e20db	Black Fire
 7454f2b6ea66801a	Raises a barrier that negates physical attacks.
-37c2b82665a95c42	Ultra Illusion
+37c2b82665a95c42	Apex Illusion
 16a517f3dccc1c78	True Illusion
 c486ed8352ff639c	Illusion
 cb018b3945309eb6	Slashes foes freely amid booming thunder.
-35d491256ca67e62	Ultra Dream Cut
-6d03f8eb5317c084	True Dream Cut
-226b44984adfeca0	Dream Cut
+35d491256ca67e62	Apex Bolt Dream
+6d03f8eb5317c084	True Bolt Dream
+226b44984adfeca0	Bolt Dream Cut
 88ba9c2c60cec2e8	Ice-Fire Combo
-8fdd38c31efb40c5	Ultra Ice-Fire
+8fdd38c31efb40c5	Apex Ice-Fire
 47f03e299a8f8b8f	True Ice-Fire
 41826e80965a507b	Ice-Fire
 d96673aaba53a1a6	A rapid chain of attacks like Idaten's.
-ad8b3b5f812b3052	Ultra Idaten
+ad8b3b5f812b3052	Apex Idaten
 4eac9f81a4d71f88	True Idaten
 2b3e185fd3b1c474	Idaten Slash
 65229bba545ef396	Attacks by raining down lightning.
-94e4cb9d655dca48	Ultra Bolt Rain
+94e4cb9d655dca48	Apex Bolt Rain
 58b10931b46818f6	True Bolt Rain
 3cc77a7d90e7a91a	Bolt Rain
 afe0019064a613a6	A powerful steam explosion attack.
-5e974c7f160d6dd4	Ultra Steam
+5e974c7f160d6dd4	Apex Steam
 35866e0d79524862	True Steam
 3504bfc9e265c2ee	Steam Blast
 21d964feeee499e7	Gun Barrage
-5b9be3659e6352b9	Ultra Barrage
+5b9be3659e6352b9	Apex Barrage
 023a23fd95447103	True Barrage
 05b8f2b110349ea7	Barrage
 bbf86e60afbb5f7f	Raises Smoke
-92b0e96d363dd19d	Ultra Smoke
+92b0e96d363dd19d	Apex Smoke
 778a68d7a75d46af	True Smoke
 284300586d805505	Attacks with a huge pillar of fire.
-dbb954a375f0f64f	Ultra Fireburst
+dbb954a375f0f64f	Apex Fireburst
 d1d859f7fa0b1b61	True Fireburst
 4fcb58e3ce63f50d	Fireburst
 437d8530eec31575	Countless ice chunks rain on the enemy.
-61b6225169c656fd	Ultra Frost Dust
+61b6225169c656fd	Apex Frost Dust
 374024539850ef53	True Frost Dust
 8f5428f1662cdf9f	Frost Dust
 5261757777777714	Light Bow Fire
-1a12bc54cab1d98a	Ultra Sun Ray
+1a12bc54cab1d98a	Apex Sun Ray
 c54c78774fd7f014	True Sun Ray
 fb6493e566b272d8	Sun Ray
 f9c147a6ff64a75e	A dust-laden tornado attacks the enemy.
-94398d0c61e18eea	Ultra Sandstorm
+94398d0c61e18eea	Apex Sandstorm
 0dc701c24e00f088	True Sandstorm
 2cbedf0009fee984	Sandstorm
 598929042fe64a4d	Fires shockwaves from within the heat haze.
-b3191c8c884c5282	Ultra Ripples
+b3191c8c884c5282	Apex Ripples
 22a482809195b780	True Ripples
 68807b1416a337b4	Ripple Strikes
 31ba746802445409	Attacks by hurling countless fireballs.
-6acf3f763f9e9c98	Ultra Wisp Fire
+6acf3f763f9e9c98	Apex Wisp Fire
 493e63ba7e22b512	True Wisp Fire
 54fec54d6582fa36	Wisp Fire
 77b13f439e8096e8	Focuses the mind to restore skill power.
-649e98c9afc3b178	Ultra Focus
-d021a02475800fb6	True Focus
+649e98c9afc3b178	Apex Focus
+d021a02475800fb6	True Mind Focus
 42c652aea6b232d2	Mind Focus
 9d85f2c7fe451ebd	Strikes an enemy's shadow to paralyze it.
-11352205c62ce937	Ultra Shade Pin
+11352205c62ce937	Apex Shade Pin
 3048b82b47056b15	True Shade Pin
 f5a87b562d442e29	Shade Pin
 a4049e82a63a81f3	Attacks the enemy with a flash of light.
-2bb5c4e570a676a7	Ultra Flash Cut
+2bb5c4e570a676a7	Apex Flash Cut
 310698803a28af95	True Flash Cut
 897aaa5e9f429861	Flash Cut
 665ed5765f20d274	Attacks the enemy in a continuous chain.
-fe76b6527b75fc84	Ultra Twin Cut
+fe76b6527b75fc84	Apex Twin Cut
 705f91bcd216043e	True Twin Cut
 cd582fdfd7ceda72	Twin Cut
 40c19e4eb42519bb	Vacuum Slashes
-d2e68bfb31a2567f	Ultra Air Cut
+d2e68bfb31a2567f	Apex Air Cut
 5fe18032cc27f3a5	True Air Cut

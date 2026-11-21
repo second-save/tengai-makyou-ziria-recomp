@@ -31,7 +31,7 @@
 | 金太 | Kinta | | tanuki cub | |
 | ホテイ丸 | Hoteimaru | | inventor missionary | |
 | グロヌシ / 愚呂主 | Gronushi | | | |
-| ボクデン | Bokuden | | sword master; ボクデン斬り Bokuden Slash | |
+| ボクデン / 卜伝 / 塚原卜伝 / 塚原ト伝 | Bokuden | | sword master; ボクデン斬り Bokuden Slash | |
 | ムサシ | Musashi | | the swordsman; ムサシ斬り Musashi Slash; don't confuse with the province | |
 | ジュウベイ | Jubei | | ジュウベイ斬り Jubei Slash | |
 | 千葉シュウサク | Chiba Shusaku | | シュウサク斬り Shusaku Slash | |
@@ -226,7 +226,7 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | ナメクジ玉 / ヘビ玉 / ガマ玉 | Slug Jewel / Snake Jewel / Toad Jewel | | the three jewels | |
 | 富士浅間大社 | Fuji Sengen Grand Shrine | | | |
 | 青木が原 | Aokigahara | | | |
-| 小角 / オズノ | Ozuno | | game furigana おづの | Ozunu |
+| 小角 / オズノ / 小角殿 / 小角様 | Ozuno | | game furigana おづの | Ozunu |
 | 鎌倉コロシアム | Kamakura Colosseum | | | |
 | 足下兄弟 | the Ashimoto Brothers | | | |
 | カラクリ兵 | mechanical soldier / mech soldier | | | |
@@ -238,8 +238,8 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 照魔燈 | Demon-Seeing Lamp | | | |
 | 白虎 | the White Tiger / Byakko | | 白虎神社 Byakko Shrine | |
 | 千葉周作 | Chiba Shusaku | | | |
-| 風神の斧 / 雷神の斧 / 双神の斧 | Wind God Axe / Thunder God Axe / Twin God Axe | | | |
-| ヘビの弓矢 | Snake Bow | | | |
+| 風神の斧 / 雷神の斧 / 双神の斧 | Wind God Axe / Thunder God Axe / Twin God Axe / Thunder Axe | | Thunder Axe: item-list short form (Thunder God Axe is 301 px) | |
+| ヘビの弓矢 / 蛇の弓矢 | Snake Bow | | weakness label "Weak:Snake Bow" (288 px) | Snakebow |
 | 白フクロウ / 白シシ / 白ツル / 白カメ / 白ウシ / 白ミズチ | the White Owl / the White Shishi / the White Crane / the White Turtle / the White Ox / the White Mizuchi | | sacred beasts | |
 | 諏訪大社 | Suwa Grand Shrine | | 上諏訪大社 Kamisuwa, 下諏訪大社 Shimosuwa | |
 | 鏡の宝物庫 | the Mirror Treasury | | | |
@@ -307,3 +307,41 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 - Status words: 毒 Poison, 酸 Acid, 瀕死 Near Death.
 - A speaker label can be wrong (the script's name table is a guess): follow what the line itself shows (a woman using アタイ is a woman).
 - Junk rows (a stray kanji or two around a code, e.g. 囮羨{0200}): output just the codes.
+
+## Menu terms (2026-11-21)
+Consistency pass over the executable's menu, item and skill text (docs/menu-terms.md). Short forms are for 16-glyph menu fields only.
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 腕輪 | Bracelet / bracelet | 16 | 英知の腕輪 Wisdom Bracelet, 武神の腕輪 Martial Bracelet, 犬神の腕輪 Inugami Bracelet; sacred-beast bracelets drop "White" in the menu (Boar Bracelet) | Bangle, Band |
+| 極・ | Apex | 16 | top skill tier: 極・X Apex X; 真・X True X; drop the base name's last word if it won't fit (Apex Steam, Apex Focus) | Ultra |
+| 真・ | True | 16 | second skill tier | |
+| 大蝦蟇 / 大ガマ | Giant Toad | | Jiraiya's summon; 召喚 大蝦蟇 Call Giant Toad | Great Toad, Big Toad |
+| 大蛞蝓 / 大ナメクジ | Giant Slug | | Tsunade's summon; Call Giant Slug | Great Slug, Big Slug |
+| 大白蛇 | Giant Snake | | Orochimaru's summon; Call Giant Snake | White Serpent, Giant Serpent, Great Snake, Big Snake |
+| 召喚獣 | summon / Summon / summoned beast | | | |
+| 連携技 | combo / Combo | | 連携：X "Combo: X" | |
+| すくみ属性 | triangle element / Triangle Element | | | |
+| 帝釈天 | Indra | | 帝釈天の兜 Indra Helm | Taishaku |
+| 武神 | War God / war god / Martial | | 武神の沓 War God Boots; 武神の腕輪 Martial Bracelet ("War God Bracelet" is 294 px); not 戦神の紋章 War God Crest | |
+| 達谷窟 | Takkoku Cave | | | Tatsukoku |
+| 土崎城 | Tsuchizaki Castle | 20 | | Tsuchizaki Fort |
+| 鉱水 | Mineral Water / mineral water / Mineral | 16 | 緑/青/赤/白銀/黄金の鉱水 Green/Blue/Red/Silver/Golden Mineral Water; menu short form "Golden Mineral" | Ore Water |
+| 順位戦 / 通常戦 | Ranked Battle / Normal Battle | | Shadow Oni Tournament battle rules | Ranking Battle |
+| 蜘蛛切丸 | Kumokirimaru / Kumokiri | 16 | "Weak: Kumokiri" is the only short form | |
+| 熊殺し | Bear Killer / Bear Kill | 16 | "Weak: Bear Kill" is the only short form | |
+| 雷鳴夢幻斬 | Bolt Dream Cut / Bolt Dream | 16 | True/Apex Bolt Dream; not 夢幻斬 Dream Cut | |
+| 真空波斬 | Air Cut | 16 | | Void Slash |
+| 炎輪破斬 | Fire Wheel | 16 | not 火の指輪 Fire Ring | |
+| 業火の陽炎 | Blaze Haze | 16 | not the scroll 陽炎 Heat Haze | |
+| 疾風迅雷 | Gale & Thunder | 16 | not 迅雷 Swift Thunder | |
+| 花嵐 | Blossom Gale | 16 | not 桜吹雪 Petalstorm (a different skill; also plain "cherry blossoms" in descriptions) | Cherry Storm |
+| 布分身 | Cloth Clones | 16 | | Cloth Double |
+| 白ヘビの石 | Snake Gem | 16 | "White Snake Gem" is 298 px | |
+| 霊符 | Talisman | 16 | 珠玉の霊符 Jewel Talisman, 神々しい光を放つ霊符 Divine Talisman; not a scroll (巻物) | |
+| 八握の剣 / 六叉の鉾 / 火具鎚 | Yatsuka Sword / Six-Fork Spear / Fire Maul | 16 | | Yata Sword, Six-Prong Spear, Fire Hammer |
+| 隠れ身の兜 / 鳳凰の着流し / 麒麟の雪駄 / 月霊の靴 | Stealth Helm / Phoenix Kimono / Kirin Sandals / Lunar Shoes | 16 | | Hidden Helm, Phoenix Robe, Kirin Setta, Moon Boots |
+| 霊脈の腕輪 / 回復の腕輪 / 窮地の腕輪 | Ley Bracelet / Healing Bracelet / Peril Bracelet | 16 | | Spirit Bangle, Recovery Bangle, Crisis Bangle |
+| 攻撃力 / 防御力 / 素早さ | Attack / Defense / Speed | | stats, capitalized in menus; 知力 Wisdom in menus (dialogue may say intellect, wits); 奥義 art, 最終奥義 Final art | |
+| 術封 | Silenced / spell seal | | status | |
+| 景品交換所 | Prize Exchange | | | |
+| 暗証番号 | PIN | | | |

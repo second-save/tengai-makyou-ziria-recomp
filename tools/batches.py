@@ -224,6 +224,16 @@ def exe_fit(jp, en, form):
     return out
 
 
+WAIVERS = ROOT / 'text/waivers.tsv'  # key<TAB>reason: accepted glossary/width exceptions
+WAIVABLE = re.compile(r'^glossary|px >|glyphs >')
+
+
+def waivers():
+    if not WAIVERS.exists():
+        return {}
+    return dict(l.split('\t', 1) for l in WAIVERS.read_text(encoding='utf-8').splitlines() if l and not l.startswith('#'))
+
+
 def read_tsv(path):
     return [line.split('\t') for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
 
@@ -322,8 +332,10 @@ def main(argv):
     names = [a for a in args if a not in ('--overwrite', '--force')]
     if cmd == 'check' and not names:
         jp = {e['id']: e for e in all_entries()}
+        waived = waivers()
         bad = ['%s: %s' % (k, p) for k, v in read_en().items()
-               for p in problems(jp[k]['jp'], v, jp[k]['form'], terms)] if jp else []
+               for p in problems(jp[k]['jp'], v, jp[k]['form'], terms)
+               if not (k in waived and WAIVABLE.search(p))] if jp else []
         print('%d lines, %d problems' % (len(read_en()), len(bad)))
         print('\n'.join(bad[:200]))
         return 1 if bad else 0
