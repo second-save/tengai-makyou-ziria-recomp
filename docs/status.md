@@ -6,11 +6,11 @@
 - English accumulates in text/en.tsv (`tools/batches.py merge bNNN`); `tools/batches.py status` gives progress.
 - Build the game table: `python3 -X utf8 tools/script_text.py build text/en.tsv "Tengai Makyou Ziria - Haruka naru Jipang/ziria_en.bin"`.
 
-## Where it stopped (usage limit, 2026-11-21)
-- Merged into text/en.tsv: b001-b054 (4,895 of 7,494 messages). `tools/batches.py status` confirms.
-- Not merged: b055-b084. Agents were stopped; any `work/tl/bNNN.out.tsv` already written may be complete: run `tools/batches.py check bNNN` and merge the ones that pass; re-dispatch the rest ("Read docs/translator-brief.md and follow it for batches ...", 3-4 per agent).
-- Reviews done: r01-r11 (b001-b042). Findings: work/review/fixes.md (Critical/Important, to fix) and docs/polish.md (minors). r12-r14 (b043-b054) were stopped: re-run (pairs files in work/review/).
-- Then: fix pass (fixes.md + `tools/batches.py check` glossary conflicts, ~60 lines), reviews of b055-b084, build ziria_en.bin, in-game check on the Tsuchiura save.
+## State (2026-11-21)
+- All 84 batches translated and merged: 7,494 / 7,494 messages in text/en.tsv.
+- All 23 review groups done (r01-r23, mid-tier reviewers): every section approved; Critical/Important items in work/review/fixes.md (ignored dir; copied to docs/review-fixes.md), minors in docs/polish.md.
+- Fix pass (term conflicts from `batches.py check`, review fixes, ferry-fare "{0200} people") running.
+- In-game smoke with the full table: Tsuchiura innkeeper shows the agents' English with the name plate, VWF spacing correct.
 
 ## Next
 - Waves until every batch is merged; NEW TERM reports go into glossary.md between waves.

@@ -151,3 +151,22 @@
 - [ ] ebffd170c2571c19 - drop "forever"
 - [ ] 35bda62c504a6cf2 9ea88b92adff4022 - "Jashinsai means to use Princess Tsuki as a vessel"
 - [ ] 9226881cb9d5188a 9d7fbd4583b2cf92 bf260aeb5ddd70a0 9d1612a380648a7c - "We've been informed by Grand Councilor Yoshiyasu."
+- [ ] 153a94a67283e627 887b467569d603c2 f6a192e28aa4006c - wolf howl: drop stray "n" ("Awoooo~~~!")
+- [ ] 6b8fec79d67846d0 a3f8b72112ce45b4 892c2643d3249b50 323dfb3686577d5d - 万湯 "Mantub": a clearer scroll name
+- [ ] 59385705b51c2f61 - Osae: "I can{07100400}not give you my gift like this."
+- [ ] 4bfc94d0379b30bd - White Otter: "You're a hopeless one, pal!"
+- [ ] 3025c81a7c703d86 - Tsunade モン: "I'm not allowed in the Toad Village, so there."
+- [ ] 781ef54e7460636e - Toad Sage voice
+- [ ] 913ad0485a83b0f9 - Orochimaru: "am worth a hundred men"
+- [ ] 745a9b750d25fd64 - Danjo: "With your own body, to your heart's content, taste it!"
+- [ ] 27b4f7d3538be213 - drop "I say!"; "fall into the Fire Clan's hands!"
+- [ ] 0a272cfb611a7550 - Jubei: "would you care to learn my sword?"
+- [ ] 3fce88a73f685bdc - Gomon: "I won't let you break it!"
+- [ ] 77a1a4de7eb92123 - Orochimaru: "don't you hug me. I'd fall to pieces."
+- [ ] 118ecf2c74974b0d - "I'll keep your Slug Jewel safe for you. Rest easy."
+- [ ] 1cc69de0d1b28916 7c538c7f9bf88385 - Shinmyo: "I will go back to Okayo."; "the path of humanity"
+- [ ] 152e6174f3943fe6 e0f941c4c24f8956 ff9fec87a21a437a 4b1300b65a3057f6 - Ozuno word order
+- [ ] dff18ff4fc3b95e0 - Hoteimaru: "Very good you come, yes~!"
+- [ ] 63cb95bcfaa69338 - "mechanical soldiers"
+- [ ] 15b9b090e0bd2c88 - "Lord White Dragon"
+- [ ] 76e09d38c270ee4e d55af3cf79a1a6db - Kumogiri to Jiraiya: "Fire Hero Jiraiya, my friend!"; "Your elder brother in training"
