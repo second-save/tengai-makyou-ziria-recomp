@@ -37,3 +37,8 @@
 - Credits: romanize staff names or keep Japanese.
 - Packed menu fields (scroll name before its cost: 7 cells; tactics table labels: 3-4 cells): allow short forms there, or keep full names and accept truncation until more engine work.
 - Then: batches eNNN of exe strings (limits: item list 16 glyphs / ~290 px; packed fields = cells to the next field; descriptions and help lines = their box) and per-screen QA.
+
+## Menu text state (2026-11-21, later)
+- All 22 exe batches merged; consistency pass (109 lines); QA short forms; text/waivers.tsv (110 accepted exceptions); 4 reviews (m2-m4 approved, m1 needs fixes: descriptions found from item tables, work/review/descs.tsv) -> polish agent running on docs/menu-review.md.
+- Next: build ziria_en.bin, recheck items/scrolls/status/tactics/settings + a shop and a battle in game; commit; report.
+- Engine leftovers (docs/menu-qa.md): save-confirm/level strings composed outside the expander; status equipment names drawn by an unhooked routine (not 1FA0/5108/5508; sub_822BE6C8 only shifts records); windows from other allocators not widened; menu images.
