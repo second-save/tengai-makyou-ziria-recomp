@@ -319,8 +319,13 @@ TextTable* LoadTextTable(XCtx* x) {
 // The translation of the message at guest address a, or 0. ZIRIA_TEXT_LOG=1
 // prints each message's key (to find a line seen on screen) and whether it
 // has one; misses only if log_miss (the layout sees every tail of a message).
-uint32_t Translate(XCtx* x, uint32_t a, bool log_miss = true) {
+TextTable* Table(XCtx* x) {
   static TextTable* table = LoadTextTable(x);
+  return table;
+}
+
+uint32_t Translate(XCtx* x, uint32_t a, bool log_miss = true) {
+  TextTable* const table = Table(x);
   static const bool log = getenv("ZIRIA_TEXT_LOG");
   if (table->empty() && !log) return 0;
   const uint8_t* p = x->virtual_membase + a;
@@ -333,6 +338,75 @@ uint32_t Translate(XCtx* x, uint32_t a, bool log_miss = true) {
             it == table->end() ? "-" : "translated");
   }
   return it == table->end() ? 0 : it->second;
+}
+
+// Text the game composed from table strings (an item's description title is
+// {0220}reading{0220}name, ruby over the name): if any plain run in it has a
+// translation, a copy with the runs translated and their ruby dropped, in one
+// of a few scratch buffers; else 0.
+uint32_t TranslateRuns(XCtx* x, uint32_t a) {
+  TextTable* const table = Table(x);
+  if (table->empty()) return 0;
+  const uint8_t* const p = x->virtual_membase + a;
+  const uint32_t n = MeasureMessage(p, 4096);
+  if (!n) return 0;
+  auto is_code = [&](uint32_t i) {
+    const uint8_t c = p[i];
+    return c < 0x20 || c == 0x7f;
+  };
+  auto code_len = [&](uint32_t i) {
+    const int a = ArgBytes(p[i], p[i + 1]);
+    return uint32_t(2 + (a > 0 ? a : 0));
+  };
+  std::string out;
+  bool changed = false;
+  uint32_t i = 0;
+  while (i < n) {
+    uint32_t ruby = i;  // where a {0220}reading{0220} before the run starts
+    bool has_ruby = false;
+    if (p[i] == 0x02 && p[i + 1] == 0x20) {
+      uint32_t j = i + 2;
+      while (j < n && !(p[j] == 0x02 && p[j + 1] == 0x20)) {
+        j += is_code(j) ? code_len(j) : ((p[j] >= 0x81 && p[j] <= 0x9f) ||
+                                         p[j] >= 0xe0) ? 2 : 1;
+      }
+      if (j < n) {
+        has_ruby = true;
+        i = j + 2;
+      }
+    }
+    if (i < n && is_code(i)) {
+      out.append(reinterpret_cast<const char*>(p + ruby), i - ruby);
+      out.append(reinterpret_cast<const char*>(p + i), code_len(i));
+      i += code_len(i);
+      continue;
+    }
+    uint32_t k = i;
+    while (k < n && !is_code(k)) {
+      k += ((p[k] >= 0x81 && p[k] <= 0x9f) || p[k] >= 0xe0) ? 2 : 1;
+    }
+    auto it = k > i ? table->find(Fnv64(p + i, k - i)) : table->end();
+    if (it != table->end()) {
+      const uint8_t* t = x->virtual_membase + it->second;
+      out.append(reinterpret_cast<const char*>(t), MeasureMessage(t, 4096));
+      changed = true;
+    } else {
+      out.append(reinterpret_cast<const char*>(p + ruby), k - ruby);
+    }
+    i = k;
+  }
+  if (!changed) return 0;
+  constexpr uint32_t kSlots = 8, kSlot = 1024;
+  static uint32_t scratch = 0, next = 0;
+  if (!scratch) {
+    scratch = x->kernel_state->memory()->SystemHeapAlloc(kSlots * kSlot);
+  }
+  if (out.size() + 2 > kSlot) return 0;
+  const uint32_t dst = scratch + (next++ % kSlots) * kSlot;
+  uint8_t* const d = x->virtual_membase + dst;
+  memcpy(d, out.data(), out.size());
+  d[out.size()] = d[out.size() + 1] = 0;
+  return dst;
 }
 
 }  // namespace
@@ -561,7 +635,7 @@ void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a, int col = 0,
   const uint32_t cell = w ? Load32(x, w + 272) : 0;
   const uint64_t key = Fnv64(p, n) ^ (uint64_t(cols) << 40 | rows << 20 | cell) ^
                        (uint64_t(col) << 52 | uint64_t(row) << 58);
-  if (!seen.insert(key ^ uint64_t(fn[4])).second) return;
+  if (!seen.insert(key ^ Fnv64(reinterpret_cast<const uint8_t*>(fn), strlen(fn))).second) return;
   std::string hex;
   char b[3];
   for (uint32_t i = 0; i < n; i++) {
@@ -643,9 +717,11 @@ PPC_FUNC(sub_822C1E10) {
 PPC_FUNC_IMPL(__imp__sub_822C1FA0);
 PPC_FUNC(sub_822C1FA0) {
   // Menus, items and system lines come straight from the executable.
-  if (uint32_t t = Translate(reinterpret_cast<RecompFrame*>(&ctx)->x,
-                             ctx.r6.u32, false)) {
+  XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+  if (uint32_t t = Translate(x, ctx.r6.u32, false)) {
     ctx.r6.u64 = t;
+  } else if (!(ctx.r8.u32 & 1)) {  // not typing: the dialogue is done above
+    if (uint32_t r = TranslateRuns(x, ctx.r6.u32)) ctx.r6.u64 = r;
   }
   const uint32_t w = ctx.r3.u32, text = ctx.r6.u32;
   int col = ctx.r4.s32, row = ctx.r5.s32;
@@ -654,7 +730,9 @@ PPC_FUNC(sub_822C1FA0) {
   const bool typing = ctx.r8.u32 & 1;
   const int start_col = col;
   if (draw_log) {
-    LogDraw(reinterpret_cast<RecompFrame*>(&ctx)->x, "1FA0", w, text, col, row);
+    char fn[16];
+    snprintf(fn, sizeof fn, "1FA0@%08X", uint32_t(ctx.lr));
+    LogDraw(x, fn, w, text, col, row);
   }
   __imp__sub_822C1FA0(ctx, base);
   // It returns where it stopped, or 0 when it laid out the whole text.
@@ -712,4 +790,18 @@ PPC_FUNC(sub_822C1FA0) {
   }
   pen_end[w] = {row, col, pen};
   if (dialogue) SpacePlate(base, recs);
+}
+
+// Colours count cells of window r3 from (r4 column, r5 row), e.g. the gold of
+// equipped items in the item list (10 cells). English takes up to twice the
+// cells of the Japanese (see WideCols), so colour twice as many, to the row's
+// end at most.
+PPC_FUNC_IMPL(__imp__sub_822BEA10);
+PPC_FUNC(sub_822BEA10) {
+  const int cols = PPC_LOAD_U32(ctx.r3.u32 + 276);
+  const int room = cols - ctx.r4.s32;
+  if (ctx.r6.s32 > 0 && room > ctx.r6.s32) {
+    ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
+  }
+  __imp__sub_822BEA10(ctx, base);
 }
