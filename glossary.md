@@ -7,6 +7,9 @@
 - **Full words, no abbreviations.** The dialogue box holds 3 lines of 792 px (about 45 characters each); `tools/script_text.py check` is the gate.
 - **Approval:** fully pre-approved run; report at the end.
 
+- Menu fields too narrow for a full name may use a short form (user ruling 2026-11-21); everywhere else names are full.
+- Staff credits: names romanized, given name first.
+
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|

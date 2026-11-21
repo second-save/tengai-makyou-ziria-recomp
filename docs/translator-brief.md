@@ -40,3 +40,15 @@ Never edit `glossary.md` or anything outside your own `.out.tsv`. For a recurrin
 
 ## Report (reply with only this)
 Files written and entry count per batch; then any lines: `NEW TERM: jp -> en`, `UNSURE: id - note`, `LONG: id - note`.
+
+## Menu and system strings (batches eNNN, from the executable)
+Same rules as above, except:
+- Context is the string's area of the executable (e.g. "items, scrolls, arts: names and descriptions @82064210"); neighbouring ids are usually neighbours in a table (a name, then its description).
+- form `xname` (an item, skill, scroll, enemy, place or label): one line, at most 16 glyphs and 288 px (`fit` prints px). Keep names short and clean; use a short form only when the full name can't fit ("Wisdom Bracelet" fits; abbreviate sparingly, never with a trailing period unless needed). No articles: "Plain Sword", not "A Plain Sword".
+- form `xtext` (descriptions, menu lines, battle and system messages): each page keeps at most the Japanese number of lines, each line at most 792 px. Descriptions are terse, sentence case, end with a period: "Restores a lot of HP to one ally."
+- Strings like `決定{n}キャンセル{n}...` are menu lists: one item a line, same order, short (Title Case for commands: "OK", "Cancel", "Auto Battle").
+- Full-width spaces used to align columns: use plain spaces or nothing; don't try to align.
+- Variables: {0209} {0208} are numbers, {0210}-{0212} character names, {0230}-{0233} item names: write "{0210} learned {0230}!" style English around them.
+- Stats (glossary wins): 体力 stamina, 技力 skill power, 攻撃力 Attack, 防御力 Defense, 素早さ Speed, 知力 Wisdom, 徳 Virtue, 段 Level, 両 ryo, 霊力 spirit power. Status words as plain English (Poison, Sleep, Confusion...).
+- Staff credits: romanize names, given name first ("下田 正人" -> "Masato Shimoda"); company and role titles in English.
+- Developer-looking labels (motion names with (玉座), file names) still get a plain translation; keep them short.

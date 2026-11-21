@@ -1,6 +1,6 @@
 """Translation batches (docs/translator-brief.md): split, check, merge.
 
-    python3 -X utf8 tools/batches.py split [--size 3500]   work/tl/bNNN.tsv + build/terms_bNNN.txt
+    python3 -X utf8 tools/batches.py split [--size 3500] [--exe]   work/tl/bNNN.tsv (eNNN: exe strings) + build/terms_*.txt
     python3 -X utf8 tools/batches.py check bNNN ...         a batch's work/tl/bNNN.out.tsv
     python3 -X utf8 tools/batches.py check                  every line of text/en.tsv
     python3 -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then add to text/en.tsv
@@ -98,6 +98,56 @@ def script_entries():
     return out
 
 
+EXE = ROOT / 'build/exe_ja.tsv'  # tools/exe_text.py extract
+# Executable text by address: (start, end, context, kind); kind None = out of
+# scope (developer lists of sounds, voices, BGM, movies; .data junk).
+REGIONS = [
+    (0x82000000, 0x82006000, 'names: enemies, characters (battle; also debug lists)', 'any'),
+    (0x82006000, 0x82064000, 'developer lists (sound, voice, BGM, movie names)', None),
+    (0x82047000, 0x82048000, 'title menu', 'any'),
+    (0x82064000, 0x8206f000, 'items, scrolls, arts: names and descriptions', 'any'),
+    (0x8206f000, 0x82072000, 'menu and battle system lines', 'any'),
+    (0x82072000, 0x82073000, 'letters from Orochimaru etc. (long, paged)', 'any'),
+    (0x82073000, 0x82075000, 'staff credits: romanize names, given name first', 'any'),
+    (0x82075000, 0x82077000, 'tutorial and command help', 'any'),
+    (0x82077000, 0x82086000, 'misc', 'any'),
+    (0x82086000, 0x8208b000, 'menus, save screens, place names, Xbox Live, rankings', 'any'),
+    (0x8208b000, 0x8212f000, 'weapon types, places, names', 'any'),
+    (0x826c0000, 0x8274b000, 'system lines (.data)', 'any'),
+    (0x8274b000, 0x83000000, 'junk', None),
+]
+NAME_GLYPHS, NAME_PX = 16, 288  # the item list: a 16-cell grid, ~290 px visible
+
+
+def region(addr):
+    hit = None
+    for lo, hi, label, kind in REGIONS:
+        if lo <= addr < hi:
+            hit = (label, kind)  # later rows are more specific
+    return hit
+
+
+def exe_entries():
+    """[{id, jp, map, speaker, form}] for the executable's strings in scope."""
+    if not EXE.exists():
+        return []
+    out = []
+    for line in EXE.read_text(encoding='utf-8').splitlines():
+        key, addr, jp = line.split('\t')
+        r = region(int(addr, 16))
+        if not r or r[1] is None or jp == '　！”＄％＆’（）－＝＾～￥｜＠‘「｛；＋：＊」｝、＜。＞・？＿★…':
+            continue
+        plain = TAG.sub('', jp)
+        name = '{n}' not in jp and len(plain) <= 10 and not re.search('[。、！？]', plain)
+        out.append({'id': key, 'jp': jp, 'map': '%s @%s' % (r[0], addr), 'speaker': '',
+                    'form': 'xname' if name else 'xtext'})
+    return out
+
+
+def all_entries():
+    return script_entries() + exe_entries()
+
+
 def read_en():
     if not EN.exists():
         return {}
@@ -136,9 +186,38 @@ def problems(jp, en, form, terms):
             out.append('glossary: %s -> %s' % (jps[0], ' / '.join(ens)))
         out += ['glossary Avoid: %s' % a for a in avoid if re.search(r'\b%s\b' % re.escape(a), en)]
     try:
-        out += st.check_text(en)
+        if form in ('xname', 'xtext'):
+            out += exe_fit(jp, en, form)
+        else:
+            out += st.check_text(en)
     except (KeyError, ValueError) as e:
         out.append('bad tag: %s' % e)
+    return out
+
+
+def exe_fit(jp, en, form):
+    """Menu strings: a name fits the item list; other text keeps the
+    Japanese line count on each page and the 792 px box width."""
+    ink = st.load_ink()
+    out = []
+    if form == 'xname':
+        lines = [g for page in st.pages(en) for g in page]
+        if len(lines) > 1:
+            out.append('a name takes one line')
+        for g in lines:
+            if len(g) > NAME_GLYPHS:
+                out.append('%d glyphs > %d (use a short form)' % (len(g), NAME_GLYPHS))
+            if st.line_width(g, ink) > NAME_PX:
+                out.append('%d px > %d (use a short form)' % (st.line_width(g, ink), NAME_PX))
+        return out
+    jp_pages, en_pages = st.pages(jp, glyphs=False), st.pages(en)
+    for i, page in enumerate(en_pages):
+        want = len(jp_pages[i]) if i < len(jp_pages) else 0
+        if len(page) > max(want, 1):
+            out.append('page %d: %d lines, the Japanese has %d' % (i + 1, len(page), want))
+        for g in page:
+            if st.line_width(g, ink) > st.BOX_WIDTH:
+                out.append('%d px > %d' % (st.line_width(g, ink), st.BOX_WIDTH))
     return out
 
 
@@ -147,7 +226,7 @@ def read_tsv(path):
 
 
 def existing():
-    return sorted(TL.glob('b[0-9][0-9][0-9].tsv'))
+    return sorted(TL.glob('[be][0-9][0-9][0-9].tsv'))
 
 
 def write_terms(name, batch_rows, terms):
@@ -157,13 +236,14 @@ def write_terms(name, batch_rows, terms):
         ''.join(used) or '(no glossary terms in this batch)\n', encoding='utf-8', newline='\n')
 
 
-def split(size):
+def split(size, exe=False):
     """Numbers on from the last batch; leaves out ids already batched or translated."""
+    prefix = 'e' if exe else 'b'
     TL.mkdir(parents=True, exist_ok=True)
     taken = {r[0] for p in existing() for r in read_tsv(p)} | set(read_en())
-    n = max((int(p.stem[1:]) for p in existing()), default=0)
+    n = max((int(p.stem[1:]) for p in existing() if p.stem[0] == prefix), default=0)
     batches, cur, chars = [], [], 0
-    for e in script_entries():
+    for e in (exe_entries() if exe else script_entries()):
         if e['id'] in taken:
             continue
         c = len(TAG.sub('', e['jp']))
@@ -177,12 +257,13 @@ def split(size):
     terms = glossary()
     for batch in batches:
         n += 1
-        name = 'b%03d' % n
+        name = '%s%03d' % (prefix, n)
         path = TL / ('%s.tsv' % name)
         if path.exists():
             sys.exit('%s already exists' % path)
         rows = ['%s\t%s%s\t%s\t%s\t%s' % (e['id'], e['map'], (' | ' + e['speaker']) if e['speaker'] else '',
-                                          e['form'], 'plate' if e['form'] == 'name' else '3x792px',
+                                          e['form'], {'name': 'plate', 'xname': '%d glyphs, %d px' % (NAME_GLYPHS, NAME_PX),
+                                                      'xtext': 'JP line count, 792 px'}.get(e['form'], '3x792px'),
                                           e['jp']) for e in batch]
         path.write_text('\n'.join(rows) + '\n', encoding='utf-8', newline='\n')
         write_terms(name, read_tsv(path), terms)
@@ -213,7 +294,7 @@ def main(argv):
         sys.exit(__doc__)
     cmd, args = argv[0], argv[1:]
     if cmd == 'split':
-        return split(int(args[args.index('--size') + 1]) if '--size' in args else 3500)
+        return split(int(args[args.index('--size') + 1]) if '--size' in args else 3500, '--exe' in args)
     if cmd == 'terms':
         terms = glossary()
         for p in existing():
@@ -231,13 +312,13 @@ def main(argv):
         print('%d pairs in %s' % (len(out), args[0]))
         return 0
     if cmd == 'status':
-        total = len(script_entries())
+        total = len(all_entries())
         print('%d / %d messages translated' % (len(read_en()), total))
         return 0
     terms = glossary()
     names = [a for a in args if a != '--overwrite']
     if cmd == 'check' and not names:
-        jp = {e['id']: e for e in script_entries()}
+        jp = {e['id']: e for e in all_entries()}
         bad = ['%s: %s' % (k, p) for k, v in read_en().items()
                for p in problems(jp[k]['jp'], v, jp[k]['form'], terms)] if jp else []
         print('%d lines, %d problems' % (len(read_en()), len(bad)))

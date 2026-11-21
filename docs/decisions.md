@@ -12,3 +12,9 @@
 - Text goes in at run time (glue hook on the expander), not into the script files: resizing files would mean relocating every absolute offset in 1060 scripts (NOTES.md "Dialogue text").
 - English is drawn with the font's full-width glyphs, spaced proportionally by the glue (NOTES.md "Dialogue font").
 - Events off (`[EVENT] = false`) dropped: no NPCs, hang after battles. Testing uses saves.
+
+## 2026-11-21 - menu text
+| Question | Options offered | Chosen | Why |
+|---|---|---|---|
+| Packed menu fields (a field ends where the next starts: scroll name before its cost, tactics table) | short forms there / full names, cut off until more engine work | **short forms allowed in packed fields** | a doubled cell map broke glyphs placed by helpers (NOTES.md); names elsewhere stay full |
+| Staff credits | romanize / keep Japanese | **romanize** (given name first) | English readers |
