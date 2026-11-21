@@ -3,7 +3,7 @@
     python3 -X utf8 tools/batches.py split [--size 3500] [--exe]   work/tl/bNNN.tsv (eNNN: exe strings) + build/terms_*.txt
     python3 -X utf8 tools/batches.py check bNNN ...         a batch's work/tl/bNNN.out.tsv
     python3 -X utf8 tools/batches.py check                  every line of text/en.tsv
-    python3 -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then add to text/en.tsv
+    python3 -X utf8 tools/batches.py merge bNNN ... [--overwrite] [--force]   check, then add to text/en.tsv (--force: even with problems)
     python3 -X utf8 tools/batches.py status                 translated / total
     python3 -X utf8 tools/batches.py terms                  rewrite build/terms_bNNN.txt from glossary.md
     python3 -X utf8 tools/batches.py pairs OUT.txt bNNN ... JP/EN pairs of merged English, for a reviewer
@@ -117,6 +117,7 @@ REGIONS = [
     (0x8274b000, 0x83000000, 'junk', None),
 ]
 NAME_GLYPHS, NAME_PX = 16, 288  # the item list: a 16-cell grid, ~290 px visible
+PLACE_GLYPHS, PLACE_PX = 20, 360  # place/name tables (not the item list): check in game
 
 
 def region(addr):
@@ -138,9 +139,10 @@ def exe_entries():
         if not r or r[1] is None or jp == '　！”＄％＆’（）－＝＾～￥｜＠‘「｛；＋：＊」｝、＜。＞・？＿★…':
             continue
         plain = TAG.sub('', jp)
-        name = '{n}' not in jp and len(plain) <= 10 and not re.search('[。、！？]', plain)
-        out.append({'id': key, 'jp': jp, 'map': '%s @%s' % (r[0], addr), 'speaker': '',
-                    'form': 'xname' if name else 'xtext'})
+        codes = [t for t in TAG.findall(jp) if not t.startswith('{03')]  # colour is fine in a name
+        name = not codes and len(plain) <= 10 and not re.search('[。、！？]', plain)
+        form = 'xtext' if not name else 'xplace' if r[0].startswith(('weapon types, places', 'names: enemies')) else 'xname'
+        out.append({'id': key, 'jp': jp, 'map': '%s @%s' % (r[0], addr), 'speaker': '', 'form': form})
     return out
 
 
@@ -186,7 +188,7 @@ def problems(jp, en, form, terms):
             out.append('glossary: %s -> %s' % (jps[0], ' / '.join(ens)))
         out += ['glossary Avoid: %s' % a for a in avoid if re.search(r'\b%s\b' % re.escape(a), en)]
     try:
-        if form in ('xname', 'xtext'):
+        if form in ('xname', 'xplace', 'xtext'):
             out += exe_fit(jp, en, form)
         else:
             out += st.check_text(en)
@@ -200,15 +202,16 @@ def exe_fit(jp, en, form):
     Japanese line count on each page and the 792 px box width."""
     ink = st.load_ink()
     out = []
-    if form == 'xname':
+    if form in ('xname', 'xplace'):
+        most, px = (NAME_GLYPHS, NAME_PX) if form == 'xname' else (PLACE_GLYPHS, PLACE_PX)
         lines = [g for page in st.pages(en) for g in page]
         if len(lines) > 1:
             out.append('a name takes one line')
         for g in lines:
-            if len(g) > NAME_GLYPHS:
-                out.append('%d glyphs > %d (use a short form)' % (len(g), NAME_GLYPHS))
-            if st.line_width(g, ink) > NAME_PX:
-                out.append('%d px > %d (use a short form)' % (st.line_width(g, ink), NAME_PX))
+            if len(g) > most:
+                out.append('%d glyphs > %d (use a short form)' % (len(g), most))
+            if st.line_width(g, ink) > px:
+                out.append('%d px > %d (use a short form)' % (st.line_width(g, ink), px))
         return out
     jp_pages, en_pages = st.pages(jp, glyphs=False), st.pages(en)
     for i, page in enumerate(en_pages):
@@ -316,7 +319,7 @@ def main(argv):
         print('%d / %d messages translated' % (len(read_en()), total))
         return 0
     terms = glossary()
-    names = [a for a in args if a != '--overwrite']
+    names = [a for a in args if a not in ('--overwrite', '--force')]
     if cmd == 'check' and not names:
         jp = {e['id']: e for e in all_entries()}
         bad = ['%s: %s' % (k, p) for k, v in read_en().items()
@@ -334,8 +337,10 @@ def main(argv):
         print('%s: %s' % (batch, 'OK' if not bad else '%d problems' % len(bad)))
         for line in bad:
             print('  ' + line)
-    if failed:
+    if failed and not (cmd == 'merge' and '--force' in args):
         return 1
+    if failed:  # --force: merged anyway; the problems wait for review
+        print('merged with problems (--force): review them')
     if cmd == 'merge':
         en = read_en()
         clash = [k for k in new if k in en and en[k] != new[k]]

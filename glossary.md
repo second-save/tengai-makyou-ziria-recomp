@@ -23,7 +23,7 @@
 | 月姫 | Princess Tsuki | | the Shogun's daughter | Tsukihime |
 | ショーグン / 将軍 | the Shogun | | ruler of Bando, in Edo | |
 | 柳沢吉保 / 吉保 | Yanagisawa Yoshiyasu / Yoshiyasu | | 大老 | |
-| 大老 | Grand Councilor | | | |
+| 大老 | Grand Councilor / Councilor | | | |
 | 水戸黄門 | Lord Mito | | the retired vice-shogun; スケさん Suke, カクさん Kaku | |
 | 芭蕉 | Basho | | joins temporarily | |
 | 悪路王 / あくろう王 | King Akuro | | oni king of Taga Castle | |
@@ -68,7 +68,7 @@
 | ガマ族 / ヘビ族 / ナメクジ族 | the Toad Clan / the Snake Clan / the Slug Clan | | | |
 | 神獣 | sacred beast | | 白ネコ the White Cat, 白ガマ the White Toad, 白リュウ the White Dragon, 白ザル the White Monkey, 白ヘビ the White Snake | |
 | 両 | ryo | | currency: "30 ryo" | gold |
-| 旅役者 | traveling actor | | | |
+| 旅役者 | traveling actor / actor | | | |
 
 ## Places (readings from the game's furigana)
 | JP | EN | max | notes | Avoid |
@@ -118,7 +118,7 @@
 | 小田原町 | Odawara | |  | |
 | 小田原城 | Odawara Castle | |  | |
 | 太田村 | Ota Village | |  | |
-| 出羽三山 | the Three Mountains of Dewa | |  | |
+| 出羽三山 | the Three Mountains of Dewa / Dewa Sanzan | |  | |
 | 修善寺村 | Shuzenji Village | |  | |
 | 修善寺 | Shuzenji | |  | |
 | 久留里城 | Kururi Castle | |  | |
@@ -216,7 +216,7 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 闇闘鬼会 | Shadow Oni Tournament | | | |
 | 闘鬼 | Fighting Oni / fighting oni | | | |
 | 無限戦 | Endless Battle | | | |
-| 百鬼戦 | Hundred Oni Battle | | | |
+| 百鬼戦 | Hundred Oni Battle / Hundred Oni | | short form for packed menus | |
 | 射的 | Shooting Gallery / shooting gallery | | | Target Shooting |
 | 闇の招待状 | Dark Invitation | | | |
 | 白ムササビ | the White Flying Squirrel | | sacred beast | |
@@ -229,7 +229,7 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 小角 / オズノ | Ozuno | | game furigana おづの | Ozunu |
 | 鎌倉コロシアム | Kamakura Colosseum | | | |
 | 足下兄弟 | the Ashimoto Brothers | | | |
-| カラクリ兵 | mechanical soldier | | | |
+| カラクリ兵 | mechanical soldier / mech soldier | | | |
 | 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
 | 大門様 | Lord Daimon | | | |
 | 看板娘 | hostess / Hostess / poster girl / shop girl | | the teahouse hostess (often Orochimaru in disguise) | |
