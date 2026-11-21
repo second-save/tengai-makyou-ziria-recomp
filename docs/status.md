@@ -42,3 +42,7 @@
 - All 22 exe batches merged; consistency pass (109 lines); QA short forms; text/waivers.tsv (110 accepted exceptions); 4 reviews (m2-m4 approved, m1 needs fixes: descriptions found from item tables, work/review/descs.tsv) -> polish pass done (220 lines; 143 descriptions rewritten as sentences; 120 skill-tier names left as names). Check: 10582 lines, 0 problems. Items screen checked in game (names, gold, descriptions).
 - Next: build ziria_en.bin, recheck items/scrolls/status/tactics/settings + a shop and a battle in game; commit; report.
 - Engine leftovers (docs/menu-qa.md): save-confirm/level strings composed outside the expander; status equipment names drawn by an unhooked routine (not 1FA0/5108/5508; sub_822BE6C8 only shifts records); windows from other allocators not widened; menu images.
+
+## State (2026-11-21, night)
+- Menu text translated, reviewed, polished, installed; battles checked in game (tools/to_battle.sh); name plates spaced at any length; furigana redirect bug fixed.
+- Open (docs/menu-qa.md): shops unchecked (warp into buildings spawns outside: need a walking route from the inn to a shop door); status-screen equipment names drawn by the string renderer sub_821C5508 (text pointer comes from a structure, not a register; grid-spaced, overflow); save-confirm "{0209}番..." and "1段" composed outside the hooks; long tutorial titles' tail sits higher; menu/battle images (command lists, ring, headers, badges, plates' furigana art).
