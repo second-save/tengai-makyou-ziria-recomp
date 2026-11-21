@@ -96,6 +96,30 @@ def strings(exe):
     return out
 
 
+def descriptions(exe):
+    """Addresses of item/skill descriptions: tables in .data hold (name,
+    reading, description) pointer triples, the reading hiragana with a sort
+    prefix ("M492ふつうのけん")."""
+    d = open(exe, 'rb').read()
+    def text(a):
+        o = a - 0x82000000
+        if not 0x400 <= o < 0x12ee00:
+            return None
+        e = d.find(b'\0', o)
+        try:
+            return d[o:e].decode('cp932')
+        except UnicodeDecodeError:
+            return None
+    out = set()
+    lo, size = 0x6c0000, 0x844178
+    for o in range(lo, lo + size - 12, 4):
+        a, r, desc = struct.unpack_from('>III', d, o)
+        t = text(r)
+        if t and re.fullmatch(r'[-0-9A-Za-z]*[ぁ-ゟー・]+', t) and text(a) and text(desc):
+            out.add(desc)
+    return out
+
+
 def extract(exe, out_tsv):
     seen = set()
     with open(out_tsv, 'w', encoding='utf-8') as f:

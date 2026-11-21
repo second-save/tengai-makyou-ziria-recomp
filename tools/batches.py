@@ -132,6 +132,8 @@ def exe_entries():
     """[{id, jp, map, speaker, form}] for the executable's strings in scope."""
     if not EXE.exists():
         return []
+    import exe_text
+    descs = exe_text.descriptions(str(GAME / 'default.exe'))
     out = []
     for line in EXE.read_text(encoding='utf-8').splitlines():
         key, addr, jp = line.split('\t')
@@ -140,7 +142,8 @@ def exe_entries():
             continue
         plain = TAG.sub('', jp)
         codes = [t for t in TAG.findall(jp) if not t.startswith('{03')]  # colour is fine in a name
-        name = not codes and len(plain) <= 10 and not re.search('[。、！？]', plain)
+        name = (not codes and len(plain) <= 10 and not re.search('[。、！？]', plain)
+                and int(addr, 16) not in descs)
         form = 'xtext' if not name else 'xplace' if r[0].startswith(('weapon types, places', 'names: enemies')) else 'xname'
         out.append({'id': key, 'jp': jp, 'map': '%s @%s' % (r[0], addr), 'speaker': '', 'form': form})
     return out
