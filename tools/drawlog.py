@@ -9,10 +9,12 @@ from script_text import render
 for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
     if not line.startswith('recomp: draw '):
         continue
-    fn, w, cols, rows, cell, addr, hx = line.split()[2:9]
+    f = line.split()
+    fn, w, cols, rows, cell, addr, hx = f[2:9]
+    at = ' at %s,%s' % (f[9], f[10]) if len(f) > 10 else ''
     cell = struct.unpack('>f', struct.pack('>I', int(cell)))[0]
     try:
         text = render(bytes.fromhex(hx) + b'\0\0')
     except Exception:
         text = '?' + bytes.fromhex(hx).decode('cp932', 'backslashreplace')
-    print(f'{fn} {w} {cols}x{rows}@{cell:g} {addr} {text}')
+    print(f'{fn} {w} {cols}x{rows}@{cell:g}{at} {addr} {text}')

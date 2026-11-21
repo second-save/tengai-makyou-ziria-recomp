@@ -13,9 +13,11 @@
 - Final table built into the game folder (ziria_en.bin) and checked in game: innkeeper pages, name plate and the "no" reply.
 - In-game smoke with the full table: Tsuchiura innkeeper shows the agents' English with the name plate, VWF spacing correct.
 
-## Next
-- Waves until every batch is merged; NEW TERM reports go into glossary.md between waves.
-- Review pass (reviewer agents, Critical/Important fixed), then an in-game smoke on the Tsuchiura save.
+## Menus and system text (started 2026-11-21, pre-approved: "go ahead for next step")
+- Done: exe strings extracted (tools/exe_text.py, 4,095); layout hook swaps them in; proportional spacing in every window; grids widened within 600 glyphs; icons; number-variable codes fixed (95df55b, c4ce084). Title menu, loading box, save list help line checked in English.
+- Scope: translate exe strings except sound/voice/BGM/movie label tables (0x8204d-0x82061, developer lists) and .data junk (0x8274b-); credits names (0x82073-0x82074) wait for a user ruling (romanize or keep).
+- Fit: no static limits; measured per screen with ZIRIA_DRAW_LOG (grid, start cell). Item list = 16x30 grid (not widened): names <= 16 glyphs and <= ~290 px. Save list place names <= 14 glyphs.
+- Next: (1) layout hook rewrites composed ruby strings `{0220}reading{0220}name` (item description title) to the translated name; (2) walk the field menus, shop, battle with the draw log for limits; (3) batches eNNN of exe strings with per-string limits in tools/batches.py; (4) graphics: menu command list, tab headers, banners, name plates are textures (not started).
 
 ## Open
 - Name plate de41c70b34e37df0 is 熟{07c5}: if {07c5} draws a glyph it shows after "Mature Lady"; check in game.

@@ -550,7 +550,8 @@ uint32_t Load32(XCtx* x, uint32_t a) {
   return __builtin_bswap32(v);
 }
 
-void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a) {
+void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a, int col = 0,
+             int row = 0) {
   static std::unordered_set<uint64_t> seen;
   const uint32_t n = TextLength(x, a);
   if (!n) return;
@@ -558,7 +559,8 @@ void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a) {
   const uint32_t cols = w ? Load32(x, w + 276) : 0;
   const uint32_t rows = w ? Load32(x, w + 280) : 0;
   const uint32_t cell = w ? Load32(x, w + 272) : 0;
-  const uint64_t key = Fnv64(p, n) ^ (uint64_t(cols) << 40 | rows << 20 | cell);
+  const uint64_t key = Fnv64(p, n) ^ (uint64_t(cols) << 40 | rows << 20 | cell) ^
+                       (uint64_t(col) << 52 | uint64_t(row) << 58);
   if (!seen.insert(key ^ uint64_t(fn[4])).second) return;
   std::string hex;
   char b[3];
@@ -566,8 +568,8 @@ void LogDraw(XCtx* x, const char* fn, uint32_t w, uint32_t a) {
     snprintf(b, 3, "%02x", p[i]);
     hex += b;
   }
-  fprintf(stderr, "recomp: draw %s %08x %u %u %u %08x %s\n", fn, w, cols, rows,
-          cell, a, hex.c_str());
+  fprintf(stderr, "recomp: draw %s %08x %u %u %u %08x %s %d %d\n", fn, w, cols,
+          rows, cell, a, hex.c_str(), col, row);
 }
 
 }  // namespace
@@ -652,7 +654,7 @@ PPC_FUNC(sub_822C1FA0) {
   const bool typing = ctx.r8.u32 & 1;
   const int start_col = col;
   if (draw_log) {
-    LogDraw(reinterpret_cast<RecompFrame*>(&ctx)->x, "1FA0", w, text);
+    LogDraw(reinterpret_cast<RecompFrame*>(&ctx)->x, "1FA0", w, text, col, row);
   }
   __imp__sub_822C1FA0(ctx, base);
   // It returns where it stopped, or 0 when it laid out the whole text.
