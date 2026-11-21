@@ -9,6 +9,8 @@ the Japanese it replaces:
   banner  brush title: large, heavy, light halo
   badge   round icon: the disc stays, its glyph is painted over with the
           disc colour and the letters drawn in the glyph colour
+  light   light or coloured letters with a dark outline
+  vword   vertical label: the English drawn rotated, reading top to bottom
 Font: FONT below (a system serif for now; see docs/fonts.md).
 """
 import sys
@@ -39,7 +41,13 @@ def sample(px, mask):
     return tuple(int(v) for v in np.median(sel, 0)) if len(sel) else (60, 40, 20, 255)
 
 
-def draw_text(img, box, text, fill, halo, halo_px, bold, max_size):
+def draw_text(img, box, text, fill, halo, halo_px, bold, max_size, outline=None, rotate=False):
+    if rotate:  # draw into a turned box, then turn it back into place
+        x0, y0, x1, y1 = box
+        tile = Image.new('RGBA', (y1 - y0, x1 - x0), (0, 0, 0, 0))
+        draw_text(tile, (0, 0, y1 - y0, x1 - x0), text, fill, halo, halo_px, bold, max_size, outline)
+        img.alpha_composite(tile.rotate(-90, expand=True), (x0, y0))
+        return
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     f, (bx0, by0, bx1, by1) = fit(text, w - 2 * halo_px, h - 2 * halo_px, bold, max_size)
@@ -53,7 +61,10 @@ def draw_text(img, box, text, fill, halo, halo_px, bold, max_size):
                                   stroke_width=halo_px, stroke_fill=halo)
         layer = Image.alpha_composite(layer, glow.filter(ImageFilter.GaussianBlur(halo_px / 2)))
         d = ImageDraw.Draw(layer)
-    d.text((tx, ty), text, font=f, fill=fill)
+    if outline:
+        d.text((tx, ty), text, font=f, fill=fill, stroke_width=2, stroke_fill=outline)
+    else:
+        d.text((tx, ty), text, font=f, fill=fill)
     img.alpha_composite(layer)
 
 
@@ -73,20 +84,35 @@ def redraw(src, table, out):
             r = min(w, h) / 2
             inner = (xx - w / 2 + .5) ** 2 + (yy - h / 2 + .5) ** 2 < (r * 0.8) ** 2
             ring = inner & ((xx - w / 2 + .5) ** 2 + (yy - h / 2 + .5) ** 2 > (r * 0.6) ** 2)
-            disc = sample(px, ring & (a > 200) & (lum < 450))
-            glyph = sample(px, inner & (lum > 600))
+            disc = sample(px, ring & (a > 200))
+            dist = np.abs(px[:, :, :3].astype(int) - np.array(disc[:3])).sum(2)
+            far = inner & (a > 200)
+            glyph = sample(px, far & (dist >= np.percentile(dist[far], 80))) if far.any() else (255, 255, 255, 255)
             region = px.copy()
             region[inner] = disc
             img.paste(Image.fromarray(region), box[:2])
             ib = (box[0] + int(w * 0.2), box[1] + int(h * 0.22), box[2] - int(w * 0.2), box[3] - int(h * 0.22))
-            draw_text(img, ib, en, glyph, None, 0, True, 40)
+            # one size per badge size: fitted to "Mm", so every label matches
+            size = fit('Mm', ib[2] - ib[0], ib[3] - ib[1], True, 40)[0].size
+            draw_text(img, ib, en, glyph, None, 0, True, size)
+            continue
+        if kind == 'light':
+            opaque = a > 200
+            cut = np.percentile(lum[opaque], 60) if opaque.any() else 400
+            fill = sample(px, opaque & (lum >= cut))
+            outline = sample(px, opaque & (lum < np.percentile(lum[opaque], 20))) if opaque.any() else (0, 0, 0, 255)
+            img.paste(Image.new('RGBA', (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0)), box[:2])
+            draw_text(img, box, en, fill, None, 0, True, 60, outline=outline)
             continue
         dark = (a > 200) & (lum < 300)
         fill = sample(px, dark)
         halo = sample(px, (a > 40) & (a < 200))
         halo = (halo[0], halo[1], halo[2], 200)
         img.paste(Image.new('RGBA', (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0)), box[:2])
-        if kind == 'banner':
+        if kind == 'vword':
+            fill = sample(px, (a > 200) & (lum < 450))
+            draw_text(img, box, en, fill, halo, 1, True, 40, rotate=True)
+        elif kind == 'banner':
             draw_text(img, box, en, fill, (240, 230, 200, 230), 3, True, 80)
         else:
             draw_text(img, box, en, fill, halo, 1, False, 36)

@@ -1,0 +1,116 @@
+# Battle atlas (btl, 2048x1024 DXT5). Short forms: ring and badge cells are tiny (user ruling).
+# command ring labels, red row (selected) and white row
+1	72	37	111	light	攻	At
+43	72	76	111	light	防	Df
+82	72	113	111	light	奥	Ar
+121	72	153	111	light	巻	Sc
+159	72	193	111	light	持	It
+201	72	227	111	light	召	Su
+236	72	270	111	light	連	Co
+277	72	309	111	light	陣	Fm
+315	72	349	111	light	退	Rn
+354	72	388	111	light	令	Or
+392	72	427	111	light	情	In
+432	72	467	111	light	帰	Bk
+3	112	37	151	light	攻	At
+43	112	76	151	light	防	Df
+82	112	113	151	light	奥	Ar
+121	112	153	151	light	巻	Sc
+159	112	193	151	light	持	It
+201	112	227	151	light	召	Su
+236	112	270	151	light	連	Co
+277	112	309	151	light	陣	Fm
+315	112	349	151	light	退	Rn
+354	112	388	151	light	令	Or
+392	112	427	151	light	情	In
+432	112	467	151	light	帰	Bk
+# ring centre: two-character commands stacked vertically
+3	155	56	238	vword	攻撃	Attack
+59	155	113	238	vword	防御	Defend
+118	155	167	238	vword	奥義	Arts
+173	155	226	238	vword	巻物	Scroll
+231	155	283	238	vword	持物	Item
+289	155	341	238	vword	召喚	Summon
+345	155	398	238	vword	連携	Combo
+401	155	454	238	vword	陣形	Form
+1	240	56	332	vword	撤退	Retreat
+58	240	113	332	vword	指令	Orders
+119	240	168	332	vword	戦闘	Battle
+173	240	228	332	vword	帰還	Return
+232	240	288	332	vword	情報	Info
+# results header and level-up seals
+238	329	367	440	banner	戦績	Results
+4	453	68	520	badge	段位昇格	Rank
+81	453	147	520	badge	能力上昇	Stats
+160	453	224	520	badge	奥義会得	Art!
+# name plates (furigana above)
+484	108	584	168	word	自来也	Jiraiya
+590	108	692	168	word	大蛇丸	Orochimaru
+712	108	786	168	word	綱手	Tsunade
+818	108	893	168	word	芭蕉	Basho
+482	169	584	222	word	大蝦蟇	Giant Toad
+586	169	695	222	word	大白蛇	Giant Snake
+697	169	804	222	word	大蛞蝓	Giant Slug
+822	169	886	222	word	小角	Ozuno
+910	169	1012	222	word	悪路王	King Akuro
+# formation names, vertical
+389	257	444	438	vword	蝦蟇の陣	Toad Form
+455	257	508	438	vword	大蛇の陣	Snake Form
+515	257	572	438	vword	蛞蝓の陣	Slug Form
+580	257	635	438	vword	無形の陣	Formless
+# round numerals
+729	239	767	281	light	壱	1
+775	239	818	281	light	伍	5
+728	287	768	329	light	弐	2
+728	335	768	377	light	参	3
+729	389	767	420	light	四	4
+# auto battle, time
+1185	167	1254	209	light	自動	Auto
+1265	167	1343	209	light	解除	Cancel
+1353	167	1406	209	light	ミス	Miss
+1025	128	1144	160	word	経過時間	Time
+# status effect badges (pink: on enemies, grey: on allies), elements
+1360	25	1400	69	badge	瀕	ND
+1402	25	1442	69	badge	酸	Ac
+1444	25	1484	69	badge	毒	Ps
+1486	25	1526	69	badge	封	Si
+1528	25	1568	69	badge	霞	Hz
+1570	25	1610	69	badge	凍	Fz
+1612	25	1652	69	badge	炎	Bn
+1654	25	1694	69	badge	眠	Sl
+1696	25	1736	69	badge	乱	Cf
+1738	25	1778	69	badge	痺	Pa
+1780	25	1820	69	badge	物	Ph
+1822	25	1862	69	badge	火	Fi
+1864	25	1904	69	badge	水	Wa
+1906	25	1946	69	badge	風	Wi
+1360	71	1400	111	badge	瀕	ND
+1402	71	1442	111	badge	酸	Ac
+1444	71	1484	111	badge	毒	Ps
+1486	71	1526	111	badge	封	Si
+1528	71	1568	111	badge	霞	Hz
+1570	71	1610	111	badge	凍	Fz
+1612	71	1652	111	badge	炎	Bn
+1654	71	1694	111	badge	眠	Sl
+1696	71	1736	111	badge	乱	Cf
+1738	71	1778	111	badge	痺	Pa
+1780	71	1820	111	badge	雷	Th
+1822	71	1862	111	badge	光	Lt
+1864	71	1904	111	badge	闇	Dk
+1906	71	1946	111	badge	補	Sp
+# command dial (tactics) and gauges
+1317	277	1373	333	badge	防	Df
+1365	330	1421	386	badge	修	Hl
+1440	357	1496	413	badge	攻	At
+1517	327	1573	383	badge	必	Sp
+1564	275	1620	331	badge	退	Rn
+1075	340	1125	390	badge	体	St
+1815	340	1865	390	badge	技	Sk
+# tactics labels and skill tier marks
+1344	572	1401	652	vword	必殺	Special
+1405	572	1463	652	vword	修理	Heal
+1378	665	1600	911	light	真	True
+1638	665	1880	911	light	極	Apex
+# the ring's centre mark (selected red, idle black)
+294	240	337	288	light	戦	Bt
+294	288	337	334	word	戦	Bt

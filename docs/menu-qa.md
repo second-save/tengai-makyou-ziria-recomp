@@ -23,3 +23,9 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [ ] Shops: warp into buildings spawns outside the walls (spawn comes from the door trigger); shop UI not checked.
 - [x] Dialogue name plates: no 9-glyph cap (a space is a blank record, +48 == 1, which stopped the plate spacing); plates now spaced at their scale. The plate graphic is ~310 px: 10 longer names shortened (Inn Daughter, Roving Samurai, Mech Soldier...); map 099's "Masakado and the Fire Clan" left long (test map).
 - [x] Furigana dictionary (word/reading pairs in .data) excluded from the table redirect: it put つちうらまち over "Tsuchiura" in dialogue.
+
+## Graphics (2026-11-22)
+- [x] UI atlas (tabs, help bar, section banners, badges, formations), name plates, battle atlas: English, checked in game.
+- [ ] Field menu command list (持物 巻物 装備 奥義 状態 指令 設定 中断) and 所持金/経過時間 panel: not in any dumped texture, not laid by the font layout: source not found.
+- [ ] Results screen and other scene-specific textures (title logo stays as is; NOW LOADING / PRESS START are English already).
+- [ ] Font for redrawn graphics: Baskerville (system); swap for an OFL font before release (docs/fonts.md).
