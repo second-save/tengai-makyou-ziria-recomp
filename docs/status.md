@@ -39,6 +39,6 @@
 - Then: batches eNNN of exe strings (limits: item list 16 glyphs / ~290 px; packed fields = cells to the next field; descriptions and help lines = their box) and per-screen QA.
 
 ## Menu text state (2026-11-21, later)
-- All 22 exe batches merged; consistency pass (109 lines); QA short forms; text/waivers.tsv (110 accepted exceptions); 4 reviews (m2-m4 approved, m1 needs fixes: descriptions found from item tables, work/review/descs.tsv) -> polish agent running on docs/menu-review.md.
+- All 22 exe batches merged; consistency pass (109 lines); QA short forms; text/waivers.tsv (110 accepted exceptions); 4 reviews (m2-m4 approved, m1 needs fixes: descriptions found from item tables, work/review/descs.tsv) -> polish pass done (220 lines; 143 descriptions rewritten as sentences; 120 skill-tier names left as names). Check: 10582 lines, 0 problems. Items screen checked in game (names, gold, descriptions).
 - Next: build ziria_en.bin, recheck items/scrolls/status/tactics/settings + a shop and a battle in game; commit; report.
 - Engine leftovers (docs/menu-qa.md): save-confirm/level strings composed outside the expander; status equipment names drawn by an unhooked routine (not 1FA0/5108/5508; sub_822BE6C8 only shifts records); windows from other allocators not widened; menu images.

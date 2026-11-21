@@ -229,7 +229,7 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 小角 / オズノ / 小角殿 / 小角様 | Ozuno | | game furigana おづの | Ozunu |
 | 鎌倉コロシアム | Kamakura Colosseum | | | |
 | 足下兄弟 | the Ashimoto Brothers | | | |
-| カラクリ兵 | mechanical soldier / mech soldier | | | |
+| カラクリ兵 | mechanical soldier / mech soldier / Karakuri | | credits role カラクリ兵デザイン Karakuri Design (menu review m3) | |
 | 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
 | 大門様 | Lord Daimon | | | |
 | 看板娘 | hostess / Hostess / poster girl / shop girl | | the teahouse hostess (often Orochimaru in disguise) | |
