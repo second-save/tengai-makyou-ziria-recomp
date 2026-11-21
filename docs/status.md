@@ -18,6 +18,7 @@
 - Scope: translate exe strings except sound/voice/BGM/movie label tables (0x8204d-0x82061, developer lists) and .data junk (0x8274b-); credits names (0x82073-0x82074) wait for a user ruling (romanize or keep).
 - Fit: no static limits; measured per screen with ZIRIA_DRAW_LOG (grid, start cell). Item list = 16x30 grid (not widened): names <= 16 glyphs and <= ~290 px. Save list place names <= 14 glyphs.
 - Done since: composed ruby titles translated (ruby dropped), table pointers in .data redirected to translations at load (225 with the test table), equipped-item gold covers English, tiny grids widened +6.
+- Doubled cell map tried and dropped (a5ac67c, NOTES.md): packed fields are a translation limit.
 - Open engine issues: packed fields (scroll title name cut at 7 glyphs because the cost field starts at col 7; tactics table) need a doubled column map in sub_822C1FA0 + helpers sub_822BE518/6C8/820/968/A98/C48/EA10 (they index records by col; 6C8/820/C48 also write x), or English limited to the JP cell count; status screen equipment names go through another path (grid-spaced, wrap into next row).
 - Was next: (1) layout hook rewrites composed ruby strings `{0220}reading{0220}name` (item description title) to the translated name; (2) walk the field menus, shop, battle with the draw log for limits; (3) batches eNNN of exe strings with per-string limits in tools/batches.py; (4) graphics: menu command list, tab headers, banners, name plates are textures (not started).
 
@@ -28,3 +29,8 @@
 - Basho haiku signatures are right-aligned with ASCII spaces: check in game.
 - Item-name variables `{0235xxxx}`/`{0236xxxx}` in dialogue fill in names from the executable's item table, still Japanese and not counted in line widths: translate the item table, then re-check those lines with real names.
 - Menus, item names, battle text, yes/no boxes: other text paths, not translated yet.
+
+## Waiting on the user (2026-11-21)
+- Credits: romanize staff names or keep Japanese.
+- Packed menu fields (scroll name before its cost: 7 cells; tactics table labels: 3-4 cells): allow short forms there, or keep full names and accept truncation until more engine work.
+- Then: batches eNNN of exe strings (limits: item list 16 glyphs / ~290 px; packed fields = cells to the next field; descriptions and help lines = their box) and per-screen QA.
