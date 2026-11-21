@@ -29,7 +29,7 @@
 | ホテイ丸 | Hoteimaru | | inventor missionary | |
 | グロヌシ / 愚呂主 | Gronushi | | | |
 | ボクデン | Bokuden | | sword master; ボクデン斬り Bokuden Slash | |
-| ムサシ | Musashi (the swordsman) | | ムサシ斬り Musashi Slash; don't confuse with the province | |
+| ムサシ | Musashi | | the swordsman; ムサシ斬り Musashi Slash; don't confuse with the province | |
 | ジュウベイ | Jubei | | ジュウベイ斬り Jubei Slash | |
 | 千葉シュウサク | Chiba Shusaku | | シュウサク斬り Shusaku Slash | |
 | マサカド | Masakado | | the demon sealed long ago | |
@@ -229,11 +229,11 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | カラクリ兵 | mechanical soldier | | | |
 | 鬼動戦士 | Kido Warrior | | not 鬼道仙 Kidosen | |
 | 大門様 | Lord Daimon | | | |
-| 看板娘 | hostess / Hostess | | the teahouse hostess (often Orochimaru in disguise) | |
+| 看板娘 | hostess / Hostess / poster girl / shop girl | | the teahouse hostess (often Orochimaru in disguise) | |
 | 白タカ | the White Hawk | | 白タカ神社 White Hawk Shrine | |
 | ゴーヨック | Goyokku | | Nanbanya's true form | |
 | 照魔燈 | Demon-Seeing Lamp | | | |
-| 白虎 | the White Tiger | | 白虎神社 Byakko Shrine | |
+| 白虎 | the White Tiger / Byakko | | 白虎神社 Byakko Shrine | |
 | 千葉周作 | Chiba Shusaku | | | |
 | 風神の斧 / 雷神の斧 / 双神の斧 | Wind God Axe / Thunder God Axe / Twin God Axe | | | |
 | ヘビの弓矢 | Snake Bow | | | |
