@@ -68,12 +68,12 @@ ad72488a92a27950	{050119004501}{0701}This sailboat crosses Lake Kasumigaura.{n}I
 a4ce095cccd16755	{050119004501}{0701}This sailboat crosses Lake Kasumigaura.{n}Serving Itako Village and Katori Shrine!{n}The fare's 10 ryo a head.{050119000000}{w}{p}{050119004501}{0701}Well, want to come aboard?{050119000000}
 bba26401bcccf341	{050119004501}{0701}All right, then.{n}Pick your destination!{050119000000}
 a7b18669c29945ef	Cancel
-15ce978abee5b06f	{050119004501}{0701}Itako Village, is it?{n}The fare for a party of {0200}{n}comes to {0201}{0200} ryo...{050119000000}{w}{p}
-95b5bf64e05badc5	{08500d00}Jiraiya paid{n}{0201}{0200} ryo!{w}{p}
+15ce978abee5b06f	{050119004501}{0701}Itako Village, is it?{n}The fare for a party of {02000100}{n}comes to {02010200} ryo...{050119000000}{w}{p}
+95b5bf64e05badc5	{08500d00}Jiraiya paid{n}{02010200} ryo!{w}{p}
 c9eb1641622854c9	{050119004501}{0701}We'll leave for Itako Village at once.{n}All aboard the sailboat!!{050119000000}{w}{p}
-2841bcc932a9b376	{050119004501}{0701}Katori Shrine, is it?{n}The fare for a party of {0200}{n}comes to {0201}{0200} ryo...{050119000000}{w}{p}
+2841bcc932a9b376	{050119004501}{0701}Katori Shrine, is it?{n}The fare for a party of {02000100}{n}comes to {02010200} ryo...{050119000000}{w}{p}
 308c162d8b2b330c	{050119004501}{0701}I see...{n}If you feel like a ride,{n}just give me a shout anytime.{050119000000}{w}{p}
-6c3f05b1d983ab0a	{050119004501}{0701}For a party of {0200},{n}that's {0201}{0200} ryo...{050119000000}{w}{p}{050119004501}{0701}Oh?{n}Looks like you're short on money.{n}Sorry, but I can't take you aboard.{050119000000}{w}{p}
+6c3f05b1d983ab0a	{050119004501}{0701}For a party of {02000100},{n}that's {02010200} ryo...{050119000000}{w}{p}{050119004501}{0701}Oh?{n}Looks like you're short on money.{n}Sorry, but I can't take you aboard.{050119000000}{w}{p}
 75a906b02a71f3e1	{050119004601}{0701}We've arrived in Tsuchiura!{n}Thank you for sailing with us.{050119000000}{w}{p}
 ca9a5b26e9ba7d3e	{050100004501}{0701}Believe in the Daimon Cult{n}and be saved from this world's suffering.{n}Now pray, pray!{050100000000}{w}{p}
 534ba58757a6788f	{050101004501}{0701}Now, proceed on to the back.{n}The blessings of the Daimon Cult{n}come to everyone equally.{050101000000}{w}{p}
@@ -181,7 +181,6 @@ b1493e1f76e93354	{0864210104001600}{050504001200}{07100a00}{070b3c00}That{070c2d
 696f84f261482884	{0864230104001600}{050504001200}{07100700}{070c19000200}Mm.{050304001200}{n}{07101200}{070b3700}{050304001600}Then I shall teach you.{050304001200}{n}{07103200}{070b6400}{050304001600}Listen well, {07100a00}{070b4600}Jiraiya{050304001200}{070c50000300}...{w}{p}
 883b96dff6be824d	{0864240104001600}{050504001200}{070b3700}Jiraiya,{050304001200}{n}{07103200}{070b6400}{050304001600}you {07100700}{070baf00}are descended from{050304001200}{n}{07101e00}{05104d00d845}{070c4b000400}{050304001200}the Fire Heroes{070b5a00} who once sealed Masakado.{06304d00}{w}{p}
 8e15be77d2a8ac2e	{086625011e001d003c00}{05051e000600}{07100500}{070b2300}Me{05031e000600}?{05011e002101}{w}{p}
-aeb9e6334f002380	{0200}
 22b23e173f5ea4e7	{0864260104001600}{050504001200}{07100a00}{070b2800}That's right!{050304001200}{n}{07102300}{070b6900}{050304001600}Only the three Fire Heroes{n}{070b8700}can seal Masakado away.{w}{p}{0864270104001600}{050504001200}{070c64000700}Jiraiya of the Toad Clan: {07100a00}{070b4b00}{051051006049}you.{n}{07104100}{070c5a000800}Tsunade of the Slug Clan,{n}{07102d00}{070c5f000700}and Orochimaru of the Snake Clan{070b4600}.{w}{p}
 9cfa014e42af817f	{0864280104001600}{050504001200}{070b2800}Jiraiya,{050304001200}{n}{07103200}{070b4600}{050304001600}you, {050304001200}{07101e00}{070b7300}{050304001600}a hero{07100a00} of the Fire Clan,{050304001200}{n}{07101400}{070b1e00}{050304001600}must now{07100a00}{070b2800} set out{07100f00} on your journey!{w}{p}{0864290104001600}{050504001200}{07100500}{070b6400}Thwart the Daimon Cult's{07101400} plot,{050304001200}{n}{07102300}{070b4b00}{050304001600}keep Masakado {07100500}from returning,{050304001200}{n}{07101400}{070b6400}{05105000ec48}{050304001600}and protect {070b4b00}the peace of Jipang!{06305000}{w}{p}{08642a0104001600}{050504001200}{07100500}{070b2d00}This {050304001200}{07101900}{070b8200}{050304001600}is for one with the Fire Heroes' blood,{n}{07100a00}{070b4600}{05104e003846}and only you can do it.{050304001200}{n}{07104600}{070b4100}{050304001600}Will you go? {07101900}{070b2d00}Jiraiya...{06304e00}{w}{p}
 81c772973f1481e2	Set out on a journey to stop{n}the Daimon Cult's plot?
@@ -351,7 +350,7 @@ fe30a4c3d419d7aa	{0701}Is there anything else{n}you'd like to exchange?
 89c80b19587a2968	{0701}Thank you very much.{n}Please come again.
 09611d438f25b79c	{0701}I'm afraid you don't have enough coins.{n}I'm sorry, but we can't make the exchange.{w}{p}
 c2ccc8a2e21a2b6d	{0701}Coins are 10 ryo apiece.{n}How many would you like?
-1dbd91d7dfc707f4	{0701}That will be {0200}{0700} ryo.{n}Buy the coins?
+1dbd91d7dfc707f4	{0701}That will be {02000700} ryo.{n}Buy the coins?
 4529e85e8ccdae1b	{0701}I'm afraid you don't have enough money.{n}I'm sorry, but we can't make the trade.{w}{p}
 95667385bf1b497b	{050101004501}{0701}Welcome, welcome! Strike it rich!{n}Turn it all around! We're so glad you came{n}to the game hall, palace of temptation!{050101000000}{w}{p}{050101004501}{0701}Now then, won't you{n}come work off all that{n}pent-up stress at the game hall?{050101000000}
 23a319e3042968c8	{050101004501}{0701}Thank you kindly.{n}First, please buy some coins{n}at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Coins are good throughout the hall.{n}You can use them to play{n}any of the game tables inside.{050101000000}{w}{p}{050101004501}{0701}There are two kinds of tables:{n}"{0301}Smart Ball{03ff}" and{n}"{0301}Shooting Gallery{03ff}".{050101000000}{w}{p}{050101004501}{0701}Please play at whichever table{n}takes your fancy. For how to play,{n}see the instructions at each table.{050101000000}{w}{p}{050101004501}{0701}Depending on how many coins you have,{n}we also offer lovely prizes. Prizes are{n}exchanged at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Well then, best of luck to you!{050101000000}{w}{p}
@@ -1027,12 +1026,12 @@ ace116a544f0adfa	{050103004701}{0701}I feel sorry for fighting oni.{n}They're ma
 804a8501740156dd	{0701}Graaagh... grah{n}Graaagh...{050105003900}{w}{p}
 a89a6c8325215605	{050114004501}{0701}To cross Lake Kasumigaura, take the sailboat!{n}We run to Katori Shrine and Tsuchiura.{n}The fare's 10 ryo a head.{050114000000}{w}{p}{050114004501}{0701}Well, want to come aboard?{050114000000}
 040414110e002e36	{050114004501}{0701}All right then,{n}pick your destination!{050114000000}
-6a1d5f2e61b93964	{050114004501}{0701}Tsuchiura, is it?{n}The fare for a party of {0200}{n}comes to {0201}{0200} ryo!{050114000000}{w}{p}
+6a1d5f2e61b93964	{050114004501}{0701}Tsuchiura, is it?{n}The fare for a party of {02000100}{n}comes to {02010200} ryo!{050114000000}{w}{p}
 e19ae7889a1c53fc	{050114004501}{0701}Now departing for Tsuchiura!{n}All passengers, please hurry{n}aboard the sailboat!!{050114000000}{w}{p}
-98d9ab866eef6741	{050114004501}{0701}Katori Shrine, is it?{n}The fare for a party of {0200}{n}comes to {0201}{0200} ryo!{050114000000}{w}{p}
+98d9ab866eef6741	{050114004501}{0701}Katori Shrine, is it?{n}The fare for a party of {02000100}{n}comes to {02010200} ryo!{050114000000}{w}{p}
 8708e737691af9f9	{050114004501}{0701}Now departing for Katori Shrine!{n}All passengers, please hurry{n}aboard the sailboat!!{050114000000}{w}{p}
 6362518903c78644	{050114004501}{0701}Suit yourself...{n}If you feel like a ride,{n}just give me a shout any time.{050114000000}{w}{p}
-adee34cdba77f9ce	{050114004501}{0701}For a party of {0200},{n}that's {0201}{0200} ryo...{050114000000}{w}{p}{050114004501}{0701}Oh?{n}Looks like you're short on money.{n}Sorry, but I can't take you aboard.{050114000000}{w}{p}
+adee34cdba77f9ce	{050114004501}{0701}For a party of {02000100},{n}that's {02010200} ryo...{050114000000}{w}{p}{050114004501}{0701}Oh?{n}Looks like you're short on money.{n}Sorry, but I can't take you aboard.{050114000000}{w}{p}
 d34b05c7da83b899	{050114004601}{0701}We've arrived at Itako Village!{n}Thank you for sailing with us.{050114000000}{w}{p}
 9e54215c59499513	{050100004501}{0701}Welcome!{n}This is the Itako Village boat inn.{050100000000}{w}{p}{050100004501}{0701}A night's stay is 10 ryo.{n}Saving alone is free of charge.{n}Will you be staying?{050100000000}
 e01daf187b5c3a44	{050100004501}{0701}Don't push yourself too hard, sir.{n}Rest while you can, I always say.{050100000000}
@@ -2037,7 +2036,6 @@ a39d9b4d3afcf76f	{0701}A big kokeshi doll{n}with a head shaped like an oni.{w}{p
 d4f4c3393358cb06	{08607d05}{0846}{050321001e00}{070b8200}You'll go{070b0100} {07100100}{070b5500}no further{050321000700}!{n}{07101900}{070b4600}{050321001e00}Fire Clan{050321000700}!!{w}{p}
 21d2ffe7c7fbeee3	{08607e05}{0846}{050320001b00}{070b3c00}Kidosen{070b0a00}{050320000400}!!{w}{p}
 0fbaf9e36086eaaa	{08607f05}{0846}{050321001600}{07102600}{070b3700}Why, {070b6400}Lord Takomaru{050321001200}!{n}{07102300}{070b7300}{050321001600}Without so much as a word to Kidosen,{n}{070b9b00}you'd go home{050321001200}? {07101e00}{070b6900}{050321001600}What's the meaning of this?{050321001200}{w}{p}
-6849010a4bbd0030	{0200}
 ad56e8ffe6131bba	{08608005}{0846}{050320001f00}{070b1400}Shut up{050320000800}!{n}{07103c00}{070b4b00}{050320001f00}I'm going back{n}{070b2300}to my father{050320000800}!{w}{p}
 270ac1d8335e2f70	{08608105}{0846}{05105a00b835}{07100500}{070b7d00}My, what{070b0a00} {070b4b00}a disobedient{n}{07100100}{070b2800}little{070b5000} lordling!{06305a00}{w}{p}
 90fecac2721fd909	{08608205}{0846}{05031e001600}{070b4100}Looks like he doesn't like you{05031e001200}!{n}{07104600}{070b3200}{05031e001f00}So you're {070b4b00}Kidosen{05031e000800}?{w}{p}
@@ -2328,7 +2326,6 @@ a8f6d0ccd758d13a	{0702}{0709}{0844}{08700300}Orochimaru{n}has joined the party!{
 7e9159ad67b65dcb	{0866fb03460018003701}{050546000100}Kekekekekeke...{n}{051051002c91}You'll be dealing with me!{06305100}{w}{p}{0866fc03460016001702}{050546001200}One of the Daimon Cult's Thirteen,{n}the great Yota the Bat,{n}will teach you to fear the Daimon Cult!!{w}{p}
 d894063cb20e1f78	{0866fd0328001800c601}{050528000100}{05105300049a}Kekekekekeke...{n}Fire Heroes, my foot!{n}Even three of you are nothing much!{06305300}{w}{p}
 4c6d81914b34165b	{0866fe0328001d004001}{050528000600}With power like that,{n}you think you can defeat{n}us, the Daimon Cult? Impossible!{w}{p}
-693d3c78194d8e4d	{0200}
 d7611e648fa3c6f9	{0866ff0328001600d401}{050528001200}Kekekekekeke...!{n}The "{0301}Dakini Censer{03ff}"{n}belongs to the Daimon Cult now!{w}{p}
 65c8c4de3d0b6217	{0866000428001a00bd01}{050528000300}Ke... keke... ke...{n}I-I guess{n}I went a bit too easy on you...{w}{p}{050428001600}{08660104280016009b01}{050528001200}But with power like that,{n}you'll never defeat{n}us, the Daimon Cult...{w}{p}{0866020428001d006c02}{050528000600}The "{0301}Dakini Censer{03ff}"{n}belongs to the Daimon Cult now!{n}{0510520044a2}Farewell! Kekekekekekekeke...{06305200}{w}{p}
 cecfc11f310f2561	{050100004501}{0701}Welcome!{n}This is the inn for Zenkoji Temple.{n}It's 50 ryo a night.{050100000000}{w}{p}{050100004501}{0701}Will you be staying?{050100000000}
@@ -3394,7 +3391,6 @@ c89e2d834ae56940	{08666c0f1e001d005000}{05051e000800}Baal Daimon{07101400}?!{050
 6a30fd6174a99ac6	{08666e0f620016004a01}{050562001200}How{07100f00} dare you{07100500}{n}ruin{07100200} my{07100800} grand{07100500} design! {07100a00}{06304900}{07105000}{n}{05104a00d84b}I shall{07101e00} not forgive{07100a00} you!!{06304a00}{w}{p}
 112c51cfe520e9f2	{08666f0f1e001f003200}{05051e000800}What is{07100800} your goal{07100a00}?!{n}Speak!{w}{p}
 f0784bcf363e0b51	{0866700f62001f004a01}{050562000800}Do{07100500}minion{07100200} over{07100d00} Jipang!{07102300}{n}To make this land {07100500}mine,{07100300} and mine alone.{w}{p}
-4d08d42368d258bc	{0200}
 2f739ecd8f2a5825	{0866710f620016002602}{050562001200}The flesh{07100f00}{07100a00}{07100f00}, {07101400}the heart{07101e00}{07100a00},{n}the will, {07101400}the hopes, {07100a00}{07101400}even the soul{07103700}{07103c00}{n}of all{07100a00} who dwell there,{07100a00} I shall make{07100a00} mine{07100f00}!{w}{p}
 6e251e41300a0256	{0866720f14001f005a00}{050514000800}{05104e00145c}No{07100f00} way!{050314000800}{06304e00}{07101e00}{n}{050314001f00}Tsunade {07101400}belongs to Orochimaru,{07100f00} so there!{w}{p}
 dc6b123d854c2fbd	{0866730f1e001f006400}{05051e000800}We{07100a00} will not be {07100a00}ruled!{05031e000800}{07103200}{n}{05031e001f00}We{07100800} will{07100500} live by our own will{07100a00},{n}as we choose{05031e000800}...{w}{p}
@@ -4241,16 +4237,15 @@ bcb3e0b1a7f10181	{050102004501}{0701}If you serve the Daimon Cult,{n}they'll wip
 ee458d7070f70db4	{050104004601}{0701}Oh!! What has become of us!{n}My son, his wife, my grandkids, all of 'em{n}had their souls taken by the Daimon Cult!{050104000000}{w}{p}{050104004701}{0701}All because I put my faith{n}in the Daimon Cult! Oh!! I've done{n}something that can never be undone!!{050104000000}{w}{p}
 a15ab83e9e8f88db	{050105004501}{0701}My debts had me worried sick for a while,{n}but if joining the Daimon Cult wipes them out,{n}I should've borrowed a lot more!{050105000100}{w}{p}
 c4b5c7568608240c	{050106004501}{0701}After a while, the believers{n}get taken off to the other{n}Daimon Cult church...{050106000100}{w}{p}{050106004501}{0701}But{n}where do they go after that?{050106000100}{w}{p}
-9ea50a33fb9b9ec1	{0200}
 0165bab2510e9fa8	Head Priest
 a555b71478de9dc4	{050100004501}{0701}That the Daimon Cult helps{n}those struck by misfortune{n}is a fine thing, I suppose,{050100000000}{w}{p}{050100004501}{0701}but Nanbanya's business is wicked!{n}He forces loans on folk, plain and simple,{n}so they can never pay them back.{050100000000}{w}{p}
 845f0bd147ff96ca	{050100004501}{0701}The Daimon Cult took so many lives,{n}and I could do nothing{n}at all for them.{050100000000}{w}{p}{050100004701}{0701}Even now, all I can do{n}is pray, and pray,{n}for the souls that were lost.{050100000000}{w}{p}
 8ab4f3d198e1316e	{050101004501}{0701}Aren't the Daimon Cult and Nanbanya{n}in cahoots somehow?{050101000000}{w}{p}{050101004501}{0701}Why else would{n}joining the Daimon Cult make{n}your debts to Nanbanya vanish?{050101000000}{w}{p}
 46deb0498194dba3	{050102004501}{0701}This is Shuzenji Temple.{n}But squeezed between two Daimon churches,{n}it's in a sorry state.{050102000000}{w}{p}
-14ac9aa94b910f79	{050100004501}{0701}Welcome to Shuzenji Hot Springs, the finest{n}in Fuji Province! Day baths are booked here.{n}The bath fee is {0200}{0200} ryo.{050100000000}{w}{p}{050100004501}{0701}Won't you come in and have a nice long soak?{050100000000}
-4c20e072d698a5c4	{050100004501}{0701}Welcome to Shuzenji Hot Springs, the finest{n}in Fuji Province! Day baths are booked here.{n}Thanks for Beating Nanbanya sale: half off!{050100000000}{w}{p}{050100004501}{0701}The bath fee is {0200}{0200} ryo.{n}Won't you come in and have a nice long soak?{050100000000}
+14ac9aa94b910f79	{050100004501}{0701}Welcome to Shuzenji Hot Springs, the finest{n}in Fuji Province! Day baths are booked here.{n}The bath fee is {02000200} ryo.{050100000000}{w}{p}{050100004501}{0701}Won't you come in and have a nice long soak?{050100000000}
+4c20e072d698a5c4	{050100004501}{0701}Welcome to Shuzenji Hot Springs, the finest{n}in Fuji Province! Day baths are booked here.{n}Thanks for Beating Nanbanya sale: half off!{050100000000}{w}{p}{050100004501}{0701}The bath fee is {02000200} ryo.{n}Won't you come in and have a nice long soak?{050100000000}
 9b1969ac34dcb12c	{050100004501}{0701}I see...{n}If you'd like to stay the night,{n}please ask at the front desk upstairs.{050100000000}{w}{p}
-550a8bf357c07302	{08500d00}Jiraiya paid{n}{0200}{0200} ryo!{w}{p}
+550a8bf357c07302	{08500d00}Jiraiya paid{n}{02000200} ryo!{w}{p}
 b77a1c6d4259a788	{050100004501}{0701}Very good, then.{n}Please take your time and enjoy the bath.{050100000000}{w}{p}
 0740ca900019a7f0	{050100004501}{0701}Well?{n}Wasn't that a lovely bath?{050100000000}{w}{p}
 49791da39aa8a213	{050100004501}{0701}Well?{n}Even at half price,{n}wasn't that a lovely bath?{050100000000}{w}{p}
@@ -4338,7 +4333,6 @@ d42fa51bf370e02e	{0860430b}{0846}{070c1e000200}{0510530020bb}Grah..{07101400}{07
 b0c012c549098c35	{0866480b200008003c00}{050520003000}T{0510520064ba}ch{050320003000}!{07100a00}{06305200}{w}{p}
 78dc88b0e396b149	{0866490b00001a003c00}{050500000300}{07100a00}A ritual to awaken{07109600}{n}that princess's power{07106e00}{n}is happenin' in Kamakura, {07104600}so they said.{050300000300}..{07102800}{w}{p}{08664a0b00001a003c00}{050500000300}{07100500}Every last bit of it, {07102800}it's all too late{07105000}{n}{05105c0090bc}for you lot...{07103200}{06305c00}{w}{p}
 daeb19ac19c9b17c	{08664b0b00001a003c00}{050500003000}{0510510030ba}Ah, {07100f00}no good{07104600}{n}Looks like {07101e00}I'm done for{07106e00}{06305100}{n}{05105d00d8bc}Well then, {07103c00}so long{050300003000}...{07105000}{06305d00}{w}{p}
-fc580d9d80f9e33a	{0200}
 54efc1cdce41e81e	{08664c0b02001800c800}{050502000100}Kekekekeke{050302000100}...{07104100}{n}{050302001800}That makes {07101400}eight.{050302000100}..{07104100}{n}{050302001800}Just {07100f00}five more{050302000100}...{w}{p}
 7103689d5eb724a2	{08664e0b1e0016003c00}Hey, you bat-brain!{07104600}{n}What {07101400}this guy just said{07102800}{n}is it true?!{07101e00}{w}{p}
 36da89787217e334	{08664f0b020018009600}{050502000100}Kekekekeke{050302000100}...{07103200}{n}{050302001800}What're you on about? {07101400}No idea!{w}{p}
@@ -4663,7 +4657,7 @@ e56099acdbcd3d17	{050100004501}{0701}{0210} can't{n}equip {0233}. Is that all ri
 d467c7f0ead549e5	{050100004501}{0701}Thank you very much.{n}Please come again.{050100000000}
 69a65df934968a72	{050100004501}{0701}I'm afraid you don't have enough coins.{n}I'm sorry, but we can't make the exchange.{050100000000}{w}{p}
 0a5493627c5c9fa7	{050100004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050100000000}
-7f54c2d65f7060c8	{050100004501}{0701}That will be {0200}{0700} ryo.{n}Buy the coins?{050100000000}
+7f54c2d65f7060c8	{050100004501}{0701}That will be {02000700} ryo.{n}Buy the coins?{050100000000}
 373f2f8093846a75	{050100004501}{0701}I'm afraid you don't have enough money.{n}I'm sorry, but we can't make the trade.{050100000000}{w}{p}
 9c3b8b04d9b46334	{050101004501}{0701}Thank you kindly.{n}First, please buy some coins{n}at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Coins are good at every hall.{n}With them you can play{n}any of the game tables inside.{050101000000}{w}{p}{050101004501}{0701}There are two kinds of tables:{n}"{0301}Smart Ball{03ff}" and{n}"{0301}Shooting Gallery{03ff}".{050101000000}{w}{p}{050101004501}{0701}Please play at whichever table{n}takes your fancy. For how to play,{n}see the instructions at each table.{050101000000}{w}{p}{050101004501}{0701}Depending on how many coins you have,{n}we also offer lovely prizes. Prizes are{n}exchanged at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Well then, best of luck to you!{050101000000}{w}{p}
 48a186317f1c81e8	{050103004501}{0701}Invitations cannot be reissued,{n}so we're terribly sorry, but{n}you'll have to win another one.{w}{p}
@@ -4697,7 +4691,7 @@ d65c642ab3602b5e	{050102004501}{0701}Is there anything else?{050102000000}
 72ed68e6fd119ac6	{050102004501}{0701}Thank you very much.{n}Please come again.{050102000000}
 4982c1fbc01a63c6	{050102004501}{0701}I'm afraid you don't have enough coins.{n}I'm sorry, but we can't make the exchange.{050102000000}{w}{p}
 724ece6778ea1933	{050102004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050102000000}
-3f092964e266bf6e	{050102004501}{0701}That will be {0200}{0700} ryo.{n}Buy the coins?{050102000000}
+3f092964e266bf6e	{050102004501}{0701}That will be {02000700} ryo.{n}Buy the coins?{050102000000}
 7b9878107d7cc0f5	{050102004501}{0701}I'm afraid you don't have enough money.{n}I'm sorry, but we can't make the trade.{050102000000}{w}{p}
 064405c65df47376	{050100004501}{0701}Thank you kindly.{n}First, allow me to briefly explain{n}how the Shadow Oni Arena works.{050100000000}{w}{p}{050100004501}{0701}You pay an entry fee in coins{n}and battle the "{0301}Fighting Oni{03ff}".{n}There are 10 ranks of battle rules.{050100000000}{w}{p}{050100004501}{0701}The conditions vary by rule, but{n}win and you can challenge a higher rank;{n}lose and you drop to a lower one.{050100000000}{w}{p}{050100004501}{0701}A battle ends in these cases:{n}"{0301}End condition met{03ff}", "{0301}Party wiped out{03ff}",{n}"{0301}START pressed in battle, Quit chosen{03ff}".{050100000000}{w}{p}{050100004501}{0701}However, the end conditions{n}differ by battle rule, so please check{n}the explanation of each rule.{050100000000}{w}{p}{050100004501}{0701}Guests in your party can't fight.{n}If anyone is Near Death,{n}they can't take part in battle at all.{050100000000}{w}{p}{050100004501}{0701}Coins and prizes are at the counter{n}on the right; my colleague beside me{n}takes entries. Best of luck to you!{050100000000}{w}{p}
 1d397b5fb14ee24d	{050106004501}{0701}One of the prizes here's a book,{n}but it costs a whole lot of coins.{n}Makes me wonder what's in it.{050106000000}{w}{p}
@@ -4787,7 +4781,7 @@ e68a84b60be94de4	Photo Seller
 aed0ded48d5e9c0f	{050109004501}{0701}Whose stuff you sellin'?{050109000000}
 dad7cb4a001faa7b	{050109004501}{0701}Which one you sellin'?{050109000000}
 11d86152eb0511d1	{050109004501}{0701}Can't buy {0233} off ya.{050109000000}{w}{p}
-f5770f7c15a3a8c1	{050109004501}{0701}For {0233},{n}that's {0200}{0700} ryo. Deal?{050109000000}
+f5770f7c15a3a8c1	{050109004501}{0701}For {0233},{n}that's {02000700} ryo. Deal?{050109000000}
 eca7437607f649a3	{050109004501}{0701}Heh...{n}Anything else you're buyin'?{050109000000}
 bf8f642aea575f59	{050109004501}{0701}Heh...{n}Anything else you're sellin'?{050109000000}
 73d08545b36f3d6b	{050109004501}{0701}Heh...{n}Knew it, you're a man after all, pal.{n}Come back when you want more.{050109000000}
@@ -4802,7 +4796,7 @@ bc433c9061b8194d	{050100004501}{0701}Anything else I can do for you?{05010000000
 17f0d26c96f9c8e6	{050100004501}{0701}Thank you sooo much!{n}Please come again!{n}We'll be waiting!{050100000000}
 49032234cfc17f6b	{050100004501}{0701}Looks like you're short on coins.{n}Sorry, but we can't make the exchange.{050100000000}{w}{p}
 236c240ae3776962	{050100004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050100000000}
-679e7bcc2de97595	{050100004501}{0701}That'll be {0200}{0700} ryo.{n}Buy the coins?{050100000000}
+679e7bcc2de97595	{050100004501}{0701}That'll be {02000700} ryo.{n}Buy the coins?{050100000000}
 0c7f09a2a512a78e	{050100004601}{0701}Welcome!{n}Strike it rich, turn it all around,{n}at the game hall, palace of temptation!{050100000000}{w}{p}{050100004601}{0701}Now then, won't you{n}work off all that pent-up frustration{n}here at the game hall?{050101000000}
 efcc24f2cb83db0a	{050101004601}{0701}Thank you very much!{n}First, please buy some coins{n}at the counter on your left.{050101000000}{w}{p}{050101004501}{0701}Coins are good at every one of our halls!{n}With them you can play{n}the tables here in the game hall.{050101000000}{w}{p}{050101004501}{0701}There are two kinds of tables:{n}"{0301}Smart Ball{03ff}" and{n}"{0301}Shooting Gallery{03ff}"!{050101000000}{w}{p}{050101004501}{0701}Play whichever table{n}you like best. For how to play,{n}see the instructions on each table.{050101000000}{w}{p}{050101004501}{0701}Depending on how many coins you have,{n}we also have lovely prizes for you!{n}Swap them at the counter on the left, too!{050101000000}{w}{p}{050101004601}{0701}Well then, good luck!{050101000000}{w}{p}
 cd53c8751674e453	{050101004701}{0701}Oh, that's too bad.{n}{050101004601}Please come again!{n}We'll be waiting for you!{050101000000}{w}{p}
@@ -4830,7 +4824,7 @@ b0d8f19041440286	{050101004701}{0701}I'm afraid you have no room to carry it.{n}
 24eb3506f3dccb55	{050101004601}{0701}Thank you very much.{n}Please come again.{050101000000}
 96c06acddfb324d4	{050101004701}{0701}I'm afraid you haven't enough coins.{n}I'm sorry, but we can't make the exchange.{050101000000}{w}{p}
 dc6e9db4ce81964f	{050101004501}{0701}Coins are 10 ryo apiece.{n}How many would you like?{050101000000}
-9d30a005061cc16e	{050101004501}{0701}That will be {0200}{0700} ryo.{n}Buy the coins?{050101000000}
+9d30a005061cc16e	{050101004501}{0701}That will be {02000700} ryo.{n}Buy the coins?{050101000000}
 4d86d13dedeac993	{050101004701}{0701}I'm afraid you haven't enough money.{n}I'm sorry, but we can't make the trade.{050101000000}{w}{p}
 14a76e24afcee26c	{050100004601}{0701}Welcome, welcome!{n}A white-hot, thrilling spectacle!!{n}Welcome to the Shadow Oni Arena!{050100000000}{w}{p}{050100004601}{0701}Is this your first visit with us?{050100000000}
 2c46c68856066f5e	{050100004601}{0701}Thank you kindly.{n}First, allow me to briefly explain{n}how the Shadow Oni Arena works.{050100000000}{w}{p}{050100004501}{0701}You pay an entry fee in coins{n}and battle the "{0301}Fighting Oni{03ff}".{n}There are 10 ranks of battle rules.{050100000000}{w}{p}{050100004501}{0701}The conditions vary by rule, but{n}win and you can challenge a higher rank;{n}lose and you drop to a lower one.{050100000000}{w}{p}{050100004501}{0701}A battle ends in these cases:{n}"{0301}End condition met{03ff}", "{0301}Party wiped out{03ff}",{n}"{0301}START pressed in battle, Quit chosen{03ff}".{050100000000}{w}{p}{050100004501}{0701}However, the end conditions{n}differ by battle rule, so please check{n}the explanation of each rule.{050100000000}{w}{p}{050100004501}{0701}Guests in your party can't fight.{n}If anyone is Near Death,{n}they can't take part in battle at all.{050100000000}{w}{p}{050100004501}{0701}Coins and prizes are at the counter{n}on the right; my colleague takes entries.{n}{050100004601}Well then, best of luck to you!{050100000000}{w}{p}
@@ -6366,11 +6360,11 @@ cfd6d5c9f504581e	{050101004501}{0701}What could the Daimon Cult{n}be scheming, I
 abfe7f786381dcbf	{050104004501}{0701}Fire Heroes,{n}please stop Masakado's revival.{n}I beg of you.{050104000000}{w}{p}{050104004501}{0701}The peace of Jipang{n}rests on the three of you.{050104000000}{w}{p}
 79020a6be31e3b4f	{050117004501}{0701}Daimon Cult men suddenly showed up,{n}sealed away the sacred beast White Catfish,{n}and destroyed the keystone.{050117000000}{w}{p}{050117004501}{0701}The keystone is beyond help,{n}but I would at least save the White Catfish.{n}Alas, my own power isn't enough.{050117000000}{w}{p}{050117004501}{0701}A Fire Hero might be able to break the seal.{n}They say the voice of a Fire Hero{n}has the power to drive off evil...{050117000000}{w}{p}
 7e27c786c8267578	{050114004501}{0701}To head back from Katori Shrine,{n}take the sailboat.{n}It runs to Tsuchiura.{050114000000}{w}{p}{050114004501}{0701}The fare is 10 ryo a head.{n}Will you be coming aboard?{050114000000}
-ec75a907748c68f2	{050114004501}{0701}The fare for a party of {0200}{n}is {0201}{0200} ryo!{050114000000}{w}{p}
-5abe243814a1e809	{08500d00}{0701}Jiraiya{n}paid {0201}{0200} ryo!{w}{p}
+ec75a907748c68f2	{050114004501}{0701}The fare for a party of {02000100} is {02010200} ryo!{050114000000}{w}{p}
+5abe243814a1e809	{08500d00}{0701}Jiraiya{n}paid {02010200} ryo!{w}{p}
 39db8467dc2d3a38	{050114004501}{0701}All right,{n}we're setting sail for Tsuchiura.{n}Hurry aboard, please.{050114000000}{w}{p}
 7232cc214804f0e4	{050114004501}{0701}To head back from Katori Shrine,{n}take the sailboat. It runs{n}to Tsuchiura and Itako Village.{050114000000}{w}{p}{050114004501}{0701}The fare is 10 ryo a head.{n}Will you be coming aboard?{050114000000}
-5eefbe2615ec55d8	{050114004501}{0701}Itako Village, is it?{n}The fare for a party of {0200}{n}is {0201}{0200} ryo!{050114000000}{w}{p}
+5eefbe2615ec55d8	{050114004501}{0701}Itako Village, is it?{n}The fare for a party of {02000100} is {02010200} ryo!{050114000000}{w}{p}
 92e1f907e8f89a8c	{050114004501}{0701}All right,{n}we're setting sail for Itako Village.{n}Hurry aboard, please.{050114000000}{w}{p}
 9cd72344cbe4c8f4	{050114004501}{0701}Is that so...{n}But without the sailboat,{n}you can't get back to town.{050114000000}{w}{p}
 3473461195fc95ea	{050114004501}{0701}Oh?{n}Looks like you're short on money.{050114000000}{w}{p}{050114004501}{0701}Spent it all on your shrine visit?{n}Well, it can't be helped.{n}I'll take you to Tsuchiura for free.{050114000000}{w}{p}
