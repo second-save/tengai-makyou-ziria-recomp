@@ -977,3 +977,16 @@ PPC_FUNC(sub_822BEC48) {
     PPC_STORE_U32(first + k * 52 + 4, y);  // cells past the game's run too
   }
 }
+
+// Clears a block of cells of window r3 from (r4 column, r5 row), r6 wide,
+// r7 high (a tutorial page before the next). English used up to twice the
+// cells of the Japanese, so clear twice as wide, to the row's end at most.
+PPC_FUNC_IMPL(__imp__sub_822BE518);
+PPC_FUNC(sub_822BE518) {
+  const int cols = PPC_LOAD_U32(ctx.r3.u32 + 276);
+  const int room = cols - ctx.r4.s32;
+  if (ctx.r6.s32 > 0 && room > ctx.r6.s32) {
+    ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
+  }
+  __imp__sub_822BE518(ctx, base);
+}

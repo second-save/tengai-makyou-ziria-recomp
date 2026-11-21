@@ -14,3 +14,11 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [ ] Status screen equipment names go through a path without proportional spacing (grid-spaced, wrap into the next row past ~10 glyphs): likely placed glyph by glyph (sub_822BE6C8?); labels now Wpn/Hd/Bdy/Ft/Acc.
 - [ ] Some windows are allocated by other routines (settings 10x4, item list 16x30): not widened.
 - [ ] Images: command list, tab headers, 所持金/経過時間, badges, name plates.
+
+## Battle (2026-11-21, tools/to_battle.sh)
+- [x] Battle messages, command help, enemy names, Attack label: English.
+- [x] Tutorial pages: {0210} Y icon line, larger centred titles, previous page leftovers (clear routine widened).
+- [ ] Tutorial titles longer than the game's 25-cell run: the tail ("ders]") sits higher; y copy didn't hold (set elsewhere per frame).
+- [ ] Images: command ring (戦闘/攻撃...), formation name (無形の陣), 自動, results screen header and stat badges.
+- [ ] Shops: warp into buildings spawns outside the walls (spawn comes from the door trigger); shop UI not checked.
+- [ ] Dialogue name plates cap at 9 glyphs (136 English names longer).
