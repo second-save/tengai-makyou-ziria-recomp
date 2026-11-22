@@ -18,3 +18,4 @@
 |---|---|---|---|
 | Packed menu fields (a field ends where the next starts: scroll name before its cost, tactics table) | short forms there / full names, cut off until more engine work | **short forms allowed in packed fields** | a doubled cell map broke glyphs placed by helpers (NOTES.md); names elsewhere stay full |
 | Staff credits | romanize / keep Japanese | **romanize** (given name first) | English readers |
+| HP/skill badges (体 技) | St / Sk | **HP / TP** (user, 2026-11-22) | consistent with the other games in the series |

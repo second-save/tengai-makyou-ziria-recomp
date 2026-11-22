@@ -31,8 +31,8 @@
 526	121	560	155	badge	段	Lv
 562	121	596	155	badge	徳	Vi
 598	121	632	155	badge	錬	Tr
-634	121	668	155	badge	体	St
-670	121	704	155	badge	技	Sk
+634	121	668	155	badge	体	HP
+670	121	704	155	badge	技	TP
 706	121	740	155	badge	拾	It
 746	121	816	155	word	選択	Select
 828	121	895	155	word	決定	OK

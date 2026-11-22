@@ -782,9 +782,15 @@ constexpr int kMaxGlyphs = 600;
 
 int WideCols(int cols, int rows) {
   if (cols == kDialogueCols && rows == kDialogueRows) return kWideCols;
-  // Tiny grids (a 3-cell name box) need more than twice: Jiraiya is 7.
-  const int wide = std::min(std::max(cols * 2, cols + 6), kWideCols);
-  return rows > 0 && wide * rows <= kMaxGlyphs ? std::max(wide, cols) : cols;
+  // English has up to ~3x the characters of the Japanese (windows sized by
+  // pixel width, sub_822BF430, are narrower than their letter count); tiny
+  // grids (a 3-cell name box) need more still: Jiraiya is 7.
+  if (rows <= 0) return cols;
+  for (int k : {3, 2}) {
+    const int wide = std::min(std::max(cols * k, cols + 6), kWideCols);
+    if (wide * rows <= kMaxGlyphs) return std::max(wide, cols);
+  }
+  return cols;
 }
 
 PPC_FUNC_IMPL(__imp__sub_822BE4A8);
@@ -1164,4 +1170,36 @@ PPC_FUNC(sub_822BE040) {
     }
   }
   __imp__sub_822BE040(ctx, base);
+}
+
+// Measures a message (r3) for a window: r4 <- columns (longest line in
+// characters), r5 <- rows. Windows are sized from it (the loading box, some
+// confirmations), and English has ~3x the characters of the Japanese in
+// narrow letters: give the columns its proportional width instead.
+PPC_FUNC_IMPL(__imp__sub_822BF430);
+PPC_FUNC(sub_822BF430) {
+  XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+  uint32_t text = Translate(x, ctx.r3.u32, false);
+  if (!text) text = ctx.r3.u32;
+  const uint32_t cols_out = ctx.r4.u32;
+  __imp__sub_822BF430(ctx, base);
+  const uint8_t* p = base + text;
+  if (!cols_out || !IsEnglish(p)) return;
+  float pen = 0, widest = 0;
+  uint16_t code;
+  for (int i = 0; i < 4096 && *p; i++) {
+    const int t = NextToken(p, &code);
+    if (t < 0) break;
+    if (t == 0) {
+      if (code == 0x0100 || code == 0x0102) pen = 0;
+      else if (code >> 8 == 0x04) pen += kCell;  // button icon
+      continue;
+    }
+    float xx, advance;
+    Spacing(code, pen, &xx, &advance);
+    pen += advance;
+    widest = std::max(widest, pen);
+  }
+  const int cols = int(widest / kCell) + 1;
+  if (cols < int(PPC_LOAD_U32(cols_out))) PPC_STORE_U32(cols_out, cols);
 }

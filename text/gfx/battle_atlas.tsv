@@ -104,8 +104,8 @@
 1440	357	1496	413	badge	攻	At
 1517	327	1573	383	badge	必	Sp
 1564	275	1620	331	badge	退	Rn
-1075	340	1125	390	badge	体	St
-1815	340	1865	390	badge	技	Sk
+1075	340	1125	390	badge	体	HP
+1815	340	1865	390	badge	技	TP
 # tactics labels and skill tier marks
 1344	572	1401	652	vword	必殺	Special
 1405	572	1463	652	vword	修理	Heal
