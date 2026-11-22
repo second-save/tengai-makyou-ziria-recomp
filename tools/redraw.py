@@ -11,19 +11,27 @@ the Japanese it replaces:
           disc colour and the letters drawn in the glyph colour
   light   light or coloured letters with a dark outline
   vword   vertical label: the English drawn rotated, reading top to bottom
-Font: FONT below (a system serif for now; see docs/fonts.md).
+Font: EB Garamond (tools/fonts, OFL; docs/fonts.md).
 """
+import os
 import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FONT = '/System/Library/Fonts/Supplemental/Baskerville.ttc'
-FONT_BOLD_INDEX = 1  # Baskerville Bold in the collection
+# EB Garamond, SIL OFL 1.1 (tools/fonts/OFL-EBGaramond.txt): a variable font,
+# weight 500 for labels, 700 for titles and badges.
+FONT = os.path.join(os.path.dirname(__file__), 'fonts', 'EBGaramond-wght.ttf')
+_cache = {}
 
 
 def font(size, bold):
-    return ImageFont.truetype(FONT, size, index=FONT_BOLD_INDEX if bold else 0)
+    key = (size, bold)
+    if key not in _cache:
+        f = ImageFont.truetype(FONT, size)
+        f.set_variation_by_axes([700 if bold else 500])
+        _cache[key] = f
+    return _cache[key]
 
 
 def fit(text, w, h, bold, max_size):
