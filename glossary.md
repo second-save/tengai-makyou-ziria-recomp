@@ -293,8 +293,8 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 預り所 | storehouse / Storehouse | | name plate "Storehouse" | |
 | 極楽浄土 | the Pure Land | | | |
 | ご老公様 / ご老公 | His Lordship | | Lord Mito | |
-| 体力 | stamina | | | |
-| 技力 | skill power | | | |
+| 体力 | HP | | user ruling 2026-11-22: HP/TP as in the series | stamina |
+| 技力 | TP | | | skill power |
 | 瀕死 | Near Death | | status | |
 
 - Hoteimaru (missionary, katakana English): playful broken English, "Mister Jiraiya", words like "yes~"; keep it readable.

@@ -49,6 +49,6 @@ Same rules as above, except:
 - Strings like `決定{n}キャンセル{n}...` are menu lists: one item a line, same order, short (Title Case for commands: "OK", "Cancel", "Auto Battle").
 - Full-width spaces used to align columns: use plain spaces or nothing; don't try to align.
 - Variables: {0209} {0208} are numbers, {0210}-{0212} character names, {0230}-{0233} item names: write "{0210} learned {0230}!" style English around them.
-- Stats (glossary wins): 体力 stamina, 技力 skill power, 攻撃力 Attack, 防御力 Defense, 素早さ Speed, 知力 Wisdom, 徳 Virtue, 段 Level, 両 ryo, 霊力 spirit power. Status words as plain English (Poison, Sleep, Confusion...).
+- Stats (glossary wins): 体力 HP, 技力 TP, 攻撃力 Attack, 防御力 Defense, 素早さ Speed, 知力 Wisdom, 徳 Virtue, 段 Level, 両 ryo, 霊力 spirit power. Status words as plain English (Poison, Sleep, Confusion...).
 - Staff credits: romanize names, given name first ("下田 正人" -> "Masato Shimoda"); company and role titles in English.
 - Developer-looking labels (motion names with (玉座), file names) still get a plain translation; keep them short.

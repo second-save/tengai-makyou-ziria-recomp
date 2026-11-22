@@ -92,7 +92,7 @@ af9de623f993eae0	{05010a004501}{0701}Yes, this is quite in order...{n}The Crimso
 55fb01d0796647e8	{050100004501}{0701}Welcome!{n}This is the Tsuchiura inn.{050100000000}{w}{p}{050100004501}{0701}A night's stay is 30 ryo.{n}Saving alone is free of charge.{n}Will you be staying?{050100000000}
 73a1d48b4c9e6823	{050100004501}{0701}Don't push yourself too hard.{n}And I do recommend{n}that you save often.{050100000000}
 14d592faf72257fa	{050100004501}{0701}Thank you for staying with us.{n}We look forward to your next visit.{050100000000}
-69508d4fccb27ff0	{050101004501}{0701}At an inn, you can restore{n}your stamina and skill power,{n}and save a record of your battles too.{050101000000}{w}{p}{050101004501}{0701}"{0301}Poison{03ff}" and "{0301}Acid{03ff}" get cured too.{n}A companion who's "{0301}Near Death{03ff}" recovers{n}with a single night at the inn!{050101000000}{w}{p}{050101004501}{0701}When you stop playing,{n}save at an inn first!{050101000000}{w}{p}
+69508d4fccb27ff0	{050101004501}{0701}At an inn, you can restore{n}your HP and TP,{n}and save a record of your battles too.{050101000000}{w}{p}{050101004501}{0701}"{0301}Poison{03ff}" and "{0301}Acid{03ff}" get cured too.{n}A companion who's "{0301}Near Death{03ff}" recovers{n}with a single night at the inn!{050101000000}{w}{p}{050101004501}{0701}When you stop playing,{n}save at an inn first!{050101000000}{w}{p}
 c8aa33e04a1735a8	{050102004501}{0701}An inn is a crossroads{n}where travelers meet,{n}so all sorts of news ends up here.{050102000000}{w}{p}{050102004501}{0701}Why not talk to the guests upstairs?{n}You might hear something lovely.{050102000000}{w}{p}
 b61a14c7763efcf7	{050102004501}{0701}An inn is a crossroads{n}where travelers meet,{n}so all sorts of news ends up here.{050102000000}{w}{p}{050102004501}{0701}But we've got no guests, you know.{n}Not a single one...{n}This is all the Daimon Cult's fault!!{050102000000}{w}{p}
 3a2ff646ff3b8d1a	{050100004501}{0701}Lord Mito over in Mito's lookin'{n}for somebody to teach{n}the Daimon Cult a lesson.{050100000000}{w}{p}{050100004501}{0701}Word is, the reward's a fat one.{n}But why would Lord Mito wanna{n}go after the Daimon Cult, huh?{050100000000}{w}{p}
@@ -109,7 +109,7 @@ e2c37f94410915b4	{050103004501}{0701}At Kashima Shrine dwells the White Deer,{n}
 9e3fce3bb43e4bd4	{050101004501}{0701}Everybody's sayin' Masakado's{n}gonna come back to life.{n}Is it true...?{050101000000}{w}{p}{050101004501}{0701}Is Jipang gonna be destroyed?{n}Oh, where am I supposed to run?!{050101000000}{w}{p}
 d8c9ef55eab71190	Item Dealer
 147e68b535371639	Customer
-f4067602a7324da6	{050100004501}{0701}Welcome!{n}This is the item shop.{050100000000}{0701}{w}{p}{050100004501}{0701}For restoring stamina and skill, it's us.{n}How about it? Care to buy something?{050100000000}
+f4067602a7324da6	{050100004501}{0701}Welcome!{n}This is the item shop.{050100000000}{0701}{w}{p}{050100004501}{0701}For restoring HP and TP, it's us.{n}How about it? Care to buy something?{050100000000}
 3c629d88fa4c7be5	{050100004501}{0701}I see...{n}Well then,{n}we look forward to your next visit.{050100000000}
 6aaeb07aed30c79a	{050100004501}{0701}Thank you kindly!{n}Come again anytime.{050100000000}
 dd1a560c277047f1	{050101004501}{0701}Keep your items properly stocked, now.{n}In the end, what saves you{n}is your items, you know.{050101000000}{w}{p}
@@ -448,7 +448,7 @@ b44bc532322a5a08	{05010d004501}{0701}Here it is! The jeweler everyone loves!{n}E
 d0ac2d439573e3f0	{0701}I see...{n}Then we look forward{n}to seeing you again.
 be96ac3507ef749f	{0701}How was your stay?{n}You can tell the difference, can't you?{n}We look forward to seeing you again.
 832ee237bf4c9607	{050101004601}{0701}Our rooms are mighty nice, you know.{n}They face the main avenue, so{n}you get a view of the Shogun's procession!{050101000000}{w}{p}
-b2270155d2c3f8f8	{050102004501}{0701}You probably know this by now, but{n}I'd recommend restoring your stamina{n}and saving your game often.{050102000000}{w}{p}
+b2270155d2c3f8f8	{050102004501}{0701}You probably know this by now, but{n}I'd recommend restoring your HP{n}and saving your game often.{050102000000}{w}{p}
 e2f71392bc86fb86	Peddler
 a74469d3066afcf9	Monk
 178ee86be334752d	Miner
@@ -939,7 +939,7 @@ b5e31355fccfc45d	{050105004601}{0701}You came out of that fire alive?{n}You're a
 6f87a045c272d6d3	{050100004501}{0701}Oh, Jiraiya!{n}Don't be shy, stay the night, my boy.{050100000000}{w}{p}{050100004501}{0701}It's 5 ryo a night.{n}Saving alone is free of charge.{n}Will you be staying?{050100000000}
 1c7d195ca8312edc	{050100004501}{0701}Don't overdo it, Jiraiya!{n}And mark my words,{n}you'd best save often!{050100000000}
 94bf1b0c3fa3b3f0	{050100004501}{0701}Take care on your way,{n}Jiraiya, my boy...{n}And remember to save often.{050100000000}
-2fc7a602e1c69f4f	{050101004501}{0701}Staying at an inn restores your{n}stamina and cures your ailments.{n}You can save at inns too, you know.{050101000000}{w}{p}{050101004501}{0701}Around here, my old granddad{n}stands in for an inn.{050101000000}{w}{p}{050101004501}{0701}And if Jiraiya ends up "{0301}Near Death{03ff}",{n}you'll be sent back to an inn{n}or somewhere that stands in for one.{050101000000}{w}{p}
+2fc7a602e1c69f4f	{050101004501}{0701}Staying at an inn restores your{n}HP and cures your ailments.{n}You can save at inns too, you know.{050101000000}{w}{p}{050101004501}{0701}Around here, my old granddad{n}stands in for an inn.{050101000000}{w}{p}{050101004501}{0701}And if Jiraiya ends up "{0301}Near Death{03ff}",{n}you'll be sent back to an inn{n}or somewhere that stands in for one.{050101000000}{w}{p}
 36784df67c36fc93	{050102004501}{0701}I heard from big sis Miyo{n}that the Toad Sage is missing?{050102000000}{w}{p}{050102004501}{0701}The Toad Sage isn't dead, right?!{n}He's a sage, so{n}he can't die, right, Jiraiya?{050102000000}{w}{p}
 ee7ec4b1f20af482	{050102004501}{0701}The Toad Sage is back on Mount Tsukuba!{n}He's a sage, so{n}he can't ever die!{050102000000}{w}{p}{050102004501}{0701}And you're his student, Jiraiya,{n}so you can't die either, right?!{n}You're the undying Fire Hero!{050102000000}{w}{p}
 e09dd4a6a90f8f02	Miyo
@@ -2599,7 +2599,7 @@ c82588a983f28e23	{0846}{08608600}{070c2d000500}In that case{070c19000100}, {070c
 1b5f674cd6d2b02e	{050100004501}{0701}Welcome!{n}This is the inn in Lord Mito's own town.{050100000000}{w}{p}{050100004501}{0701}One night is 30 ryo.{n}Will you be staying?{050100000000}
 2fb519063fb53f7c	{050100004501}{0701}Do take care{n}not to push yourself too hard.{050100000000}
 d624b7418e64fb5d	{050100004501}{0701}We look forward{n}to your next visit.{050100000000}
-5ea0575352d5fcda	{050101004501}{0701}Get your stamina back and save{n}your progress often, pal.{n}Once somethin' happens, it's too late!{050101000000}{w}{p}
+5ea0575352d5fcda	{050101004501}{0701}Get your HP back and save{n}your progress often, pal.{n}Once somethin' happens, it's too late!{050101000000}{w}{p}
 857fa9bc93205cbd	{050102004501}{0701}I wanna go to Banmo Province,{n}but without a "{0303}Mito Pass{03ff}"{n}I can't get through the Kuji Barrier!{050102000000}{w}{p}{050102004701}{0701}Somebody,{n}spare me a "{0303}Mito Pass{03ff}", please!{050102000000}{w}{p}
 d68e234615c8ed9b	Swordsman
 6d245c95f5d499c5	{050100004501}{0701}We came from Banmo Province{n}to pray at Kashima Shrine{n}and Katori Shrine...{050100000100}{w}{p}{050100004501}{0701}I heard something happened there.{n}Do you know what went on?{050100000100}{w}{p}
@@ -2877,7 +2877,7 @@ de705eb0a137e20b	{05010a004501}{0701}Too bad.{n}You don't see goods like this ev
 c46f2aec12f01559	{05010a004501}{0701}What's this?{n}No use buyin' it if you can't carry it.{n}Sort out your stuff and come back!{05010a000000}{w}{p}
 e53b17a5154ce966	{05010a004501}{0701}Alrighty,{n}that'll be 25000 ryo!{05010a000000}{w}{p}
 d8149bb9c1acfadf	{0701}Jiraiya paid{n}25000 ryo!{w}{p}
-f24acb1949df8a37	{05010a004501}{0701}A "{0303}Reishi{03ff}" cures{n}one ally's "{0301}Near Death{03ff}" and fully{n}restores stamina and skill! Here ya go.{05010a000000}{w}{p}
+f24acb1949df8a37	{05010a004501}{0701}A "{0303}Reishi{03ff}" cures{n}one ally's "{0301}Near Death{03ff}" and fully{n}restores HP and TP! Here ya go.{05010a000000}{w}{p}
 a83316d95761c81a	{0702}{0709}{0844}{08700100}Jiraiya obtained{n}a "{0303}Reishi{03ff}"!{0871}{0845}{w}{p}
 49dce523f8fc0e28	{0701}Alrighty,{n}that'll be 25000 ryo!{w}{p}
 00548cdac62aaaf6	{0702}{0709}{0844}{08700100}Tsunade obtained{n}a "{0303}Reishi{03ff}"!{0871}{0845}{w}{p}
@@ -3834,7 +3834,7 @@ fcc2b42bae963602	{0866540e0a001600fe01}{05050a001200}{070b4600}Me, I stay here{n
 011a4d4e88a2ad16	{0866570e0a001f003c00}{05050a000800}{070b8200}For all your crimes so far{n}{070c4b000500}against the Daimon Cult,{070c0f000100} {070c3c000800}you shall pay{05031e000800}{050328000800}{070c14000300}...{n}{07105500}{070c32000400}Suffer,{070c3c000100} {070c3c000400}suffer,{070c32000100} {05105f00f820}{070c54000700}and die!{w}{p}
 4b7971f294b1d67a	{0866580e0a0016003c00}{05050a001200}{070b1e00}Come forth,{n}{07103200}{070b6e00}Deikokuki of the Four Generals!!{w}{p}
 a1a7dddfe48d2a0c	{0866590e0a0016003c00}{05050a001200}{070b6e00}Suffer as you fight!!{n}{05105a007821}{07101900}{070b4600}Fire Clan!!{06305a00}{w}{p}
-2b720290bce198fa	{0702}{0709}{0844}{08502601}Jiraiya's party's stamina was halved!!{0845}{w}{p}
+2b720290bce198fa	{0702}{0709}{0844}{08502601}Jiraiya's party's HP was halved!!{0845}{w}{p}
 54c75770e30abaf9	{08665a0e0a0016003c00}{05050a001200}{070b1400}Go!{n}{07104100}{070b5a00}Deikokuki of the Four Generals!!{w}{p}
 76410c132a1c92e2	{08665b0e0a0016003c00}{05050a001200}{070b5000}Heh heh heh heh heh....{n}{07106e00}{070c1e000300}So you've come{070c3c000300}...{070c32000500}Fire Clan!{w}{p}
 35fed36d14eb5818	{08665c0e0a0016003c00}{05050a001200}{070c28000300}Yes,{070c3c000100} {070c3c000600}you{n}{07101e00}{070b6400}crawl back up time after time!{n}{07103c00}{070b8700}You stand and fight time after time!!{w}{p}
@@ -3904,7 +3904,7 @@ f48ceedd59ccf012	{0860870e}{0846}{05030a001f00}{070baf00}Kukukukuku{07100300}{07
 3e288a40a026dc38	{08608a0e}{0846}{050328001800}{070b1e00}That's right{050328000100}!{n}{07103200}{070b2d00}{050328001600}We're{050328001200}{n}{07102800}{070b8c00}{050328001f00}Jipang's strongest{050328000800}{07100f00}{070baf00}{050328001f00} Fire Heroes{070b6e00}, after al{050328000800}l!{w}{p}
 ad023f7f3b512e2f	{08608b0e}{0846}{050332001600}{070b5000}Don't think{070b0100} {070b5a00}everything will go{n}{05105b000c51}{070b4100}the way you planned{070b0100} {070b4100}it{050332001200}{07100300}{070c28000300}...{n}{050332001f00}{070b2800}Gen'omaru{050332000800}!{06305b00}{w}{p}
 b56cc27b8f2edcf1	{08608c0e}{0846}{05030a001f00}{070bb400}Kukukuku{07100300}{070c5a000300}...{n}{05010a004d01}{05030a000100}{070b8200}Your power is a lowly thing.{n}{07104600}{070bbe00}{05030a001200}Against this {070baf00}Gen'omaru's might, {070b7300}it's nothing{05030a000800}!{w}{p}{08608d0e}{0846}{05030a000300}{070b7d00}Fighting you{070b0500} {070b7d00}like this {070b6400}would be dull.{n}{07104600}{070b5f00}{05030a001200}I'll give you{070b0100} {070b5500}a handicap!{n}{07104100}{070b6e00}{05030a000800}First, I'll heal you!{w}{p}
-0f7354c220fdb970	{0702}{0709}{0844}{08502101}Gen'omaru restored the stamina,{n}skill power and status{n}of Jiraiya and the others!{0845}{w}{p}
+0f7354c220fdb970	{0702}{0709}{0844}{08502101}Gen'omaru restored the HP,{n}TP and status{n}of Jiraiya and the others!{0845}{w}{p}
 89f6a9057161f25f	{08608e0e}{0846}{05030a000800}{070b1e00}What's more!{n}{07103c00}{070b6e00}Your other selves, {070bc800}your summoned beasts -{n}{070b5f00}call them out, {070b7800}and then we fight!{w}{p}
 3e207ef041b8fd6d	{08608f0e}{0846}{05030a000300}{070b4600}Now, {070b3700}here I come!{n}{07101e00}{070b4b00}{05030a000800}Fire Heroes {070b3c00}all!!{w}{p}
 62d0800a5cca8fb7	{0860900e}{0846}{070baf00}Kukukukuku{07100300}{070c64000400}...{05030d000100}. {05105a00a86e}{070b6e00}With power as puny as yours,{n}{07102800}{070bf000}the mightiest of the Daimon Cult's Thirteen,{070b0100} {07100500}{070bc800}{n}Gen'omaru, {070bb900}cannot be beaten.{06305a00}{w}{p}{0860910e}{0846}{05030a000800}{05105b00806f}{070b8c00}Now,{n}{07103200}{070b0f00}first, I'll heal you,{n}{07101400}{070b6400}honored Fire Heroes.{06305b00}{w}{p}
@@ -5164,7 +5164,7 @@ a94c57d6cab849a0	{050100004501}{0701}Thank you kindly!{n}Come back any time.{050
 7f86bd4f211599a6	{050101004501}{0701}Word is{n}somebody snuck the plans{n}of Shirakawa Castle out.{050101000000}{w}{p}
 b0f661edb2fb122f	Old Man
 7ec451ca9b1993a2	{050100004501}{0701}Listen up, Master Jiraiya.{n}In battle,{n}every extra ally gives you the edge.{050100000000}{w}{p}{050100004501}{0701}Never hurts to call your summoned beasts.{n}The enemy's got more targets to hit,{n}and you get more attacks in.{050100000000}{w}{p}
-5e111958bdde260e	{050101004501}{0701}Watch out for the poison swamps!{n}Just settin' foot in one'll{n}sap your stamina!!{050101000000}{w}{p}
+5e111958bdde260e	{050101004501}{0701}Watch out for the poison swamps!{n}Just settin' foot in one'll{n}sap your HP!!{050101000000}{w}{p}
 e580443b32c21b4b	{050100004501}{0701}You're Master Jiraiya, right...?{n}Boss Kumogiri's been expectin' ya.{n}Stop by the inn.{050100000000}{w}{p}
 24124f9d11eabb44	{050100004501}{0701}Well, Master Jiraiya!{n}The boss ain't here.{050100000000}{w}{p}{050100004501}{0701}He went off sayin' he'd warn you{n}about a Daimon Cult trap.{n}Didn't you run into him?{050100000000}{w}{p}
 c776dc2a318bf8d2	{050100004601}{0701}Well, Master Jiraiya!{n}It's all thanks to you{n}we got the boss back safe...{050100000000}{w}{p}{050100004501}{0701}The boss went off{n}to Mount Tsukuba, sayin' he'd{n}guard the Toad Sage!{050100000000}{w}{p}
@@ -5232,7 +5232,7 @@ a11e9b8ed0ed260d	{050101004501}{0701}Meeeow...{n}Mew.{050101000000}{w}{p}
 b9ae496c2983071b	Old Fella
 2ef7719200ad4999	{050100004501}{0701}Up north on Mount Osore,{n}there are shrine maidens called itako{n}who can tell your future.{050100000000}{w}{p}{050100004501}{0701}Why not have one of 'em read{n}how your fight with the Daimon Cult'll end?{050100000000}{w}{p}
 fb01dff834b6d102	{050101004501}{0701}Even here in cold Mutsu,{n}spring comes someday, my boy...{n}You hang in there too, Master Jiraiya...{050101000000}{w}{p}
-ae74aeece654b22c	{050100004501}{0701}Some equipment shows its effect{n}when you use it in battle.{n}It don't need skill power, so use it well.{050100000000}{w}{p}
+ae74aeece654b22c	{050100004501}{0701}Some equipment shows its effect{n}when you use it in battle.{n}It don't need TP, so use it well.{050100000000}{w}{p}
 e7824966e2e044a5	{050101004501}{0701}Over west in the Three Mountains of Dewa,{n}mummies have come back to life{n}and are attacking people, I hear...{050101000000}{w}{p}
 64f440b258e849a9	{050101004501}{0701}Looks like{n}the mummy trouble has settled down.{n}What is the Daimon Cult up to, I wonder?{050101000000}{w}{p}
 c271124cc14bdebf	{050101004501}{0701}They say Edo's been sealed off!{n}Don't tell me they've got everything{n}ready to bring back Masakado...{050101000000}{w}{p}
@@ -5500,7 +5500,7 @@ dcf69a1b3885579c	{08605c08}{0846}{070b4b00}I've been{070b3c00} waiting for you.{
 40aae62261828256	{08605608}{0846}{070b3200}Ohhh{07100300}{070c23000300}...{070b7800} a child of fire{07100300}{070c19000300}...{n}{070b2d00}Galling! {07100f00}{070b5500}So galling!{n}{07100100}{070b2800}That I...!{w}{p}
 c6841ecc390119c5	{08605708}{0846}{070b7d00}That I, a sacred beast,{070b5a00} the White Monkey,{n}{07101400}{070ba000}by such{07100100}{070b5500} a fool monkey {0503ec030600}{07100500}{070b7800}should be sealed...{n}{07100a00}{070b4100}A blunder!! {07100a00}{070ba500}The blunder of a lifetime!!{w}{p}
 2e38c4210a0c05cf	{08605808}{0846}{07100a00}{070b3c00}Forgive me{07100300}{070c32000300}...{n}{070b4100}I lost my{070b6400} composure.{w}{p}{08605908}{0846}{070b5500}Now, {07101900}{070b4600}take it.{n}{07103200}{070b7300}My scroll of divine power,{070b5000} "{0303}Harmony{03ff}".{n}{07102d00}{070ba000}It's a{07100100}{070bbe00} healing scroll.{w}{p}
-669e5c88933bb46d	{08605e08}{0846}{070b9100}My{070bc800} scroll of divine power,{070b6400} "{0303}Harmony{03ff}",{n}{07102d00}{070b8700}is a scroll that restores stamina.{w}{p}{08605f08}{0846}{070b5f00}With this alone,{n}{07102300}{070b5a00}you can heal{070b4b00} one ally's stamina {070b3200}almost{07100100}{070b4600} fully.{n}{07103700}{070b8200}Now, {07101900}{070b8200}go, {07101400}{070bbe00}Fire Clan!!{w}{p}
+669e5c88933bb46d	{08605e08}{0846}{070b9100}My{070bc800} scroll of divine power,{070b6400} "{0303}Harmony{03ff}",{n}{07102d00}{070b8700}is a scroll that restores HP.{w}{p}{08605f08}{0846}{070b5f00}With this alone,{n}{07102300}{070b5a00}you can heal{070b4b00} one ally's HP {070b3200}almost{07100100}{070b4600} fully.{n}{07103700}{070b8200}Now, {07101900}{070b8200}go, {07101400}{070bbe00}Fire Clan!!{w}{p}
 3fadd8e834e0ffcc	{050100004601}{0701}I saw it!{n}The guy who made the White Monkey stone{n}was skipping along carrying a girl!{050100000000}{w}{p}{050100004501}{0701}He went toward Zao Hot Springs.{n}Looked like{n}something real good happened to him.{050100000000}{w}{p}
 e301eb21f1f74e18	{050100004601}{0701}I saw it!{n}The guy who made the White Monkey stone{n}became a fireball and flew up to the sky!{050100000000}{w}{p}{050100004501}{0701}Looked like{n}something real bad happened to him.{n}He was yelling, "I'll curse youuu!"{050100000000}{w}{p}
 b3605ecefc79398b	{050101004501}{0701}The sacred beast White Monkey is stone!{n}Our sublime White Monkey, beaten by Manto,{n}a fool most sublime... Unthinkable...{050101000000}{w}{p}{050101004501}{0701}Oh! Someone,{n}please save the White Monkey!{050101000000}{w}{p}
@@ -5544,8 +5544,8 @@ f1b6f3bd0865922d	{0701}Did you have a good rest?{n}Whenever you visit Fujimi Shr
 dddcdfdd7e9654a3	{0701}Why, it's the Fire Hero!{n}The Daimon Cult showdown is at hand.{n}We're counting on you, Master Jiraiya!{w}{p}{0701}You may rest here for 50 ryo.{n}What will you do?
 5db4ff20c9eea882	{0701}The Daimon Cult is desperate too, sir.{n}You really shouldn't{n}push yourself too hard.
 72491452c6c28710	{0701}Then{n}I'll pray for your fortune in battle.{n}Please bring peace back to Jipang!
-ca866d61120ab899	{050101004501}{0701}It's best to recover your stamina{n}and save your record often.{n}Once something happens, it's too late!{050101000000}{w}{p}
-8e3ae53825dac712	{050101004501}{0701}What's happening in Edo, I wonder?{n}What is the Daimon Cult up to?{n}What's going to become of Jipang?{050101000000}{w}{p}{050101004501}{0701}Anyway, you'd best recover your stamina{n}and save your record properly.{n}Once something happens, it's too late.{050101000000}{w}{p}
+ca866d61120ab899	{050101004501}{0701}It's best to recover your HP{n}and save your record often.{n}Once something happens, it's too late!{050101000000}{w}{p}
+8e3ae53825dac712	{050101004501}{0701}What's happening in Edo, I wonder?{n}What is the Daimon Cult up to?{n}What's going to become of Jipang?{050101000000}{w}{p}{050101004501}{0701}Anyway, you'd best recover your HP{n}and save your record properly.{n}Once something happens, it's too late.{050101000000}{w}{p}
 64731ad77a9c3749	{050100004501}{0701}Honestly, the Shogun in Edo went and{n}let the Daimon Cult spread its teachings,{n}and now Musashi's in total chaos!{050100000000}{w}{p}{050100004601}{0701}Edo backs the Daimon Cult,{n}the other four towns won't have it.{n}War could break out any minute, I tell ya.{050100000000}{w}{p}
 aab4c8219282de19	{050101004501}{0701}Musashi's castle gates are all shut,{n}so even to get west to Usui Pass{n}I've got to go around by Edo.{050101000100}{w}{p}{050101004501}{0701}If I could just get through Maebashi,{n}it'd be a straight shot. Sigh...{050101000100}{w}{p}
 ca83f8c9363cdddb	{050102004701}{0701}I want to go home to Maebashi,{n}but the castle gates are shut,{n}so I can't. How did it come to this...{050102000000}{w}{p}
@@ -5967,7 +5967,7 @@ c042a621367d390a	{050102004501}{0701}To escape the Daimon Cult's man-hunts,{n}I 
 90e3c73d04475434	{050103004601}{0701}Oh,{n}I'll never leave his side.{n}I'll follow him all my life, you know.{050103000000}{w}{p}
 10dc7c71e096b84f	The water is warm.{n}It seems to be a hot spring...{w}{p}Drink some?
 8467b821f91b8ed2	Jiraiya and company{n}drank the hot spring water!{w}{p}
-88bcf0093231e45a	Jiraiya and company's stamina,{n}skill power and status{n}were fully restored!{w}{p}
+88bcf0093231e45a	Jiraiya and company's HP,{n}TP and status{n}were fully restored!{w}{p}
 df6a5b56345ea69b	{0701}Hey there, welcome, welcome!{n}What can I do for ya, eh?
 9e6878650f9b2e79	{0701}That so?{n}Well then, come again, now.
 58031622d41e52e6	{0701}Thank ya kindly!
@@ -6347,7 +6347,7 @@ aea989a24d02e69e	{08605500}{0846}{070b3200}The Daimon Cult{n}{07100f00}{070b6900
 0377b2133a7bb4ff	{08604400}{0846}{070b6400}Kyeeeeeen!!{n}{07104100}{070b6400}Ah, {07101e00}{070b5000}you have saved me.{n}{07102d00}{070b3200}Thank you{07100300}{070c2d000300}...{w}{p}
 2a0e4e84f9ca78cd	{08604500}{0846}{070b6400}Ah, {07100100}you are{07100300}{070c41000300}...{n}{070b6900}Those eyes, as clear as the blue sky...{n}{07102d00}{070b4600}You are of the Fire Clan.{w}{p}
 aa81c0a1329dfc31	{08604600}{0846}{070b5000}Ah, {07103c00}{070b8200}so once more the time has come{n}{070b5000}when the Fire Clan {07100500}{070b5a00}must fight.{w}{p}{08604700}{0846}{070b6400}I am{070b0100} {07100f00}{070b7300}the White Deer,{n}{07104b00}{070b2b00}one of the sacred beasts who guard Jipang.{w}{p}{08604800}{0846}{070b2800}Now,{n}{07102d00}{070b9600}the scroll that holds my divine power{n}{070b0c00}I give to you, {07101e00}{070b1400}child of the Fire Clan.{w}{p}
-3adc5977a9fdd376	{08604d00}{0846}{070b7800}My divine power{07100f00}{070b5000} "{0303}Young Grass{03ff}"{n}{07102300}{070b9100}heals one ally's stamina {07100100}{070ba000}just a little.{n}{07106400}{070bb900}Help your companions {07100a00}{070ba000}as you fight{07100300}{070c23000300}...{w}{p}
+3adc5977a9fdd376	{08604d00}{0846}{070b7800}My divine power{07100f00}{070b5000} "{0303}Young Grass{03ff}"{n}{07102300}{070b9100}heals one ally's HP {07100100}{070ba000}just a little.{n}{07106400}{070bb900}Help your companions {07100a00}{070ba000}as you fight{07100300}{070c23000300}...{w}{p}
 afd4a0c42e8bea6a	Groundskeeper
 05eba77e1b93716b	{050100004501}{0701}Kashima Shrine is the twin of Katori Shrine.{n}The two keystones, one at each shrine,{n}keep sealed something lurking in Tsukuba.{050100000000}{w}{p}{050100004501}{0701}One story even says{n}they seal away Masakado, who once{n}tried to destroy Jipang.{050100000000}{w}{p}
 c045e8c58eb9088a	{050101004501}{0701}I saw it!{n}A man in a mask pulled out the keystone!{050101000000}{w}{p}{050101004501}{0701}And a man dressed like a centipede{n}turned the sacred beast, the White Deer,{n}to stone!{050101000000}{w}{p}
@@ -6756,7 +6756,7 @@ c68a3e7f020504a8	{0860e90d}{0846}{070b2d00}Ponpo{070b4100}korin!{n}{07102800}{07
 3177e1f14656fa90	{0860e50d}{0846}{070b2d00}Ponpo{070b4100}korin!{n}{07103200}{070b5000}I'm {070b8c00}the sacred beast,{07100100}{070bb400} White Tanuki!{w}{p}
 b8aff9a57e46db16	{0860e60d}{0846}{070b5a00}So you're {070b6e00}the Fire Hero, {07100100}{070b8c00}Jiraiya!{n}{07103700}{070b2d00}You were so {070b4100}slow, see,{n}{07100f00}{070b8200}the Daimon Cult {070b6e00}turned me to stone!{w}{p}
 7c55816b18051c0d	{0860e70d}{0846}{070b4b00}First off, {07100100}{070b6e00}here's a scroll for ya.{n}{07101400}{070b5500}It's got my divine power{070b0100} {070b4600}inside:{n}{070b6400}the scroll{07101400}{070b6400} "{0303}Mistletoe{03ff}"! {07100f00}{070b4100}Take it!{w}{p}
-491c3495a6565d44	{0860eb0d}{0846}{070b8700}My divine power, {07100500}{070bc800}the scroll {070b8200}"{0303}Mistletoe{03ff}",{n}{07101e00}{070b9b00}from one enemy{070b0100} {07100100}{070b7300}steals skill power{n}{07101400}{070b7300}and turns it into {070b5a00}your own skill power!{w}{p}{0860ec0d}{0846}{070b5a00}The enemy can't use magic anymore,{n}{07100f00}{070b4100}and you {070b6e00}get to use your skills!{n}{07100a00}{070b6400}One bite, {07100100}{070b5a00}twice the yum{070bc800}: what a divine power!{w}{p}{0860ed0d}{0846}{070b7800}With my divine power scroll{07100a00}{070b6e00} "{0303}Mistletoe{03ff}",{n}{07101e00}{070b7800}from the Daimon Cult {070b9600}steal their skill power{n}{07100500}{070b5a00}and send 'em {070b8c00}into a tizzy!{w}{p}
+491c3495a6565d44	{0860eb0d}{0846}{070b8700}My divine power, {07100500}{070bc800}the scroll {070b8200}"{0303}Mistletoe{03ff}",{n}{07101e00}{070b9b00}from one enemy{070b0100} {07100100}{070b7300}steals TP{n}{07101400}{070b7300}and turns it into {070b5a00}your own TP!{w}{p}{0860ec0d}{0846}{070b5a00}The enemy can't use magic anymore,{n}{07100f00}{070b4100}and you {070b6e00}get to use your skills!{n}{07100a00}{070b6400}One bite, {07100100}{070b5a00}twice the yum{070bc800}: what a divine power!{w}{p}{0860ed0d}{0846}{070b7800}With my divine power scroll{07100a00}{070b6e00} "{0303}Mistletoe{03ff}",{n}{07101e00}{070b7800}from the Daimon Cult {070b9600}steal their TP{n}{07100500}{070b5a00}and send 'em {070b8c00}into a tizzy!{w}{p}
 92ec574f645df92b	White Otter
 65b5ae7f32c7814f	{08606403}{0846}{070b2d00}Dagnabbit!{n}{07101900}{070b5000}Musashi these days {070b7800}is in the thick of war!{n}{07100a00}{070b4b00}What a mess, Fire Clan!{w}{p}{08606503}{0846}{070b6400}Maebashi Castle, {07100a00}{070b5f00}Oshi Castle, {07100100}{070b5f00}Kawagoe Castle,{n}{07100100}{070b7800}Iwatsuki Castle: those four{07100f00}{070b5f00} and Edo{n}{07100500}{070b2d00}squarin' off over the Daimon Cult!{w}{p}{08606603}{0846}{070b1e00}That rat of a Shogun {070b2d00}let the Daimon Cult{n}{070b4600}spread its teachin's, see,{n}{07101e00}{070b7d00}so the four castles {07100500}{070b8c00}slammed their gates{070b4b00} shut!{w}{p}{08606703}{0846}{070b6e00}Even without that, {070b6400}with all its castle walls,{n}{070b5000}tangled-up{07100500}{070b5a00} Musashi {07100500}{070b3200}has come to this!{n}{07101e00}{070b7800}What a mess, {070b8200}I tell ya!{w}{p}
 07a0eb3027153da9	{08606803}{0846}{070b2d00}Dagnabbit!{n}{07101400}{070b4100}Back in the day, {07100f00}{070b5a00}this Musashi{070b9b00} was nothin'{070b5a00} but{n}{07100100}{070b4100}open fields, I tell ya!{w}{p}{08606903}{0846}{070b5f00}When the Bando and Yamato lot {070b5000}fought,{n}{07100a00}{070b7800}they built castle gates,{n}{07100100}{070b2800}and it all went haywire after that{07100300}{070c28000300}...{w}{p}{08606a03}{0846}{070b4600}My shrine, too,{n}{07100500}{070b7300}is all {07100500}{070b7800}boxed in by{070b4600} castle walls,{n}{07101e00}{070b4100}sad as can be{070c07000300}...{070b2300} I tell ya.{w}{p}
@@ -6764,7 +6764,7 @@ eeb96105d349d48e	{08606003}{0846}{070b2300}Dagnabbit!{n}{07100500}{070b5a00}So f
 4bfc94d0379b30bd	{08605e03}{0846}{070b2d00}Dagnabbit!{n}{07100a00}{070ba500}Your scroll bag's {070b5000}full up, ain't it?! {07100100}{070b6400}Hah!{n}{07101400}{070b4b00}You're a hopeless {070b4100}one, pal!{w}{p}{08605f03}{0846}{070b5a00}Your scroll bag{07100100}, sort it out {070b4600}and come back.{n}{07101400}{070b4100}Do that,{n}{07100500}{070b1e00}and I'll share my "{0303}Second Wind{03ff}" with ya!{w}{p}
 053f302783dcd145	{08605b03}{0846}{070b4600}Dagnabbit!{070b0100} {070b3700}Confound it all!{n}{07100f00}{070b5f00}So fi~nally{070b0100} {070b4600}you came to save me,{n}{07100f00}{070b5000}Fire Clan! {07100100}{070b5000}Hah!{w}{p}{08605c03}{0846}{070b4600}I'm {070b3c00}the White Otter, {070b3c00}a sacred beast, see!{n}{05105a00c011}{07102300}{070b7800}As sacred beasts guardin' Musashi go,{n}{07100a00}{070b5a00}I'm a real{070b0100} {070b5000}old-timer, I am!{06305a00}{w}{p}
 c964a9ad4e18205f	{08605d03}{0846}{070b1e00}Well, now,{n}{07100300}{070b6400}it's time {070b7800}for a power to fire ya up!{n}{07101e00}{070b5000}C'mon, take it! {07100a00}{070b6400}The scroll{07100a00}{070b8c00} "{0303}Second Wind{03ff}"!{w}{p}
-22497bbb98024f11	{08606203}{0846}{070b4600}My "{0303}Second Wind{03ff}" {070b5500}packs a punch!{n}{07102800}{070b7300}One ally's stamina, {070b6400}{05104800f80e}KA-BOOOM!{n}{070b3c00}It brings it right back!{06304800}{w}{p}{08606303}{0846}{070b2300}When you're thinkin' {070b2300}"this is bad,"{n}{070b6900}cast it quick{070b0100} {070b4100}{05104900f80e}and KA-BOOOM!{n}{070b4600}"{0303}Second Wind{03ff}" {070b5a00}-- let it rip!{06304900}{w}{p}
+22497bbb98024f11	{08606203}{0846}{070b4600}My "{0303}Second Wind{03ff}" {070b5500}packs a punch!{n}{07102800}{070b7300}One ally's HP, {070b6400}{05104800f80e}KA-BOOOM!{n}{070b3c00}It brings it right back!{06304800}{w}{p}{08606303}{0846}{070b2300}When you're thinkin' {070b2300}"this is bad,"{n}{070b6900}cast it quick{070b0100} {070b4100}{05104900f80e}and KA-BOOOM!{n}{070b4600}"{0303}Second Wind{03ff}" {070b5a00}-- let it rip!{06304900}{w}{p}
 9db2f7ab108c6cf1	White Squirrel
 5c3758df82aadd34	{08607403}{0846}{070b3c00}Nn! {07100f00}{070b4b00}Nn! {07100f00}{070b4b00}Nn! {07100a00}{070b6400}Nn?{n}{07105000}{070b3c00}I'm{070b0100} {070b4b00}the White Flying Squirrel!{n}{07101900}{070b4600}Over the mountains, {070b7300}a sacred beast of wind!{w}{p}{08607503}{0846}{070b6e00}The Daimon Cult, see, {07100f00}{070b5a00}spread out from Sagami!{n}{07103200}{070b4b00}The Shogun, too, {07100a00}{070b7300}originally{n}{07100100}{070b5a00}lived in Kamakura,{070b0100} {070b4600}in Sagami!{w}{p}{08607603}{0846}{070b6400}The Daimon Cult's Jashinsai {070b4600}urged him,{n}{07101900}{070b7300}so he moved his castle to Edo,{n}{07101900}{070b5000}or so the winds {070b3c00}have been gossiping!{w}{p}
 d7b3514e8b0dad09	{08607703}{0846}{070b3700}Nn! {07100f00}{070b4100}Nn! {07100f00}{070b4b00}Nn! {07100a00}{070b6400}Nn?{n}{07104100}{070b3c00}I'm{070b0100} {070b4b00}the White Flying Squirrel!{n}{07101400}{070b4600}Over the mountains, {070b7300}a sacred beast of wind!{w}{p}{08607803}{0846}{070b5500}The winds{070b0a00} {070b5000}are whispering!{w}{p}{08607903}{0846}{070b6e00}In Fuji and Sagami Provinces,{n}{07101400}{070b5a00}the Daimon Cult {070b3c00}has something tremendous{n}{07100100}{070b3700}it's trying to pull off{07100300}{070c2d000300}...{w}{p}{08607a03}{0846}{070b3700}Fuji's got {070b4600}Mount Fuji,{n}{07101e00}{070b5a00}and Sagami {070b8700}is the Daimon Cult's stronghold...{n}{07103700}{070b5500}What are they {070b4100}trying to do?{w}{p}
@@ -7360,7 +7360,7 @@ aa21527e06a85f41	{0860770a}{0846}{070b8200}From Jipang's holy mountain, {070b6e0
 1fcffe10ad61a967	{0860780a}{0846}{070b1400}Now,{n}{07103c00}{070b8200}my{070bc800} divine power{070b7800}, please accept it:{n}{07103c00}{070b6400}the scroll{07102300}{070b3c00} "{0303}Sunrise{03ff}".{w}{p}
 4012158ec248ec35	{08607b0a}{0846}{070b2800}{05104a00c423}Kyeen! {07100f00}{070b8200}Kyeeen!{n}{07103200}{070b4100}Thank you for coming,{n}{07102d00}{070b6900}heroes of the Fire Clan.{06304a00}{w}{p}{08607c0a}{0846}{070b7d00}I am {070b6e00}the one atop mighty Fuji's peak,{n}{07101900}{070b6900}guarding Jipang,{070bc800} sacred beast {07100a00}{070b6e00}White Pheasant.{w}{p}{08607d0a}{0846}{070b6400}Now,{n}{07103c00}{070b9b00}my{070bdc00} divine power{070b7800}, please accept it:{n}{07104600}{070b1e00}the scroll{07101e00}{070b0f00} "{0303}Sunrise{03ff}".{w}{p}
 75b3a6567559c65b	{0860790a}{0846}{070b2800}{05104b00c423}Kyeen! {07100f00}{070b8200}Kyeeen!{n}{07104100}{070b2d00}What a pity.{n}{07102d00}{070b7d00}Your scrolls have no room left{07100300}{070c32000300}...{06304b00}{w}{p}{08607a0a}{0846}{070b5000}As things stand,{n}{07102300}{070b2d00}my divine power's{070b2300} scroll, "{0303}Sunrise{03ff}",{n}{07102800}{070b5a00}I cannot hand over to you{07100300}{070c32000300}...{w}{p}
-ac2988ecc8872fca	{08607e0a}{0846}{070b2800}{05104c00c423}Kyeen! {07100f00}{070b8200}Kyeeen!{n}{07102d00}{070b5000}The "{0303}Sunrise{03ff}" scroll restores{n}{07102d00}{070bb900}all your allies'{070bdc00} stamina{070bbe00} by{070bdc00} divine power.{06304c00}{w}{p}{08607f0a}{0846}{070baf00}Fire Heroes, as comrades,{n}{07102800}{070b5000}stay close{070b0100}, {070b4b00}help one another{n}{07102800}{070b5a00}as you battle {070b7800}the Daimon Cult.{w}{p}
+ac2988ecc8872fca	{08607e0a}{0846}{070b2800}{05104c00c423}Kyeen! {07100f00}{070b8200}Kyeeen!{n}{07102d00}{070b5000}The "{0303}Sunrise{03ff}" scroll restores{n}{07102d00}{070bb900}all your allies'{070bdc00} HP{070bbe00} by{070bdc00} divine power.{06304c00}{w}{p}{08607f0a}{0846}{070baf00}Fire Heroes, as comrades,{n}{07102800}{070b5000}stay close{070b0100}, {070b4b00}help one another{n}{07102800}{070b5a00}as you battle {070b7800}the Daimon Cult.{w}{p}
 2e341928023ddd92	{08608b0a}{0846}{05031f002500}{070b3200}What{05031f000e00}?{n}{07100a00}{070b2d00}{05031f002500}It's pitch blac{05031f000e00}k{05105a003012}{n}{07102d00}{070b4600}{05031f002500}I can't see{070b0500} {070b4b00}a thin{05031f000e00}g!!{06305a00}{w}{p}
 b58f0bedb2ec5fa1	{08608c0a}{0846}{05031f001d00}{070b2800}Whoa{05031f000600}, {07103200}{070b7300}{05031f001d00}that scared m{05031f000600}e{07100300}{070c55000300}...{n}{05011f001801}{070b4b00}{05031f001d00}What is thi{05031f000600}s{07100300}{070c2d000300}...{w}{p}
 980a96a20207c6b5	Prisoner
@@ -7632,11 +7632,11 @@ c43f5ecf115b43e4	{050100010145}{0873}Bravo on conquering the Sword God rank!{n}A
 a00588561b715f04	{050100010145}{0873}Such a pity.{n}Sadly, I must confiscate your coins.{n}Do try your best next time.{050100010000}{0871}{w}
 1b36182ffc70a2b8	{050100010145}Thank you very much.{n}Please come again.{050100010000}{w}
 d0ef6c8987981905	{050100010145}The Shadow Oni Tournament Ranking is{n}an online ranking where players compete{n}on their Ranked Battle results.{050100010000}{w}{p}{050100010145}You upload your Ranked Battle results{n}to the server and compete for rank.{n}The ranking board switches weekly.{050100010000}{w}{p}{050100010145}Results can't be saved unless you{n}clear the Ranked Battle.{050100010000}{w}{p}{050100010145}Once you've saved a result, you can{n}normally save again by updating{n}your Ranked Battle results, but...{050100010000}{w}{p}{050100010145}even if a result is lower than your latest,{n}you can save it once the ranking board's{n}week switches.{050100010000}{w}{p}{050100010145}A result that has been uploaded once{n}can't be uploaded again,{n}so please be careful.{050100010000}{w}{p}{050100010145}Players who place in the top 10 receive{n}splendid items, but there are{n}some points to note.{050100010000}{w}{p}{050100010145}You obtain items by downloading them,{n}but the ranking information is renewed{n}when the year changes.{050100010000}{w}{p}{050100010145}So items you didn't download become{n}"{0301}void{03ff}" and can no longer be downloaded.{n}Be sure to download before the year changes.{050100010000}{w}
-e98c11c4d0e2cd4f	{050100010145}Ranked Battle is the battle for the{n}Shadow Oni Tournament Ranking.{n}You race the clock to defeat 100 enemies.{050100010000}{w}{p}{050100010145}There is no entry fee.{n}It's cost free, and you can{n}challenge as many times as you like.{050100010000}{w}{p}{050100010145}If you can't defeat 100 enemies within{n}the 60 minute time limit,{n}the battle ends.{050100010000}{w}{p}{050100010145}Since there's no entry fee, participants'{n}stamina, skill power and status ailments{n}are not restored after the battle.{050100010000}{w}
+e98c11c4d0e2cd4f	{050100010145}Ranked Battle is the battle for the{n}Shadow Oni Tournament Ranking.{n}You race the clock to defeat 100 enemies.{050100010000}{w}{p}{050100010145}There is no entry fee.{n}It's cost free, and you can{n}challenge as many times as you like.{050100010000}{w}{p}{050100010145}If you can't defeat 100 enemies within{n}the 60 minute time limit,{n}the battle ends.{050100010000}{w}{p}{050100010145}Since there's no entry fee, participants'{n}HP, TP and status ailments{n}are not restored after the battle.{050100010000}{w}
 b2d60266c127e17a	{050100010145}Hundred Oni Battle is a battle where you{n}try to defeat 100 enemies within{n}a 60 minute time limit.{050100010000}{w}{p}{050100010145}If you fail to defeat 100 enemies,{n}your Battle Rank drops. The time left{n}is reflected in the coins you earn.{050100010000}{w}
 6a05ba0861c7d62b	{050100010145}Endless Battle has no time limit.{n}You see how many enemies you can defeat.{n}To win, defeat 30 or more enemies.{050100010000}{w}{p}{050100010145}If you're wiped out before defeating 30,{n}your Battle Rank drops. The number of{n}enemies defeated counts toward coins.{050100010000}{w}
 f3b0e27ca380aaa1	{050100010145}A Normal Battle is a regular fight.{n}Defeat every enemy that appears to win.{n}If you're wiped out, your Battle Rank drops.{050100010000}{w}
-766dc0dc87c81ebf	{050100010145}Allow me to explain the basic{n}rules of battle.{050100010000}{w}{p}{050100010145}Items used in battle are consumed.{n}After the battle, you cannot obtain{n}EXP, money or items.{050100010000}{w}{p}{050100010145}Only players may take part.{n}Even if you lose in battle,{n}you won't be sent back to a revival point.{050100010000}{w}{p}{050100010145}After the battle, I will fully restore{n}every participant's stamina, skill power{n}and status ailments.{050100010000}{w}
+766dc0dc87c81ebf	{050100010145}Allow me to explain the basic{n}rules of battle.{050100010000}{w}{p}{050100010145}Items used in battle are consumed.{n}After the battle, you cannot obtain{n}EXP, money or items.{050100010000}{w}{p}{050100010145}Only players may take part.{n}Even if you lose in battle,{n}you won't be sent back to a revival point.{050100010000}{w}{p}{050100010145}After the battle, I will fully restore{n}every participant's HP, TP{n}and status ailments.{050100010000}{w}
 99e45dbbab8c14fd	{050100010145}Battle Rank is, in short,{n}the difficulty of a battle.{n}There are 10 ranks, Rookie to Sword God.{050100010000}{w}{p}{050100010145}It varies a little by Battle Rule, but{n}if you win, the rank you can challenge rises;{n}if you lose, it falls.{050100010000}{w}{p}{050100010145}A higher rank means a harder fight, but{n}also more coins won, so do your best{n}to reach Sword God rank!{050100010000}{w}
 88b8e43ed3d9af96	{050100010145}A Battle Rule is a type of battle in the{n}Shadow Oni Tournament. At first, only{n}Normal and Ranked Battles are open.{050100010000}{w}{p}{050100010145}Each Battle Rule has different{n}win and lose conditions, difficulty,{n}entry fees and coins won.{050100010000}{w}{p}{050100010145}Do visit us often.{n}We look forward to seeing you!{050100010000}{w}
 54907fa430235d5f	{050100010145}The Shadow Oni Tournament is an arena{n}where guests pay an entry fee in coins{n}to fight the "Fighting Oni."{050100010000}{w}{p}{050100010145}If you lose, the entry fee coins are all forfeit.{n}Naturally, if you win,{n}you win more coins than the fee.{050100010000}{w}{p}{050100010145}Each Battle Rule has 10 ranks. Basically,{n}if you win, the rank you can challenge rises;{n}if you lose, it falls.{050100010000}{w}{p}{050100010145}A battle ends under these conditions:{n}"End condition met," "Party wiped out,"{n}"You press START in battle and choose Quit."{050100010000}{w}{p}{050100010145}However, the end conditions differ{n}by Battle Rule, so please check{n}the explanation of each Battle Rule.{050100010000}{w}{p}{050100010145}Companions cannot join the battle.{n}If even one member is Near Death,{n}you cannot enter the Shadow Oni Tournament.{050100010000}{w}{p}{050100010145}One more thing: even if you lose,{n}you won't be sent back to a revival point,{n}so rest assured.{050100010000}{w}
@@ -8737,9 +8737,9 @@ a381479c8e3eee42	Dream Cut
 d59e4e9c22490531	Awakening
 15ff096f6fff721a	Uses three jewels to seal Masakado's spirit.
 fffc5e0b75f316b4	Jewel Seal
-ed87ee4672b4bf01	Uses 60% of skill power. Lasers burn foes.
-3cdf5fd4efc19a64	Uses 30% of skill power. Claws blast foes.
-f4bdd375066dad3f	Uses 15% of skill power. Breathes fire at foes.
+ed87ee4672b4bf01	Uses 60% of TP. Lasers burn foes.
+3cdf5fd4efc19a64	Uses 30% of TP. Claws blast foes.
+f4bdd375066dad3f	Uses 15% of TP. Breathes fire at foes.
 eaa26cd5c7cf45ab	Orochimaru and the White Snake's final art.
 8bf02b030c632b55	The White Snake's blizzard hits all foes.
 2c12b1bab0f6deb2	The White Snake calls lightning on all foes.
@@ -8901,33 +8901,33 @@ b5144a65cb350331	Sky Flash
 0be836f6e48cf01a	Hellfire Cannon
 aa6e6c28fbf6c28b	Final art. The Giant Snake's ultimate attack.
 8cb94c96789e3135	Needle Serpent
-21d65f32b9497e9e	Uses Giant Snake stamina. A beam hits all.
+21d65f32b9497e9e	Uses Giant Snake HP. A beam hits all.
 c17ef6fd8bc8f7a7	Hachiman Snake
-ec4b52b07517510f	Uses Giant Snake skill power. Ice hits all.
+ec4b52b07517510f	Uses Giant Snake TP. Ice hits all.
 d076cf1c4f4a71bb	Ice Serpent
-0b2e5a12cf380d84	Uses Giant Snake skill power. Bolts hit all.
+0b2e5a12cf380d84	Uses Giant Snake TP. Bolts hit all.
 8eba6b98bde9a304	Thunder Serpent
-7c70083f688c80e8	Uses Giant Snake skill power. Needles, 1 foe.
+7c70083f688c80e8	Uses Giant Snake TP. Needles, 1 foe.
 4bba4eb72d061c00	Iron Serpent
-762df8c60662bacc	Uses lots of skill power. Raises all abilities.
+762df8c60662bacc	Uses lots of TP. Raises all abilities.
 d071155c0aab32af	Still Water
 c6e69a680f82c58c	A curse mark paralyzes all foes for one turn.
 f22c6e04c9cec41f	Nine-Star Eye
-d86d1d0993c3bda4	Uses stamina. Two fire clones charge in.
+d86d1d0993c3bda4	Uses HP. Two fire clones charge in.
 a6ca0ea6c00e53d7	Flame Clones
-262cf22247480ee8	Uses stamina. Two clones join a triple attack.
+262cf22247480ee8	Uses HP. Two clones join a triple attack.
 4b9c91b569749e4c	Cloth Clones
-e981e9e2d84afcc9	Uses stamina to restore skill power.
+e981e9e2d84afcc9	Uses HP to restore TP.
 97b3083e1fe10e0a	Life Spring
 67d00a60ff47ace4	Final art. Fuses with the Giant Slug; full heal.
 cc1a15b59f0d9af7	Slug Union
-2525742d0c902b59	Uses Giant Slug stamina. A beam sweeps all.
+2525742d0c902b59	Uses Giant Slug HP. A beam sweeps all.
 fb015f88abe5cea8	Slug Beam
-60380ff8f7ee01c0	Uses Giant Slug skill power. Poisons all foes.
+60380ff8f7ee01c0	Uses Giant Slug TP. Poisons all foes.
 75ec83e61e0f399f	Slug Poison
 a32fa989cc5b0560	Travel to any land Tsunade has visited.
 f110dfa57876ee0b	Slug Crossing
-9c1a5693e04712a5	Uses stamina. Splits the earth to fell foes.
+9c1a5693e04712a5	Uses HP. Splits the earth to fell foes.
 ab9dca201d3f4378	Earthsplitter
 9711fa1327aee418	Builds power, then strikes all foes. Lose a turn.
 dbf6009946006582	Demon Whirl
@@ -8941,13 +8941,13 @@ a2fec1480052cae4	Gathers spirit to deal triple damage to one foe.
 be30d471f9e3e6bf	Great Cut
 d197c5bc2714fc02	Final art. Fuses with the Giant Toad: stats up.
 ea7c8a02e1cf1c31	Toad Union
-4016441b84c5895f	Uses Giant Toad skill power. Flames burn all.
+4016441b84c5895f	Uses Giant Toad TP. Flames burn all.
 26830e5888798008	Deepfire Toad
-c7177fd8cdbc21bb	Uses Giant Toad stamina. Fire King hits all.
+c7177fd8cdbc21bb	Uses Giant Toad HP. Fire King hits all.
 3283fb6a47bf97e0	Fire King Toad
-acf1e4a9395010db	Uses Giant Toad skill power. Fire hits all foes.
+acf1e4a9395010db	Uses Giant Toad TP. Fire hits all foes.
 8025096502558cef	Iron Fire Toad
-f4864d3c47a4f88d	Uses Giant Toad skill power. A fireball, 1 foe.
+f4864d3c47a4f88d	Uses Giant Toad TP. A fireball, 1 foe.
 82e5839191f7896e	Flame Toad
 754cd2031c6932f1	Closes in on a foe for one-on-one swordplay.
 3d2b9761514fea31	Shusaku Slash
@@ -8992,10 +8992,10 @@ ffcad4798d433071	{0210} held {0212} up to the sky{n}
 75d4cd01ac8f8f9c	{0211}'s spell seal was cured!
 8e4452ebb7415065	{0211}'s poison was cured!
 a8086fe7366e3f3a	{0211}'s acid was cured!
-bbb36a774a2e6bda	{0211}'s skill power was fully restored!
-375265f287bb4b78	{0211} recovered {0204}{0400}{0209} skill power!
-688f73eec68e7149	{0851}{0211}'s stamina was fully restored!
-0484c27c849ad992	{0851}{0211} recovered {0203}{0400}{0209} stamina!
+bbb36a774a2e6bda	{0211}'s TP was fully restored!
+375265f287bb4b78	{0211} recovered {0204}{0400}{0209} TP!
+688f73eec68e7149	{0851}{0211}'s HP was fully restored!
+0484c27c849ad992	{0851}{0211} recovered {0203}{0400}{0209} HP!
 99de0023815dfe11	{0210} gave {0212} to everyone
 052c080c377e3435	{0210} gave {0212} to {0211}{n}
 35a63293f0c8d6c7	{0210} drank {0212}{n}
@@ -9065,7 +9065,7 @@ daa90b9ca8051e75	This gear can't be discarded.
 e5547c875d7b7b2e	This gear can't be handed over.
 5dff894315f2ad94	This gear can't be used.
 2854c07b741311b0	Can't be passed
-13ef1453d2c84cd0	{0210} doesn't have enough skill power.
+13ef1453d2c84cd0	{0210} doesn't have enough TP.
 92df45cf87dc7caa	This scroll can't be used here.
 3013da5e677c10c6	{0210} can't use this scroll.
 e10480756968d829	{0210}'s scrolls are sealed, so none can be used.
@@ -9091,9 +9091,9 @@ f959a49fba0f1a2b	Prefers healing scrolls.
 8d39713b8c21a4d0	Prefers attack scrolls.
 dc68eb87f5446330	Don't Defend
 07440ac38434a7af	Defend
-a1691a0be78b26eb	Picks targets regardless of enemy stamina.
-c45c5a1c5113093f	Targets enemies with low stamina.
-643e39fab496b687	Targets enemies with high stamina.
+a1691a0be78b26eb	Picks targets regardless of enemy HP.
+c45c5a1c5113093f	Targets enemies with low HP.
+643e39fab496b687	Targets enemies with high HP.
 13cdd092ef34382c	Resets delegated (auto) settings and{n}switches back to command (manual).
 9bcd581435e0c762	Sets actions in battle.{n}If delegated, acts on the orders given.
 e0f4746b1d8256fa	Sets actions in battle.{n}If commanding, you choose actions by hand.
@@ -9101,7 +9101,7 @@ e0f4746b1d8256fa	Sets actions in battle.{n}If commanding, you choose actions by 
 59e426125c6eb42a	Items  Attack  Support  Heal  No Items
 4dc750cfd88b648e	Scrolls  Attack  Support  Heal  No Scrolls
 c993f4b684a934b7	Defense  Defend  Don't Defend
-6309175001b555cd	Target  High Stamina  Low Stamina  Anyone
+6309175001b555cd	Target  High HP  Low HP  Anyone
 0c4b91f9fce5d890	Reset Defaults
 7c7cfd26f24bbd7d	Delegate (Auto)
 e4062088a54562a5	Mode  Command (Manual)
@@ -9300,10 +9300,10 @@ c79733d4366ccaf2	{0210} ate {0212}!{w}{p}
 079f384c36d4e1e9	{0210} got a stomachache!
 c5d34cf03c5bdbc9	{0851}{0211} was fully revived!
 4a1c1478556fe29d	{0211} was revived!
-0d49f6b6e3ba9cd7	{0851}{0211}'s stamina and skill power were fully restored!{n}
-f80324017e347535	{0211}'s stamina fell to 1!
-8eea1df7deea3c1e	{0211}'s stamina was fully restored!
-e3bdc6ed6a85861d	{0211} recovered {0203}{0400}{0209} stamina!
+0d49f6b6e3ba9cd7	{0851}{0211}'s HP and TP were fully restored!{n}
+f80324017e347535	{0211}'s HP fell to 1!
+8eea1df7deea3c1e	{0211}'s HP was fully restored!
+e3bdc6ed6a85861d	{0211} recovered {0203}{0400}{0209} HP!
 4e33783288787d1c	A white snake seemed to swallow {0210}'s party
 0b23a872512ed2ca	It felt as if a white snake swallowed {0210} whole
 b45f3a685c54be1b	{0210} stomped {0212} to pieces!!{n}
@@ -9321,9 +9321,9 @@ f87e2039f45f36e5	{0212}{0702}{0709}{0844}{0873}{0224}{n}got "{0211}"!!{w}{p}{087
 4d5eb30ff57bbec9	{0212}{0702}{0709}{0844}{0873}{0210}{n}got "{0211}"!!{w}{p}{0872}{0845}
 d6d0c600f4f9480e	{0224}{n}found "{0211}"!!{w}{p}
 4c9de3862168607f	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party recovered!{w}{p}
-134c65e1d55ff0d8	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party regained full stamina and skill power!{w}{p}
-ee6000b80188d729	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party recovered skill power!{w}{p}
-11f4d096a9d7b951	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party recovered stamina!{w}{p}
+134c65e1d55ff0d8	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party regained full HP and TP!{w}{p}
+ee6000b80188d729	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party recovered TP!{w}{p}
+11f4d096a9d7b951	{0224}'s party{n}tried the spring water!{w}{p}{0851}{0224}'s party recovered HP!{w}{p}
 16797bd51537b2ce	{0224}{n}found "{0303}{0230}{03ff}"!!{w}{p}{0702}{0709}{0844}{0874}{0224}{n}got "{0303}{0230}{03ff}"!!{0871}{0845}{w}{p}
 1fa2559858b42a87	{0224}{n}found "{0303}{0232}{03ff}"!!{w}{p}{0702}{0709}{0844}{0873}{0210}{n}got "{0303}{0232}{03ff}"!!{0871}{0845}{w}{p}
 64fa900f705a76f8	But you can't carry any more scrolls!!{n}{0224}{n}gave up "{0303}{0232}{03ff}"{w}{p}
@@ -9648,7 +9648,7 @@ d2c44853b3d89682	Mitsuo Iwata
 a0cb93055f21d0ec	[Voice Cast]
 2e75e50242239317	Recoil Damage
 689c72d711e734ff	Physical attacks will be reflected once!
-297f1c43c9953a94	Stamina halved
+297f1c43c9953a94	HP halved
 a71dbd356db60368	But nothing appeared...
 36215b82af89fdc1	Character info was analyzed!
 538eb5e588b9ec0c	you can set them up.
@@ -9682,7 +9682,7 @@ cf2a08f78ca9b6a2	Raise it into the summon you like best!
 3270a5b6fb9a9c05	Summons that fight more earn more Virtue.
 b5e4e403f87dcf33	Summons level up too, and
 f3c1a15e1723bd7d	Summons are reliable allies in battle.
-b8061d3c4b22233b	"{0301}10% of max skill power{03ff}" is consumed.
+b8061d3c4b22233b	"{0301}10% of max TP{03ff}" is consumed.
 4a8b1d161acb3c1f	When you call a summon, the summoner's
 b86ae46a3b3453ba	you can call your own "{0301}Summon{03ff}".
 92c6da21d7a20e16	Choose "{0301}Summon{03ff}" in tactics commands,
@@ -9758,17 +9758,17 @@ e8f22d23f0a46f95	Weak: Kumokiri
 4bd8387346340758	The decoy doll shattered!
 6830ce7df3e1e5d9	All allies are immune to physical attacks!
 d8b6dbed4be1a468	Your next normal attack will be a critical hit!
-131a8228a57b8e4e	Party stamina and skill power restored some!
-2447c97a69428db1	Party stamina and skill power restored a little!
-baa8729b7ac2a57b	The party's stamina was fully restored!
+131a8228a57b8e4e	Party HP and TP restored some!
+2447c97a69428db1	Party HP and TP restored a little!
+baa8729b7ac2a57b	The party's HP was fully restored!
 f63d1ba6d6c35260	Virtue earned after battle doubled!
 f178b17c313e9035	Money earned after battle doubled!
 9d8ecf02ecd27db3	Jiraiya/Orochimaru
 feba325b6f6d8eaf	Everyone
 389b4694c07c2526	All Enemies
 591b09c0ef99bf31	All Allies
-eb449410d0982718	Skill power was absorbed!
-dd9220d3b98bcdf8	Stamina was absorbed!
+eb449410d0982718	TP was absorbed!
+dd9220d3b98bcdf8	HP was absorbed!
 0d376c8eaba22a21	The money wasn't stolen!
 90060e11be7e62a8	Money was stolen!
 5e821ee9499a2026	Wind resistance rose!
@@ -9799,12 +9799,12 @@ e414e08b6b3fb93c	Hazed
 81821842893e50a9	A time bomb was set off!
 4413d43577daf4af	Gathering power
 c60f4de993ad9eab	Confusion
-b2597548d4156cdc	{0210} lacks the skill power to summon!
-0633e864df192e3b	{0210} lacks the stamina to use items!
-41df29eb6a84079a	{0210} lacks the skill power to use scrolls!
+b2597548d4156cdc	{0210} lacks the TP to summon!
+0633e864df192e3b	{0210} lacks the HP to use items!
+41df29eb6a84079a	{0210} lacks the TP to use scrolls!
 96ed44d27eae32da	{0210} is absent, so arts can't be used!
-da8cca9003b05525	{0210} lacks the skill power to use arts!
-07e14efa3cb963cd	{0210} lacks the stamina to use arts!
+da8cca9003b05525	{0210} lacks the TP to use arts!
+07e14efa3cb963cd	{0210} lacks the HP to use arts!
 557acdba522668d5	Silenced, so scrolls can't be used!
 137407328e9a445a	Can't act while asleep!
 1673587d66b103c3	Can't act while frozen!
@@ -10200,31 +10200,31 @@ ce37dfe02f536e15	Dark Invitation
 6dd0f974a5b43722	Darkness Bell
 5d13d4815a7a483e	Receive one of seven blessings.
 b3596eb8a73f0912	Seven Gods Bell
-fc6b00e387905a59	Near Death ally: full stamina and skill.
+fc6b00e387905a59	Near Death ally: full HP and TP.
 b7f4d96257aba037	Reishi
-c0815d39aba3bf20	Near Death ally: 50% stamina and skill.
+c0815d39aba3bf20	Near Death ally: 50% HP and TP.
 55c7c7312798d827	Sage Reishi
 e7c7832f45dfdfea	Cures all allies' ailments.
 50b92c49349c48bb	Cure-All
 f6e60d40790bb959	Cures one ally's ailments.
 a5cd5d120c22bea6	Cooling Pill
-ad072d82e88e8ed5	Restores 50% stamina and skill to all allies.
+ad072d82e88e8ed5	Restores 50% HP and TP to all allies.
 a6e0d4217f6c93c3	Divine Pill
-4a8ec7ebab31d6e9	Restores 10% stamina and skill to all allies.
+4a8ec7ebab31d6e9	Restores 10% HP and TP to all allies.
 e7300d0fd891e339	Sage Pill
-4b282c84d991d504	Restores a lot of skill power to one ally.
+4b282c84d991d504	Restores a lot of TP to one ally.
 b9a692306059aa3b	Divine Orb
-c72fa8bec220059d	Restores a little skill power to one ally.
+c72fa8bec220059d	Restores a little TP to one ally.
 f1b1fee3154bedbc	Snake Gem
-2d2deffbdbb3e2ea	Fully restores one ally's stamina.
+2d2deffbdbb3e2ea	Fully restores one ally's HP.
 4435682251f976e6	Destiny Pill
-371d7337aebf802c	Restores a huge amount of one ally's stamina.
+371d7337aebf802c	Restores a huge amount of one ally's HP.
 ae44492ed6eadc94	Longevity Pill
-a4ee32a352af23cc	Restores a lot of stamina to one ally.
+a4ee32a352af23cc	Restores a lot of HP to one ally.
 af4dc79b60376970	White Toad Oil
-c000debae50fd236	Restores a fair amount of one ally's stamina.
+c000debae50fd236	Restores a fair amount of one ally's HP.
 52de507bced34dfa	Toad Oil
-eb1dcd67d96247a5	Restores a little stamina to one ally.
+eb1dcd67d96247a5	Restores a little HP to one ally.
 cd911680eed41992	Herb Dango
 d8042e302bf3241e	Instantly escape from a dungeon.
 af1f575ae6f9b912	Return Stone
@@ -10243,7 +10243,7 @@ ab5a81547cdb2aa1	A lump of gold.
 618559e76432182d	Gold Nugget
 122df63bf82e8e2e	A Nanbanya-brand music box.
 974e64cff2d0e990	A Nanbanya-brand pistol.
-3517dc946b2021b9	Sets one ally's stamina to 1 or fully heals.
+3517dc946b2021b9	Sets one ally's HP to 1 or fully heals.
 6ba000d315be91d6	Gamble Drop
 3e783a0f38c0922a	Sweets from the West.
 d20dcf94e70ee72c	Pudding
@@ -10370,7 +10370,7 @@ d807630417ac4876	Daze Thread
 04eed614cb9917f3	Hellfire
 ea679a19007461d1	Discharge
 8e2a38cce3eca3f7	Down in One
-d1ee53bb087b680a	Skill Power Sap
+d1ee53bb087b680a	TP Sap
 c78729bafe7dbcc1	Adhesion
 d0f2e8da560e98dd	Sealing Art
 e4362b05b4b667d3	Tempest
@@ -10421,7 +10421,7 @@ a873d3fc2620c249	Hagoromo
 2ed58561e47f6be2	Clear Water
 7832fe031647d305	Always escapes from battle.
 078152691f51753b	Mirage
-93906e1b04d73c7a	Steals skill power from one enemy.
+93906e1b04d73c7a	Steals TP from one enemy.
 62e2619096b5784c	Mistletoe
 2c808868b2fdedc5	Fully nullifies spell attacks.
 b4357cd18e1609c9	Barrier
@@ -10462,17 +10462,17 @@ d79a1f865530b04a	Cures all allies' status ailments.
 49aa3e94b27ddc5f	Eternal Pine
 6063ca0fbcec5e53	Cures one ally's status ailments.
 726f1487525b67bc	Green Pine
-833301eb2298aafa	Restores a lot of stamina to all allies.
+833301eb2298aafa	Restores a lot of HP to all allies.
 d9e83d388a1631d2	Daybreak
-e6004c36de11f5f4	Restores some stamina to all allies.
+e6004c36de11f5f4	Restores some HP to all allies.
 53d053005866988e	Sunrise
-397781a19069f630	Fully restores one ally's stamina.
+397781a19069f630	Fully restores one ally's HP.
 17cbfe004aaefbe5	Fuji
-5d283b90aa9c771f	Restores a lot of one ally's stamina.
+5d283b90aa9c771f	Restores a lot of one ally's HP.
 b165c0498317d47f	Showa
-fb640183e2c61969	Restores some of one ally's stamina.
+fb640183e2c61969	Restores some of one ally's HP.
 8ab7ac0685e543f6	Breath
-311ff18edc90d99a	Restores a little of one ally's stamina.
+311ff18edc90d99a	Restores a little of one ally's HP.
 6a62e6d3da277821	Young Grass
 1379b5b02d7d0853	Large water spell on one enemy; also freezes.
 dd7cd245817bd450	Frozen Dragon
@@ -10562,7 +10562,7 @@ b3191c8c884c5282	Apex Ripples
 6acf3f763f9e9c98	Apex Wisp Fire
 493e63ba7e22b512	True Wisp Fire
 54fec54d6582fa36	Wisp Fire
-77b13f439e8096e8	Focuses the mind to restore skill power.
+77b13f439e8096e8	Focuses the mind to restore TP.
 649e98c9afc3b178	Apex Focus
 d021a02475800fb6	True Mind Focus
 42c652aea6b232d2	Mind Focus
