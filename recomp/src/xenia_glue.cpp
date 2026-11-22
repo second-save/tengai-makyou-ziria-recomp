@@ -11,6 +11,7 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 #include "xenia/base/clock.h"
 #include "xenia/base/logging.h"
@@ -1061,10 +1062,11 @@ PPC_FUNC(sub_822BE518) {
   __imp__sub_822BE518(ctx, base);
 }
 
-// Redrawn textures (English menu graphics): game:\ziria_tex.bin holds
-// "ZTX1", u32 count, count x (u64 XXH64 of the original guest data, u32 size,
-// u32 offset), then the replacement data in guest format (tools/texpack.py).
-// The texture cache calls the hook before loading a texture's base level.
+// Redrawn textures (English menu graphics): game:\ziria_tex.bin, "ZTX2"
+// (tools/texpack.py). An entry matches a loaded texture of the same size whose
+// visible blocks (a bit mask; the padding holds leftover memory) hash to the
+// entry's XXH64; the redrawn data then replaces the guest data before the
+// texture cache loads it.
 #define XXH_INLINE_ALL
 #include "xxhash/xxhash.h"
 
@@ -1079,9 +1081,14 @@ extern void (*texture_replace_hook)(uint32_t address, uint8_t* data,
 
 namespace {
 
+struct TexEntry {
+  uint64_t hash;
+  uint32_t size, data, mask, block;
+};
+
 struct TexPack {
   std::unique_ptr<xe::MappedMemory> map;
-  std::unordered_map<uint64_t, std::pair<uint32_t, uint32_t>> entries;
+  std::vector<TexEntry> entries;
 };
 
 TexPack* LoadTexPack() {
@@ -1092,20 +1099,23 @@ TexPack* LoadTexPack() {
   if (!entry) return pack;
   pack->map = entry->OpenMapped(xe::MappedMemory::Mode::kRead);
   const uint8_t* d = pack->map ? pack->map->data() : nullptr;
+  const size_t total = pack->map ? pack->map->size() : 0;
   uint32_t count = 0;
-  if (!d || pack->map->size() < 8 || memcmp(d, "ZTX1", 4) ||
-      (memcpy(&count, d + 4, 4), 8 + uint64_t(count) * 16 > pack->map->size())) {
+  if (!d || total < 8 || memcmp(d, "ZTX2", 4) ||
+      (memcpy(&count, d + 4, 4), 8 + uint64_t(count) * 24 > total)) {
     fprintf(stderr, "recomp: ziria_tex.bin: not a texture pack, ignored\n");
     return pack;
   }
   for (uint32_t i = 0; i < count; i++) {
-    uint64_t hash;
-    uint32_t size, offset;
-    memcpy(&hash, d + 8 + i * 16, 8);
-    memcpy(&size, d + 16 + i * 16, 4);
-    memcpy(&offset, d + 20 + i * 16, 4);
-    if (uint64_t(offset) + size <= pack->map->size()) {
-      pack->entries[hash] = {size, offset};
+    TexEntry e;
+    memcpy(&e.hash, d + 8 + i * 24, 8);
+    memcpy(&e.size, d + 16 + i * 24, 4);
+    memcpy(&e.data, d + 20 + i * 24, 4);
+    memcpy(&e.mask, d + 24 + i * 24, 4);
+    memcpy(&e.block, d + 28 + i * 24, 4);
+    if (e.block && uint64_t(e.data) + e.size <= total &&
+        uint64_t(e.mask) + (e.size / e.block + 7) / 8 <= total) {
+      pack->entries.push_back(e);
     }
   }
   fprintf(stderr, "recomp: ziria_tex.bin: %u textures\n", count);
@@ -1114,13 +1124,27 @@ TexPack* LoadTexPack() {
 
 void ReplaceTexture(uint32_t address, uint8_t* data, uint32_t size) {
   static TexPack* pack = LoadTexPack();
-  if (pack->entries.empty()) return;
-  const uint64_t hash = XXH64(data, size, 0);
-  auto it = pack->entries.find(hash);
-  if (it == pack->entries.end() || it->second.first != size) return;
-  memcpy(data, pack->map->data() + it->second.second, size);
-  fprintf(stderr, "recomp: texture %08x replaced (%016llx)\n", address,
-          (unsigned long long)hash);
+  static const bool log = getenv("ZIRIA_TEX_LOG");
+  for (const TexEntry& e : pack->entries) {
+    if (e.size != size) continue;
+    const uint8_t* mask = pack->map->data() + e.mask;
+    XXH64_state_t st;
+    XXH64_reset(&st, 0);
+    for (uint32_t i = 0; i < size / e.block; i++) {
+      if (mask[i >> 3] >> (i & 7) & 1) {
+        XXH64_update(&st, data + i * e.block, e.block);
+      }
+    }
+    const uint64_t hash = XXH64_digest(&st);
+    if (log) {
+      fprintf(stderr, "recomp: texture %08x size %u visible hash %016llx\n",
+              address, size, (unsigned long long)hash);
+    }
+    if (hash != e.hash) continue;
+    memcpy(data, pack->map->data() + e.data, size);
+    fprintf(stderr, "recomp: texture %08x replaced\n", address);
+    return;
+  }
 }
 
 struct TexHookInit {

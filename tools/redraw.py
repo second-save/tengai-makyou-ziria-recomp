@@ -2,7 +2,7 @@
 
     thirdparty/.venv/bin/python tools/redraw.py ORIG.png TABLE.tsv OUT.png
 
-TABLE rows: x0 y0 x1 y1 kind JP EN (text/gfx/*.tsv). Each box is cleared
+TABLE rows: x0 y0 x1 y1 kind JP EN [max font px] (text/gfx/*.tsv). Each box is cleared
 and the English drawn inside it, sized to fit, in the colours sampled from
 the Japanese it replaces:
   word    small mincho label: dark fill, light halo
@@ -73,7 +73,9 @@ def redraw(src, table, out):
     for line in open(table, encoding='utf-8'):
         if not line.strip() or line.startswith('#'):
             continue
-        x0, y0, x1, y1, kind, jp, en = line.rstrip('\n').split('\t')
+        cols = line.rstrip('\n').split('\t')
+        x0, y0, x1, y1, kind, jp, en = cols[:7]
+        size = int(cols[7]) if len(cols) > 7 else 36  # optional: largest font px
         box = tuple(int(v) for v in (x0, y0, x1, y1))
         px = np.array(img.crop(box))
         a = px[:, :, 3]
@@ -115,7 +117,7 @@ def redraw(src, table, out):
         elif kind == 'banner':
             draw_text(img, box, en, fill, (240, 230, 200, 230), 3, True, 80)
         else:
-            draw_text(img, box, en, fill, halo, 1, False, 36)
+            draw_text(img, box, en, fill, halo, 1, False, size)
     img.save(out)
 
 

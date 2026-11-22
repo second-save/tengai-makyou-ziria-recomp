@@ -26,6 +26,6 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 
 ## Graphics (2026-11-22)
 - [x] UI atlas (tabs, help bar, section banners, badges, formations), name plates, battle atlas: English, checked in game.
-- [ ] Field menu command list (持物 巻物 装備 奥義 状態 指令 設定 中断) and 所持金/経過時間 panel: not in any dumped texture, not laid by the font layout: source not found.
+- [x] Field menu command list and 所持金/経過時間 panel: baked into the menu frame texture (1080x584); redrawn, checked in game on two boots.
 - [ ] Results screen and other scene-specific textures (title logo stays as is; NOW LOADING / PRESS START are English already).
 - [ ] Font for redrawn graphics: Baskerville (system); swap for an OFL font before release (docs/fonts.md).
