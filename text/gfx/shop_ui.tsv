@@ -1,0 +1,27 @@
+# Shop UI (1288x512 DXT5, loaded in shops): header labels and brush titles drawn on the header diamond.
+# Shop names as on the name plates (glossary); 改造 as "Mod Item"/"Mod Cost".
+275	126	383	168	word	所持金	Money	28
+386	126	426	168	word	両	ryo	28
+430	126	506	168	word	持物	Items	28
+510	126	588	168	word	巻物	Scrolls	28
+592	126	668	168	word	宿泊	Stay	28
+672	126	750	168	word	記録	Save	28
+753	126	858	168	word	やめる	Leave	28
+861	126	941	168	word	買う	Buy	28
+943	126	1023	168	word	売る	Sell	28
+693	168	859	207	word	所持コイン	Coins	28
+861	168	941	207	word	改造	Modify	28
+943	168	1023	207	word	お金	Money	28
+5	259	141	385	banner	道具	Items	56
+160	270	287	381	banner	雑貨	Sundries	56
+297	268	423	373	banner	南蛮	Nanban	56
+435	268	559	381	banner	武具	Arms	56
+573	265	661	373	banner	宿	Inn	56
+672	267	764	369	banner	茶	Tea	56
+790	269	947	370	banner	預り所	Storehouse	56
+0	402	128	496	banner	鍛冶	Smithy	56
+140	405	267	499	banner	細工	Crafts	56
+291	403	421	500	banner	呉服	Clothier	56
+436	397	612	508	banner	交換所	Exchange	56
+628	400	798	506	banner	闘鬼会	Tournament	56
+819	396	1028	505	banner	足下商店	Ashimoto	56

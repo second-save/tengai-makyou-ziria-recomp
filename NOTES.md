@@ -343,3 +343,10 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 ## NUMBER CODES 02 03 / 02 04, SAVE CONFIRM, LARGER MENU LABELS (2026-11-24)
 - `{0203 ff 00}` / `{0204 ff 00}` lay a number the layout formats itself (`sub_822BEF28`, sprintf: ff & 0x10 "%0Nd", & 0x20 "%Nd", else "%d"; N = ff & 15) from 0x82C4DCC8 / 0x82C4DCF8; `{0209}` after it only resets the draw state. They take a 2-byte argument (now in tools/script_text.py ARG_BYTES and the glue's ArgBytes). Before, the extractor stopped at them: the load confirm ("{0203 1200}{0209}番のデータから再開します"), save overwrite, "段" level and 15 more strings (money/withdraw panels, stat lines, coin counts) were never extracted. Re-extracted build/exe_ja.tsv (4113 strings), all translated. The glue's spacing follows these numbers.
 - tools/redraw.py: long words are squeezed to 65% width before the font shrinks; badges fit "HP" in the inner 70% of the disc; field menu command list capped at 31 px (all the same size; "Settings" 26).
+
+## COMPASS AND SHOP UI TEXTURES (2026-11-24)
+- Format 6 (8888) is stored B G R A after the 8in32 swap (xtex.py had A R G B: the compass decoded blue). xtex.py encodes format 6 now (round-trip byte-identical).
+- Compass: 180x152 8888 (`compass.tga` in font_dds.cns), `text/gfx/compass.tsv`, kind `tileN` in redraw.py (tile repainted from its border, letter in the glyph colour with the gold outline, turned N degrees like the kanji). Checked in game.
+- Shop UI: one 1288x512 DXT5 texture, loaded in shops: header bar, labels (所持金 両 持物 巻物 宿泊 記録 やめる 買う 売る 所持コイン 改造 お金) and the brush title of every shop type (道具 雑貨 南蛮 武具 宿 茶 預り所 鍛冶 細工 呉服 交換所 闘鬼会 足下商店). `text/gfx/shop_ui.tsv`. Packed; not yet seen in game.
+- font_dds.cns holds its textures compressed (12-texel runs of the compass found, rows never whole): dumping in game is the way to get them.
+- Reaching a shop: the sundries counter opened once while walking the west street by the 武 shop (map stays 21,0); not reproduced. Both save slots load in the inn.

@@ -5,7 +5,7 @@
     thirdparty/.venv/bin/python tools/xtex.py encode DUMP.bin EDITED.png OUT.bin
 
 Dump names: ADDR_WxH_fFORMAT_tTILED_eENDIAN_pPITCH.bin (texture cache key).
-Formats: 6 = 8_8_8_8 (ARGB), 18 = DXT1, 19 = DXT2/3, 20 = DXT4/5. Endian
+Formats: 6 = 8_8_8_8 (BGRA), 18 = DXT1, 19 = DXT2/3, 20 = DXT4/5. Endian
 1 = 8in16, 2 = 8in32. Tiling: Xenos 2D tiling (XGAddress2DTiledOffset) in
 blocks, the row length aligned to the pitch (in 32-texel units).
 encode re-encodes an edited PNG into the dump's format (DXT by a simple
@@ -100,8 +100,8 @@ def to_rgba(data, info):
     texels, bpb, bw, bh, _ = layout(info)
     lin = np.frombuffer(linear_blocks(data, info), np.uint8).reshape(-1, bpb)
     f = info['fmt']
-    if f == 6:  # stored A R G B after the swap
-        px = lin.reshape(bh, bw, 4)[:, :, [1, 2, 3, 0]]
+    if f == 6:  # stored B G R A after the swap (the compass: alpha 0 outside the dial)
+        px = lin.reshape(bh, bw, 4)[:, :, [2, 1, 0, 3]]
         return Image.fromarray(px[:info['h'], :info['w']].copy(), 'RGBA')
     if f == 18:
         rgb, alpha = dxt_colors(lin, True)
@@ -180,10 +180,12 @@ def encode(dump, edited, out):
     """Re-encode the blocks of EDITED (PNG) that differ from DUMP's image and
     write a dump-format file (same tiling, endianness, size) to OUT."""
     info = parse(dump)
-    if info['fmt'] != 20:
-        sys.exit('encode: only DXT5 (format 20) so far')
+    if info['fmt'] not in (6, 20):
+        sys.exit('encode: only 8888 (format 6) and DXT5 (format 20) so far')
     data = open(dump, 'rb').read()
     texels, bpb, bw, bh, pb = layout(info)
+    if info['fmt'] == 6:
+        return encode_8888(data, info, np.array(Image.open(edited).convert('RGBA')), out)
     old = np.array(to_rgba(data, info))
     new = np.array(Image.open(edited).convert('RGBA'))
     H, W = bh * 4, bw * 4
@@ -201,6 +203,20 @@ def encode(dump, edited, out):
         swapped[o:o + bpb] = blk.tobytes()
     open(out, 'wb').write(swap(bytes(swapped), info['endian']))
     return len(changed)
+
+
+def encode_8888(data, info, new, out):
+    """Write every texel of new (RGBA) back as B G R A (format 6)."""
+    texels, bpb, bw, bh, pb = layout(info)
+    swapped = bytearray(swap(data, info['endian']))
+    h, w = min(bh, new.shape[0]), min(bw, new.shape[1])
+    for y in range(h):
+        for x in range(w):
+            o = (tiled_offset(x, y, pb, bpb) if info['tiled'] else y * pb + x) * bpb
+            r, g, b, a = new[y, x]
+            swapped[o:o + 4] = bytes((b, g, r, a))
+    open(out, 'wb').write(swap(bytes(swapped), info['endian']))
+    return w * h
 
 
 def png(path, out=None):

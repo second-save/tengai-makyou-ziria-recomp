@@ -20,6 +20,8 @@ done <<'EOF'
 1d1f1000_1064x600 text/gfx/ui_plates.tsv
 1c2cc000_2048x1024 text/gfx/battle_atlas.tsv
 1dc27000_1080x584 text/gfx/menu_frames.tsv
+1cb30000_180x152 text/gfx/compass.tsv
+1bbc5000_1288x512 text/gfx/shop_ui.tsv
 EOF
 # shellcheck disable=SC2086
 $py tools/texpack.py "Tengai Makyou Ziria - Haruka naru Jipang/ziria_tex.bin" $pairs

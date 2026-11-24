@@ -28,7 +28,9 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [ ] Storehouse "Stored Items 1/24" header scrambled ("Stored Im s  t e1／24") and the party name in the list ("J aiyra"): same path.
 - [ ] Images: storehouse header 預り所 + tabs 持物/巻物/お金; shop header 雑貨 + tabs 買う/売る.
 - [ ] 両 after prices and the 所持金 label in the shop money box: Japanese (not in exe_ja.tsv as strings; drawn by the same path or a texture).
-- [ ] Town compass (北東南西): texture, Japanese.
+- [x] Town compass (北東南西): redrawn N/E/S/W (text/gfx/compass.tsv), checked in game 2026-11-24.
+- [ ] Shop UI texture (1288x512: brush titles, Buy/Sell, Money/ryo labels): redrawn and packed (text/gfx/shop_ui.tsv), not yet seen in game.
+- [ ] Shop buy list: item names grid-spaced, run into the prices ("Cooling P30").
 - [x] Typed prompts lost their last mark: the box types one call a character, and a tail with no Latin letter ("？", "．") went to its grid column (col 43 = outside the box, col 16 = "Which will it be      ?"). Fixed in the glue (follows the pen).
 - [x] Japanese ruby over English ("M oney" with きんす): the furigana dictionary has 263 readings with a digit prefix (3きんす, 94じらいあ) the redirect didn't recognise, so 金子 -> "Money", 自来也 -> "Jiraiya" etc. got ruby wherever the English appeared. Fixed (redirects 3500 -> 3237); not yet seen in game.
 - [x] Storehouse prompt shortened: "Whose {0210} to store or take back?".

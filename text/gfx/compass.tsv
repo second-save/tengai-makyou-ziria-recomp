@@ -1,0 +1,5 @@
+# Field compass (font_dds.cns compass, 180x152 8888): wood tiles with a red (N) or black glyph in a gold outline; letters face outward like the kanji
+57	1	95	31	tile0	北	N	24
+120	59	152	92	tile270	東	E	24
+62	119	94	151	tile180	南	S	24
+0	60	32	93	tile90	西	W	24

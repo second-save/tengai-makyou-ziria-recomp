@@ -11,6 +11,8 @@ the Japanese it replaces:
           disc colour and the letters drawn in the glyph colour
   light   light or coloured letters with a dark outline
   vword   vertical label: the English drawn rotated, reading top to bottom
+  tileN   glyph on a coloured tile (compass): painted over, letter turned N
+          degrees counter-clockwise
 Font: EB Garamond (tools/fonts, OFL; docs/fonts.md).
 """
 import os
@@ -121,6 +123,43 @@ def redraw(src, table, out):
             size = fit('HP', ib[2] - ib[0], ib[3] - ib[1], True, 40)[0].size
             draw_text(img, ib, en, glyph, None, 0, True, size)
             continue
+        if kind.startswith('tile'):
+            # tileN: a glyph on a coloured tile (the compass), turned N degrees
+            # counter-clockwise. The glyph's pixels are painted over with the
+            # tile colour (a blurred copy of the rest, so the bevel stays) and
+            # the letter drawn in the glyph colour, turned the same way.
+            angle = int(kind[4:] or 0)
+            h, w = a.shape
+            yy, xx = np.mgrid[0:h, 0:w]
+            edge = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+            band = (edge >= 2) & (edge <= 4) & (a > 200)  # the tile face, not the glyph
+            tile = np.array(sample(px, band))
+            inside = edge >= 3
+            rgb = px[:, :, :3].astype(int)
+            # The glyph: a core colour (red, black) in a gold outline.
+            gold_mask = inside & (rgb[..., 0] > 170) & (rgb[..., 1] > 130) & (rgb[..., 2] < 110)
+            gold = np.array(sample(px, gold_mask)) if gold_mask.sum() > 5 else np.array((230, 190, 60, 255))
+            d_tile = np.abs(rgb - tile[:3]).sum(2)
+            d_gold = np.abs(rgb - gold[:3]).sum(2)
+            score = np.minimum(d_tile, d_gold)
+            far = inside & (a > 200)
+            glyph = sample(px, far & (score >= np.percentile(score[far], 90)))
+            # Repaint the whole inside from the border inwards (the glyph's
+            # soft edges and glow went past any mask at this size).
+            work = px[:, :, :3].astype(float)
+            work[inside] = tile[:3]
+            for _ in range(40):
+                blur = np.array(Image.fromarray(work.astype(np.uint8)).filter(ImageFilter.BoxBlur(1))).astype(float)
+                work[inside] = blur[inside]
+            region = px.copy()
+            region[inside, :3] = work[inside].astype(np.uint8)
+            img.paste(Image.fromarray(region), box[:2])
+            ib = (int(w * 0.1), int(h * 0.1), w - int(w * 0.1), h - int(h * 0.1))
+            letter = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+            draw_text(letter, ib, en, glyph, None, 0, True, size,
+                      outline=tuple(int(v) for v in gold))
+            img.alpha_composite(letter.rotate(angle), box[:2])
+            continue
         if kind == 'light':
             opaque = a > 200
             cut = np.percentile(lum[opaque], 60) if opaque.any() else 400
@@ -138,7 +177,7 @@ def redraw(src, table, out):
             fill = sample(px, (a > 200) & (lum < 450))
             draw_text(img, box, en, fill, halo, 1, True, 40, rotate=True)
         elif kind == 'banner':
-            draw_text(img, box, en, fill, (240, 230, 200, 230), 3, True, 80)
+            draw_text(img, box, en, fill, (240, 230, 200, 230), 3, True, size if len(cols) > 7 else 80)
         else:
             draw_text(img, box, en, fill, halo, 1, False, size)
     img.save(out)
