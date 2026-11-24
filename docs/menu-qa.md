@@ -4,14 +4,15 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 
 ## To fix in text (after the consistency pass)
 - [x] Settings list: Music / Controls / Gameplay / Back (checked in game).
-- [ ] Status equipment labels 武器：兜：鎧：履物：飾り： at col 0, names drawn from col 3: labels <=3 glyphs ("Wpn", "Hd", "Bdy", "Ft", "Acc") or names overwrite them.
-- [ ] Scroll description title: name field 7 cells before "Cost/" (col 7): scroll names <=7 glyphs there (鬼火 "Will-o'-Wisp" cut to "Will-o'"); user field at col 13 is 4 cells: 自/綱/大 -> "J"/"T"/"O" (now "Jiraiya" cut to "Jira").
-- [ ] Tactics: 操作 "Control" collides with the cursor of the next field at col 5: <=4 glyphs ("Mode").
-- [ ] "（戦闘時）" "(Battle)" at col 17 of the scroll title: shows "(Battl e)"; check width.
+- [x] Status equipment labels: Wpn/Hd/Bdy/Ft/Acc in text/en.tsv (2026-11-22).
+- [x] Scroll title: 鬼火 "Wisp", users J/T (2026-11-22, in text/en.tsv).
+- [x] Tactics 操作: "Mode" (in text/en.tsv).
+- [x] Scroll cost "Cost/{0200}" pushed the digits under the user field (col 13): now "TP/" (3 cells like 消費／); the cost shows (2026-11-24).
+- [ ] "（戦闘時）" "(Battle)" at col 17 of the scroll title: still "(Battl e)" (2026-11-24); laid twice at col 17 (8219E0B4, 8219E0DC), cause not found.
 
 ## Engine / not text
 - [ ] Save confirm "０２番のデータから再開します" and "1段" are composed with sprintf-style formatting (full-width digits), not the expander: format strings never pass a hook. Find the formatter (or hook its callers) to translate the format.
-- [ ] Status screen equipment names go through a path without proportional spacing (grid-spaced, wrap into the next row past ~10 glyphs): likely placed glyph by glyph (sub_822BE6C8?); labels now Wpn/Hd/Bdy/Ft/Acc.
+- [x] Status screen equipment names: `{0231}` variable + sub_822BE6C8 re-placing (see Shops); fixed 2026-11-24.
 - [ ] Some windows are allocated by other routines (settings 10x4, item list 16x30): not widened.
 - [ ] Images: command list, tab headers, 所持金/経過時間, badges, name plates.
 
@@ -20,7 +21,17 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Tutorial pages: {0210} Y icon line, larger centred titles, previous page leftovers (clear routine widened).
 - [ ] Tutorial titles longer than the game's 25-cell run: the tail ("ders]") sits higher; y copy didn't hold (set elsewhere per frame).
 - [ ] Images: command ring (戦闘/攻撃...), formation name (無形の陣), 自動, results screen header and stat badges.
-- [ ] Shops: warp into buildings spawns outside the walls (spawn comes from the door trigger); shop UI not checked.
+- [x] Shops reached by walking (2026-11-22): Tsuchiura storehouse is map 21,106 (預り所; door with 道 on it, west of the inn, facing west). Warping into a building still spawns in the void. The stick follows the camera, which turns as you walk: steer with a screenshot after each move.
+
+## Shops (2026-11-22)
+- [x] **Names from `{0230}`..`{0234}` variables were grid-spaced and cut** (status equipment, Equip screen; storehouse and shop lists likely the same). The layout expands these codes itself (an id in a global -> table entry -> name), so the spacing hook saw no Latin letter and skipped them; then `sub_822BE6C8` re-placed the run on a fixed step, cut at the Japanese length. Fixed in the glue (VarText follows them; a 6C8 hook extends the run and puts the spacing back). Checked in game 2026-11-24: status, Equip, Items, Scrolls. **Shop and storehouse lists not rechecked** (couldn't walk back there).
+- [ ] Storehouse "Stored Items 1/24" header scrambled ("Stored Im s  t e1／24") and the party name in the list ("J aiyra"): same path.
+- [ ] Images: storehouse header 預り所 + tabs 持物/巻物/お金; shop header 雑貨 + tabs 買う/売る.
+- [ ] 両 after prices and the 所持金 label in the shop money box: Japanese (not in exe_ja.tsv as strings; drawn by the same path or a texture).
+- [ ] Town compass (北東南西): texture, Japanese.
+- [x] Typed prompts lost their last mark: the box types one call a character, and a tail with no Latin letter ("？", "．") went to its grid column (col 43 = outside the box, col 16 = "Which will it be      ?"). Fixed in the glue (follows the pen).
+- [x] Japanese ruby over English ("M oney" with きんす): the furigana dictionary has 263 readings with a digit prefix (3きんす, 94じらいあ) the redirect didn't recognise, so 金子 -> "Money", 自来也 -> "Jiraiya" etc. got ruby wherever the English appeared. Fixed (redirects 3500 -> 3237); not yet seen in game.
+- [x] Storehouse prompt shortened: "Whose {0210} to store or take back?".
 - [x] Dialogue name plates: no 9-glyph cap (a space is a blank record, +48 == 1, which stopped the plate spacing); plates now spaced at their scale. The plate graphic is ~310 px: 10 longer names shortened (Inn Daughter, Roving Samurai, Mech Soldier...); map 099's "Masakado and the Fire Clan" left long (test map).
 - [x] Furigana dictionary (word/reading pairs in .data) excluded from the table redirect: it put つちうらまち over "Tsuchiura" in dialogue.
 

@@ -34,14 +34,22 @@ def font(size, bold):
     return _cache[key]
 
 
+# A long word is drawn narrower (down to this width ratio) before it is drawn
+# smaller: the boxes are sized for two or three kanji, and shrinking a word
+# like "Settings" to fit one made the labels hard to read (user, 2026-11-24).
+SQUEEZE = 0.65
+
+
 def fit(text, w, h, bold, max_size):
+    """(font, bbox, x scale): the largest size whose height fits h and whose
+    width fits w when squeezed by at most SQUEEZE."""
     for size in range(max_size, 6, -1):
         f = font(size, bold)
         x0, y0, x1, y1 = f.getbbox(text)
-        if x1 - x0 <= w and y1 - y0 <= h:
-            return f, (x0, y0, x1, y1)
+        if y1 - y0 <= h and (x1 - x0) * SQUEEZE <= w:
+            return f, (x0, y0, x1, y1), min(1.0, w / max(1, x1 - x0))
     f = font(7, bold)
-    return f, f.getbbox(text)
+    return f, f.getbbox(text), 1.0
 
 
 def sample(px, mask):
@@ -58,21 +66,27 @@ def draw_text(img, box, text, fill, halo, halo_px, bold, max_size, outline=None,
         return
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
-    f, (bx0, by0, bx1, by1) = fit(text, w - 2 * halo_px, h - 2 * halo_px, bold, max_size)
-    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    tx = x0 + (w - (bx1 - bx0)) // 2 - bx0
-    ty = y0 + (h - (by1 - by0)) // 2 - by0
+    f, (bx0, by0, bx1, by1), sx = fit(text, w - 2 * halo_px, h - 2 * halo_px, bold, max_size)
+    # Draw into a tile around the text (room for halo and outline), squeeze
+    # it to sx of its width, then centre it in the box.
+    pad = halo_px * 2 + 3
+    tw, th = bx1 - bx0 + 2 * pad, by1 - by0 + 2 * pad
+    tile = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+    org = (pad - bx0, pad - by0)
     if halo_px:
-        glow = Image.new('RGBA', img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).text((tx, ty), text, font=f, fill=halo,
+        glow = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).text(org, text, font=f, fill=halo,
                                   stroke_width=halo_px, stroke_fill=halo)
-        layer = Image.alpha_composite(layer, glow.filter(ImageFilter.GaussianBlur(halo_px / 2)))
-        d = ImageDraw.Draw(layer)
+        tile = Image.alpha_composite(tile, glow.filter(ImageFilter.GaussianBlur(halo_px / 2)))
+    d = ImageDraw.Draw(tile)
     if outline:
-        d.text((tx, ty), text, font=f, fill=fill, stroke_width=2, stroke_fill=outline)
+        d.text(org, text, font=f, fill=fill, stroke_width=2, stroke_fill=outline)
     else:
-        d.text((tx, ty), text, font=f, fill=fill)
+        d.text(org, text, font=f, fill=fill)
+    if sx < 1:
+        tile = tile.resize((max(1, round(tw * sx)), th), Image.LANCZOS)
+    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    layer.alpha_composite(tile, (x0 + (w - tile.width) // 2, y0 + (h - th) // 2))
     img.alpha_composite(layer)
 
 
@@ -101,9 +115,10 @@ def redraw(src, table, out):
             region = px.copy()
             region[inner] = disc
             img.paste(Image.fromarray(region), box[:2])
-            ib = (box[0] + int(w * 0.2), box[1] + int(h * 0.22), box[2] - int(w * 0.2), box[3] - int(h * 0.22))
-            # one size per badge size: fitted to "Mm", so every label matches
-            size = fit('Mm', ib[2] - ib[0], ib[3] - ib[1], True, 40)[0].size
+            ib = (box[0] + int(w * 0.15), box[1] + int(h * 0.18), box[2] - int(w * 0.15), box[3] - int(h * 0.18))
+            # one size per badge size: fitted to "HP" (the widest label, a
+            # little squeezed), so every label matches and fills the disc
+            size = fit('HP', ib[2] - ib[0], ib[3] - ib[1], True, 40)[0].size
             draw_text(img, ib, en, glyph, None, 0, True, size)
             continue
         if kind == 'light':

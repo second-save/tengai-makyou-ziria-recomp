@@ -1,12 +1,12 @@
 # Field menu frames (1080x584 DXT5): command list and money/time panel labels
-599	255	657	293	word	持物	Items	18
-672	255	728	293	word	巻物	Scrolls	18
-745	255	799	293	word	装備	Equip	18
-817	255	871	293	word	奥義	Arts	18
-888	255	944	293	word	状態	Status	18
-959	255	1018	293	word	指令	Orders	18
-599	296	656	331	word	設定	Settings	18
+599	255	657	293	word	持物	Items	31
+672	255	728	293	word	巻物	Scrolls	31
+745	255	799	293	word	装備	Equip	31
+817	255	871	293	word	奥義	Arts	31
+888	255	944	293	word	状態	Status	31
+959	255	1018	293	word	指令	Orders	31
+599	296	656	331	word	設定	Settings	31
 674	296	767	331	word	所持金	Money
 785	296	810	331	word	両	ryo
 828	296	950	331	word	経過時間	Play Time
-962	296	1017	331	word	中断	Quit	18
+962	296	1017	331	word	中断	Quit	31

@@ -7487,14 +7487,14 @@ d1347a06667f249c	{0224}, that's wrong, I'm afraid.{w}{p}
 0cd7e6aa9a6a84ce	Tsukuba, Banmo, Rikuu, Mutsu Province{n}Shinano Province, Fuji Province, Sagami{n}Chiba Province, Musashi Province{w}{p}Edo, Edo Castle, Under Edo Castle{n}Altar Under Edo Castle, Dark Edo, City of Fire{n}City of Fire Palace, City of Fire Temple{w}{p}Tsuchiura, Tsuchiura Castle, Mito{n}Mito Castle, Utsunomiya, Utsunomiya Castle{n}Shirakawa, Shirakawa Castle, Yonezawa{w}{p}Yonezawa Castle, Taga, Taga Castle, Hirosaki{n}Hirosaki Castle, Tsuchizaki, Tsuchizaki Castle{n}Matsumoto, Matsumoto Castle{w}{p}Kofu, Kofu Castle, Gotemba{n}Odawara, Odawara Castle, Kamakura{n}Kamakura Castle, Kururi, Kururi Castle{w}{p}Maebashi, Maebashi Castle, Oshi{n}Oshi Castle, Kawagoe, Kawagoe Castle{n}Iwatsuki, Iwatsuki Castle{w}{p}
 5e745fe5b77883f8	Tsukuba, Itako Village, Kurobone Village{n}Kurobone Mine, Ota Village, Hiraizumi Village{n}Konjikido, Naruko Village, Nekoma Village{w}{p}White Turtle, White Crane, Kamikochi Village{n}Zenkoji Temple in Nagano Village, Kamisuwa{n}Shimosuwa, Numazu Village, Mishima{w}{p}Shuzenji Village, Nanbanya, Kanagawa Village{n}Rokugo Village, Miura Village, Chiba Village{n}Yahata Village{w}{p}
 b52e30a909bafcd9	Sukayu Hot Springs, Zao Hot Springs, Atami{n}Toride Bridge, Kuji Barrier, Shirakawa{n}Nakoso Barrier, Mogami crossing, Landing{w}{p}Mount Hakone, Hakone Barrier{n}Kumogiri's hideout 1, Hideout 2, Hideout 3{n}Hideout 4, Hideout 5, Hideout 6, Hideout 7{w}{p}Hideout 8, Kashima Shrine, Katori Shrine{n}Futarasan, White Hawk, Saruta Shrine{n}Fuji Sengen Grand Shrine, its Maemiya{w}{p}Fuji Sengen Okumiya, Byakko Shrine{n}Fujimi Shrine, and the shrines of the{n}White Centipede, White Whale, White Horse{w}{p}Shrines of the White Horse, White Owl,{n}White Wolf, White Tanuki, White Otter{n}and White Flying Squirrel{w}{p}Mount Tsukuba, Ashikaga School, Ueda Fort{n}Takkoku Cave, Mount Osore, Tosaminato{n}Mount Togakushi, Kamakura Colosseum{w}{p}Yoro Falls, Centipede Palace, Abukuma Cave{n}Adachigahara, Kurozuka, Jasen Cave{n}Mount Haguro, Mount Yudono{w}{p}Mount Gassan, Mirror Treasury, Enzan{n}Tunnel, Aokigahara, Fugaku Wind Cave{n}Mount Fuji, Gokumon Island, Yabushirazu{w}{p}Usui Pass, Mount Takao{w}{p}
-c0eb2be3ff97e308	Wisdom -{0203}{0300}{0209}
-5b2969cddb27f429	Wisdom {0203}{0300}{0209}
-7f4b97fe154a5db3	Speed -{0203}{0300}{0209}
-10d3502cf641c64a	Speed {0203}{0300}{0209}
-217682cc57117e37	Defense -{0203}{0300}{0209}
-614ed95bcbd8de86	Defense {0203}{0300}{0209}
-2da955f84a5166c3	Attack -{0203}{0300}{0209}
-daaf1b04fdfa26ba	Attack {0203}{0300}{0209}
+c0eb2be3ff97e308	Wisdom -{02030300}{0209}
+5b2969cddb27f429	Wisdom {02030300}{0209}
+7f4b97fe154a5db3	Speed -{02030300}{0209}
+10d3502cf641c64a	Speed {02030300}{0209}
+217682cc57117e37	Defense -{02030300}{0209}
+614ed95bcbd8de86	Defense {02030300}{0209}
+2da955f84a5166c3	Attack -{02030300}{0209}
+daaf1b04fdfa26ba	Attack {02030300}{0209}
 6aedba681b8645a3	Thank you very much!{n}Please come again.
 720881e4dc62d4e7	Anything else to sell?
 1f47530f432f34e1	Anything else to buy?
@@ -7523,7 +7523,7 @@ d35b8d66c7e34972	Withdraw {02000700} ryo.{n}Is that all right?
 29b0a25bab55bc26	Set the amount to withdraw.
 45a149e7a9af79aa	Set the amount to deposit.
 7fced5b27801fdeb	Which will it be?
-bebb2975866d6df4	Whose {0210} will you hand over or take back?
+bebb2975866d6df4	Whose {0210} to store or take back?
 cc488dfc00665657	It costs nothing,{n}so use us freely.
 c46f8262a87e01b7	Welcome! This is the storehouse.{n}What can I do for you?
 830ec561b664e068	Deposit{n}Withdraw
@@ -7556,9 +7556,9 @@ de13f6242e87bdbb	"{0303}{0231}{03ff}" stored in the storehouse!!{w}
 5ef26a7c03e13f9f	{0210} got{n}"{0303}{0231}{03ff}"!!{w}
 8c124c8a25b13f1e	Item Name   Required G
 f62afeed7724b5fd	Unregistered
-77ba581f37fbdaa9	Oni Tournament #{0203}{02000209}
-feff9c1e9aeeb51c	Shadow Oni Tournament #{0203}{02000209} Ranking{0204}{n}Rank {0209} prize
-f855f78d402e5c0f	Shadow Oni Tournament #{0203}{02000209} Ranking{0204}{n}Rank {0209}
+77ba581f37fbdaa9	Oni Tournament #{02030200}{0209}
+feff9c1e9aeeb51c	Shadow Oni Tournament #{02030200}{0209}: Rank {02040100}{0209} prize
+f855f78d402e5c0f	Shadow Oni Tournament #{02030200}{0209}: Rank {02040100}{0209}
 3cbfb0dfceaf803f	{0503005a0016}Sorry, but ya can't yet{n}claim that item.{0503005a0012}{w}
 c6de0672be952f5e	{0503005a0016}That item has{n}already been claimed.{0503005a0012}{w}
 bd1d001331d7ae2b	{0503005a0016}Congratulations! Ya can{n}claim that item.{0503005a0012}{w}
@@ -7568,8 +7568,8 @@ a651a19a587f0a05	{0503005a0016}Get the item from Download{n}in the online menu, 
 9b2cfa9558579da1	{0503005a0016}Sorry, but that item is sold out.{n}Ya can't claim it.{0503005a0012}{w}
 2bfda0bcd1343a7e	{0503005a0016}Pick the goods ya want, if ya please.{0503005a0012}
 e75d4aef7e94ff55	{0503005a0016}Welcome, welcome!{n}This here is Ashimoto Shop.{0503005a0012}{w}{p}{0503005a0016}Based on your Tengai Makyou ZIRIA{n}Gamerscore, we give out splendid items{n}first come, first served.{0503005a0012}{w}{p}{0503005a0016}Only save files not yet downloaded{n}within one Gamer Profile{n}can be downloaded.{0503005a0012}{w}{p}{0503005a0016}Think of the right to download as first come,{n}first served for each Gamer Profile.{n}Well now, will ya claim one?{0503005a0012}
-be1f8c9bac908058	{050100010145}This year's Shadow Oni Tournament{n}Ranking sign-up hasn't started yet!{n}It's due to start on {0203}{02000209}/{0204}{02000209}.{050100010000}
-38dd8ee142729af2	{050100010145}This year's Shadow Oni Tournament{n}Ranking sign-up has ended!{n}It's due to start on {0203}{02000209}/{0204}{02000209}.{050100010000}
+be1f8c9bac908058	{050100010145}This year's Shadow Oni Tournament{n}Ranking sign-up hasn't started yet!{n}It's due to start on {02030200}{0209}/{02040200}{0209}.{050100010000}
+38dd8ee142729af2	{050100010145}This year's Shadow Oni Tournament{n}Ranking sign-up has ended!{n}It's due to start on {02030200}{0209}/{02040200}{0209}.{050100010000}
 66e584387b9242cb	{050100010145}There were no prizes.{050100010000}{w}
 c5ca78d8fcf80e1e	{050100010145}No items available to download.{050100010000}{w}
 571aeb06c4bae6a6	{050100010145}You haven't uploaded your results.{050100010000}{w}
@@ -8993,9 +8993,9 @@ ffcad4798d433071	{0210} held {0212} up to the sky{n}
 8e4452ebb7415065	{0211}'s poison was cured!
 a8086fe7366e3f3a	{0211}'s acid was cured!
 bbb36a774a2e6bda	{0211}'s TP was fully restored!
-375265f287bb4b78	{0211} recovered {0204}{0400}{0209} TP!
+375265f287bb4b78	{0211} recovered {02040400}{0209} TP!
 688f73eec68e7149	{0851}{0211}'s HP was fully restored!
-0484c27c849ad992	{0851}{0211} recovered {0203}{0400}{0209} HP!
+0484c27c849ad992	{0851}{0211} recovered {02030400}{0209} HP!
 99de0023815dfe11	{0210} gave {0212} to everyone
 052c080c377e3435	{0210} gave {0212} to {0211}{n}
 35a63293f0c8d6c7	{0210} drank {0212}{n}
@@ -9129,10 +9129,10 @@ bb1d213d3584ede5	Set{0208}{02002200}{0209}/{0208}{02012200}{0209}
 24304af6fdfd7b76	JT
 d0fb78b8293597ce	T
 36b61bd2089e9190	J
-8d6ca63bee3832f2	{0210}Wis{0211}{0203}{0300}{0209}
-3cb01063b2554659	{0210}Spd{0211}{0203}{0300}{0209}
-d37815a5784bb771	{0210}Def{0211}{0203}{0300}{0209}
-b2700c93e2f3c911	{0210}Atk{0211}{0203}{0300}{0209}
+8d6ca63bee3832f2	{0210}Wis{0211}{02030300}{0209}
+3cb01063b2554659	{0210}Spd{0211}{02030300}{0209}
+d37815a5784bb771	{0210}Def{0211}{02030300}{0209}
+b2700c93e2f3c911	{0210}Atk{0211}{02030300}{0209}
 23d4977ea4456cd2	Removes all of {0210}'s equipment.{n}Are you sure?
 bacc7b7632fbef7a	Changes {0210}'s equipment.{n}Are you sure?
 b2216eca1ff1a29d	Removes all current equipment.{n}(Select a character.)
@@ -9149,7 +9149,7 @@ b8f45b5ae4d153b0	Armor
 b9fed05edc683ff5	Helmet
 78f1925bf0e6ebb1	Weapon
 e0cb73d421ba436b	Use {0232} on whom?
-693741e1dc84c233	Cost/{02002200}
+693741e1dc84c233	TP/{02002200}
 75e2ba6012d7f77f	Hand over the scrolls you hold.{n}Choose which scrolls to pass on.
 e499863ffb98d9e7	(Anytime)
 4751d26119666d78	(Battle)
@@ -9303,7 +9303,7 @@ c5d34cf03c5bdbc9	{0851}{0211} was fully revived!
 0d49f6b6e3ba9cd7	{0851}{0211}'s HP and TP were fully restored!{n}
 f80324017e347535	{0211}'s HP fell to 1!
 8eea1df7deea3c1e	{0211}'s HP was fully restored!
-e3bdc6ed6a85861d	{0211} recovered {0203}{0400}{0209} HP!
+e3bdc6ed6a85861d	{0211} recovered {02030400}{0209} HP!
 4e33783288787d1c	A white snake seemed to swallow {0210}'s party
 0b23a872512ed2ca	It felt as if a white snake swallowed {0210} whole
 b45f3a685c54be1b	{0210} stomped {0212} to pieces!!{n}
@@ -9748,8 +9748,8 @@ e6d4a798678786aa	Weak:Snake Bow
 e2c825661490d66c	Weak: Hairpin
 e8f22d23f0a46f95	Weak: Kumokiri
 232d96058e8da1fb	Drops:
-7031ca3860979ab0	Money: {0203}{0700}{0209}
-10a5f149d8e3e991	Virtue: {0203}{0700}{0209}
+7031ca3860979ab0	Money: {02030700}{0209}
+10a5f149d8e3e991	Virtue: {02030700}{0209}
 137743d67770581f	Resistances:
 0e5118086fc4c440	Arts Learned
 0e3d22e5e65b9a41	Is this OK?
@@ -9866,14 +9866,12 @@ da8fe32567c23eb9	Items
 8a3dca21fc23fb3a	coins
 fec603e000c15b24	Coins Held
 20e09cc4ad43151e	Return to the title screen.{n}Are you sure?{n}{n}Yes{n}No
-487318666b12ce5e	: Overwrite this slot?
 134935b1ad0c2777	Choose where to save your data.{n}Select{040a}{040b}  Switch Page{0404}{0405}  OK{0400}  Back{0401}{n}Select Storage Device{0403}
 d9718a1ade87ee27	Failed to save the data.{n}What would you like to do?{n}{n}Select a storage device{n}Return without saving
 3fac4a0567a99779	Saving data.{n}Do not remove or insert storage devices{n}or turn off the console.
 2da406edb799b669	The storage device was removed.{n}What would you like to do?{n}{n}Select a storage device{n}Return without saving
 1e0c70b97a490670	No gamer profile is selected.{n}{n}You can't save unless you{n}select one. Is that OK?{n}{n}Select a gamer profile{n}Return without saving
 0c28e1803d6c4ec1	No storage device is selected.{n}{n}You can't save without{n}selecting one. Is that OK?{n}{n}Select a storage device{n}Return without saving
-412a59739bedae4c	Resume from save {0209}.{n}Is that OK?
 ccc6256811bdce96	Choose the save data to resume your game.{n}Select{040a}{040b}  Switch Page{0404}{0405}  OK{0400}  Back{0401}{n}Select Storage Device{0403}
 5d0544f2d1804d1f	The storage device was removed.{n}What would you like to do?{n}{n}Select a storage device{n}Return without loading
 308a14942eb33e37	Failed to load the save data.{n}What would you like to do?{n}{n}Select a storage device{n}Return without loading
@@ -9972,7 +9970,7 @@ f1420784de9c25c7	How many coins will you exchange?
 4b52264021b35f67	Anything else to exchange?
 c4a9af02c1bb8453	Welcome!{n}This is the Prize Exchange.{n}Would you like to use it?
 fe3984da9c4ebf5d	Coins to Buy
-b6ebc440a7d07a14	1 coin = {0203}{02000209} ryo
+b6ebc440a7d07a14	1 coin = {02030200}{0209} ryo
 50ed7a49dc3fafba	Not enough materials.{w}
 e639a33a9020fbef	Anything else to make?
 41fee8103244737f	Materials: {0210}, {0211},{n}{0212} and {0213}.{n}Make {0214}?
@@ -10581,3 +10579,23 @@ cd582fdfd7ceda72	Twin Cut
 40c19e4eb42519bb	Shreds the enemy with vacuum waves.
 d2e68bfb31a2567f	Apex Air Cut
 5fe18032cc27f3a5	True Air Cut
+23726577c1537d55	Resume from save {02031200}{0209}?
+da1be896050a6af4	Save data already exists here.{n}Overwrite save {02031200}{0209}?
+165d5ea1ed965d0c	Lv {02032200}{0209}
+fd71062c332e5ee4	Wi {02032300}{0209}
+a77312c93cdc313f	Sp {02032300}{0209}
+0a89b53f9fec909b	Df {02032300}{0209}
+3389da673438816f	At {02032300}{0209}
+c24c8a2f4f61cc74	Free{02032200}{0209}
+86465d0a1f761846	HP{02032400}{0209}/{02042400}{0209}
+b1f643677fd65cff	{02032700}{0209} ryo
+35785c5902ba4c03	{02032700}{0209} coins
+c157cc4668b5b289	Free {02032200}{0209}
+cf4a4be3d2f606f3	{02031700}{0209} coins
+a9f002e40eda4c8e	Withdraw {02031700}{0209} ryo
+d0818cb73bb23969	Deposit {02031700}{0209} ryo
+d40ba36cfbea78a8	Stored {02031700}{0209} ryo
+662b03f549ed4c11	Money {02031700}{0209} ryo
+bb9f98e210f5c7db	{0209}Defeated{02032400}{0209}
+62be69356c6487f2	{0209}{02032300}{0209} to go
+beb4da8409f8f76c	Left{02032400}{0209}/{02042400}{0209}

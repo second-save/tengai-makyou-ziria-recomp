@@ -232,7 +232,8 @@ namespace {
 int ArgBytes(uint8_t c, uint8_t s) {
   switch (c << 8 | s) {
     case 0x0100: case 0x0101: case 0x0102: return 0;
-    case 0x0200: case 0x0201: case 0x0202: case 0x0221: case 0x0222:
+    case 0x0200: case 0x0201: case 0x0202: case 0x0203: case 0x0204:
+    case 0x0221: case 0x0222:
     case 0x0223: case 0x0235: case 0x0236: return 2;
     case 0x0501: case 0x0503: case 0x0504: case 0x0505: case 0x0510: return 4;
     case 0x0600: case 0x0630: return 2;
@@ -326,10 +327,12 @@ TextTable* LoadTextTable(XCtx* x) {
     memcpy(&v, mem + a, 4);
     return __builtin_bswap32(v);
   };
-  // A bare hiragana string (no sort prefix): a furigana dictionary reading.
+  // A hiragana string, maybe after ASCII digits (3きんす, 94じらいあ): a
+  // furigana dictionary reading.
   auto furigana = [&](uint32_t v) {
     if (v - 0x82000400 >= 0x12e9d4) return false;
     const uint8_t* p = mem + v;
+    while (*p >= '0' && *p <= '9') p++;
     int n = 0;
     for (; p[0] == 0x82 && p[1] >= 0x9f && p[1] <= 0xf1; p += 2) n++;
     return n > 0 && p[0] == 0;
@@ -599,6 +602,85 @@ bool IsEnglish(const uint8_t* p) {
   return false;
 }
 
+// Layout codes that lay out a string in place (sub_822C1FA0's 02 xx cases).
+bool IsVariable(uint16_t code) {
+  return (code >= 0x0210 && code <= 0x0217) ||
+         (code >= 0x0230 && code <= 0x0232) || code == 0x0234;
+}
+
+// The string a variable lays out, or 0. 02 10..02 17: a pointer in a slot at
+// 0x82C40000 + offset (a name, a button icon). 02 30..02 32: the name (+0) of
+// entry id (a global; 0xFFFF = none) in a table, as sub_8217D090 / D868 /
+// 82181130 index it (equipment names on the status screen, shop lists).
+// 02 34: the string at [[0x82B6B6B0]]. (02 33 takes its id from the layout's
+// stack: not followed.)
+uint32_t VarText(uint8_t* base, uint16_t code) {
+  static constexpr int kVarSlot[8] = {-8800, -13936, -8960, -9044,
+                                      -8980, -8788,  -8816, -8976};
+  struct Table {
+    uint32_t id, table, size;
+  };
+  static constexpr Table kTables[3] = {{0x82C4C994, 0x826E2D30, 44},
+                                       {0x82C4DCF4, 0x826DE2F0, 72},
+                                       {0x82C4DD9C, 0x826E42E8, 64}};
+  uint32_t v = 0;
+  if (code >= 0x0210 && code <= 0x0217) {
+    v = PPC_LOAD_U32(0x82C40000u + kVarSlot[code - 0x0210]);
+  } else if (code >= 0x0230 && code <= 0x0232) {
+    const Table& t = kTables[code - 0x0230];
+    const uint32_t id = PPC_LOAD_U32(t.id);
+    if (id != 0xffff) v = PPC_LOAD_U32(t.table + id * t.size);
+  } else if (code == 0x0234) {
+    const uint32_t q = PPC_LOAD_U32(0x82B6B6B0u);
+    if (q) v = PPC_LOAD_U32(q);
+  }
+  return v && MeasureMessage(base + v, 4096) ? v : 0;
+}
+
+// The cells the layout lays for 02 03 / 02 04 (a number, format byte f):
+// sub_822BEF28's sprintf: f & 0x10 "%0Nd", f & 0x20 "%Nd", else "%d" (N =
+// f & 15, at most 8), one cell a character; written as full-width glyphs
+// (digits, space, minus) into out. Returns the byte length.
+int FormatNumber(uint8_t f, int32_t v, uint8_t* out) {
+  const int width = f & 15;
+  if ((f & 0x30) && width > 8) return 0;
+  char s[16];
+  if (f & 0x10) {
+    snprintf(s, sizeof s, "%0*d", width, v);
+  } else if (f & 0x20) {
+    snprintf(s, sizeof s, "%*d", width, v);
+  } else {
+    snprintf(s, sizeof s, "%d", v);
+  }
+  int n = 0;
+  for (const char* c = s; *c; c++) {
+    if (*c == ' ' || *c == '-') {
+      out[n++] = 0x81;
+      out[n++] = *c == ' ' ? 0x40 : 0x7c;
+    } else {
+      out[n++] = 0x82;
+      out[n++] = uint8_t(0x4f + *c - '0');
+    }
+  }
+  return n;
+}
+
+// English text, or a variable in it that lays out English (an item name).
+bool LaysEnglish(uint8_t* base, const uint8_t* p, const uint8_t* end) {
+  if (IsEnglish(p)) return true;
+  uint16_t code;
+  while (p < end) {
+    const int t = NextToken(p, &code);
+    if (t < 0) return false;
+    if (t == 0 && IsVariable(code)) {
+      if (const uint32_t v = VarText(base, code); v && IsEnglish(base + v)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 // The name plate: row 3 of the dialogue grid, pixel positions (+48 == 2),
 // filled from the speaker's name when the message's 05 01 code is laid out.
 // The name is the last plain text the expander produced; respace the plate when
@@ -852,26 +934,29 @@ PPC_FUNC(sub_822C1FA0) {
     fprintf(stderr, "recomp: layout w %08x col %d row %d flags %x ret %08x n %u type %u x %g\n",
             w, col, row, ctx.r8.u32 & 0xff, ctx.r3.u32, stop - text,
             PPC_LOAD_U32(r + 48), LoadF(base, r));
+    const uint16_t c = PPC_LOAD_U16(text);
+    if (IsVariable(c)) {
+      fprintf(stderr, "recomp: layout var %04x -> %08x id %08x\n", c,
+              VarText(base, c), PPC_LOAD_U32(0x82C4DCF4u));
+    }
   }
-  if (stop <= text || stop - text > 4096 || !IsEnglish(base + text)) {
+  auto it = pen_end.find(w);
+  // Typing on from an English call: the tail ("？") may have no Latin letter
+  // but must follow the pen, or it lands on its grid column.
+  const bool goes_on = typing && col > 0 && it != pen_end.end() &&
+                       it->second.row == row && it->second.col == col;
+  if (stop <= text || stop - text > 4096 ||
+      (!goes_on && !LaysEnglish(base, base + text, base + stop))) {
     return;
   }
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
   const uint32_t recs = PPC_LOAD_U32(w + 284);
   const bool dialogue = cols == kWideCols && rows == kDialogueRows;
-  auto it = pen_end.find(w);
-  float pen = col * kCell;
-  if (typing && col > 0 && it != pen_end.end() && it->second.row == row &&
-      it->second.col == col) {
-    pen = it->second.pen;
-  }
+  float pen = goes_on ? it->second.pen : col * kCell;
   const uint8_t* p = base + text;
   const uint8_t* end = base + stop;
   uint16_t code;
-  // 02 10..02 17 lay out a string from a slot at 0x82C40000 + offset in
-  // place (a name, a button icon); follow it like the layout does.
-  static constexpr int kVarSlot[8] = {-8800, -13936, -8960, -9044,
-                                      -8980, -8788,  -8816, -8976};
+  // Variables lay out a string in place; follow it like the layout does.
   const uint8_t* resume = nullptr;
   const uint8_t* resume_end = nullptr;
   for (;;) {
@@ -884,16 +969,26 @@ PPC_FUNC(sub_822C1FA0) {
     }
     const int t = NextToken(p, &code);
     if (t < 0) break;
-    if (t == 0 && code >= 0x0210 && code <= 0x0217 && !resume) {
-      const uint32_t v =
-          PPC_LOAD_U32(0x82C40000u + kVarSlot[code - 0x0210]);
-      if (v && MeasureMessage(base + v, 4096)) {
+    if (t == 0 && (code == 0x0203 || code == 0x0204) && !resume) {
+      // A number the layout formats itself (sub_822BEF28): follow its digits.
+      static uint8_t digits[32];
+      const uint32_t v = PPC_LOAD_U32(code == 0x0203 ? 0x82C4DCC8u : 0x82C4DCF8u);
+      const int n = FormatNumber(p[-2], int32_t(v), digits);
+      resume = p;
+      resume_end = end;
+      p = digits;
+      end = digits + n;
+      continue;
+    }
+    if (t == 0 && IsVariable(code) && !resume) {
+      if (const uint32_t v = VarText(base, code)) {
         resume = p;
         resume_end = end;
         p = base + v;
         end = p + MeasureMessage(p, 4096);
         continue;
       }
+      if (code >= 0x0230) continue;  // no entry: nothing laid
       code = 0x0400;  // laid as one cell (a button icon) all the same
     }
     if (t == 0) {
@@ -1052,6 +1147,45 @@ PPC_FUNC(sub_822BEC48) {
     StoreF(base, first + k * 52,
            x0 + shift + (spaced_x[first + k * 52] - s0) * step);
     PPC_STORE_U32(first + k * 52 + 4, y);  // cells past the game's run too
+  }
+}
+
+// Re-places r8 cells of window r3 from (r4, r5) at pixel positions: x f1,
+// y f2, one step f3 apart (or each cell's size at +32; the float at
+// 0x8204760C means "unset"). The status screen's equipment names (a {0231}
+// variable) and shop lists go through it: a grid again, cut at the Japanese
+// length. Cover the whole English run and put the proportional spacing back.
+PPC_FUNC_IMPL(__imp__sub_822BE6C8);
+PPC_FUNC(sub_822BE6C8) {
+  const uint32_t w = ctx.r3.u32;
+  const int col = ctx.r4.s32, row = ctx.r5.s32;
+  const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+  const uint32_t recs = PPC_LOAD_U32(w + 284);
+  // Still as the layout hook spaced it (a stale entry from older text fails).
+  auto spaced = [&](int c) {
+    const uint32_t r = recs + (row * cols + c) * 52;
+    auto it = spaced_x.find(r);
+    return it != spaced_x.end() && !(PPC_LOAD_U32(r + 48) & 2) &&
+           LoadF(base, r) == it->second;
+  };
+  int n = ctx.r8.s32;
+  const bool ok = col >= 0 && row >= 0 && row < rows && n >= 1 &&
+                  col + n <= cols && spaced(col);
+  if (ok) {
+    while (col + n < cols && spaced(col + n)) n++;
+    ctx.r8.u64 = n;
+  }
+  const float unset = LoadF(base, 0x8204760Cu);
+  const float step_arg = float(ctx.f3.f64);
+  __imp__sub_822BE6C8(ctx, base);
+  if (!ok) return;
+  const uint32_t first = recs + (row * cols + col) * 52;
+  const float step = step_arg != unset ? step_arg : LoadF(base, first + 32);
+  if (!(step > 0)) return;
+  const float s0 = spaced_x[first], x0 = LoadF(base, first);
+  for (int k = 1; k < n; k++) {
+    const uint32_t r = first + k * 52;
+    StoreF(base, r, x0 + (spaced_x[r] - s0) * step);
   }
 }
 
