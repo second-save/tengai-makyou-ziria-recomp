@@ -9,7 +9,9 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Tactics 操作: "Mode" (in text/en.tsv).
 - [x] Scroll cost "Cost/{0200}" pushed the digits under the user field (col 13): now "TP/" (3 cells like 消費／); the cost shows (2026-11-24).
 - [x] "（戦闘時）" "(Battle)" at col 17 of the scroll title: sub_822BE968 offset 6 cells (the Japanese length); now the whole run (2026-11-24, checked).
-- [ ] Arts screen: art name "Flame Toad" shows as "Toad" over "Flame", far right.
+- [x] Arts screen: "Flame Toad" showed as "Toad" over "Flame": sub_822BE820 (pixel place + colour) took 6 cells; now the whole run (2026-11-24, checked).
+
+- [x] Item/scroll users ("J"): full names, right-aligned; initials when the row is too full (2026-11-24, checked).
 
 ## Engine / not text
 - [ ] Save confirm "０２番のデータから再開します" and "1段" are composed with sprintf-style formatting (full-width digits), not the expander: format strings never pass a hook. Find the formatter (or hook its callers) to translate the format.
@@ -25,8 +27,8 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Shops reached by walking (2026-11-22): Tsuchiura storehouse is map 21,106 (預り所; door with 道 on it, west of the inn, facing west). Warping into a building still spawns in the void. The stick follows the camera, which turns as you walk: steer with a screenshot after each move.
 
 ## Shops (2026-11-22)
-- [x] **Names from `{0230}`..`{0234}` variables were grid-spaced and cut** (status equipment, Equip screen; storehouse and shop lists likely the same). The layout expands these codes itself (an id in a global -> table entry -> name), so the spacing hook saw no Latin letter and skipped them; then `sub_822BE6C8` re-placed the run on a fixed step, cut at the Japanese length. Fixed in the glue (VarText follows them; a 6C8 hook extends the run and puts the spacing back). Checked in game 2026-11-24: status, Equip, Items, Scrolls. Shop lists fixed and checked 2026-11-24 ({0233}); storehouse not rechecked.
-- [ ] Storehouse "Stored Items 1/24" header scrambled ("Stored Im s  t e1／24") and the party name in the list ("J aiyra"): same path.
+- [x] **Names from `{0230}`..`{0234}` variables were grid-spaced and cut** (status equipment, Equip screen; storehouse and shop lists likely the same). The layout expands these codes itself (an id in a global -> table entry -> name), so the spacing hook saw no Latin letter and skipped them; then `sub_822BE6C8` re-placed the run on a fixed step, cut at the Japanese length. Fixed in the glue (VarText follows them; a 6C8 hook extends the run and puts the spacing back). Checked in game 2026-11-24: status, Equip, Items, Scrolls. Shop lists fixed and checked 2026-11-24 ({0233}); storehouse checked 2026-11-24.
+- [x] Storehouse "Stored Items 1/24" header scrambled ("Stored Im s  t e1／24"): {0210} was read from the wrong slot (0x82C4xxxx, the game's is 0x82C5xxxx), so "Items" was never spaced. Party name "Jiraiya" and the list fine (2026-11-24, checked).
 - [ ] Images: storehouse header 預り所 + tabs 持物/巻物/お金; shop header 雑貨 + tabs 買う/売る.
 - [ ] 両 after prices and the 所持金 label in the shop money box: Japanese (not in exe_ja.tsv as strings; drawn by the same path or a texture).
 - [x] Town compass (北東南西): redrawn N/E/S/W (text/gfx/compass.tsv), checked in game 2026-11-24.
