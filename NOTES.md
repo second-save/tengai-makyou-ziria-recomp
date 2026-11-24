@@ -350,3 +350,14 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 - Shop UI: one 1288x512 DXT5 texture, loaded in shops: header bar, labels (所持金 両 持物 巻物 宿泊 記録 やめる 買う 売る 所持コイン 改造 お金) and the brush title of every shop type (道具 雑貨 南蛮 武具 宿 茶 預り所 鍛冶 細工 呉服 交換所 闘鬼会 足下商店). `text/gfx/shop_ui.tsv`. Packed; not yet seen in game.
 - font_dds.cns holds its textures compressed (12-texel runs of the compass found, rows never whole): dumping in game is the way to get them.
 - Reaching a shop: the sundries counter opened once while walking the west street by the 武 shop (map stays 21,0); not reproduced. Both save slots load in the inn.
+- Shop UI checked in game 2026-11-24 (Arms, Items headers; Buy/Sell; Money/ryo).
+
+## SHOP LISTS, SCROLL "(Battle)" (2026-11-24)
+- Getting to the shops from the save (Tsuchiura inn, 21,101): walk out of the inn (down the tatami path, then down-left), go east ~2.5 s: the 道具-signed building (two 道 doors) is the item shop **21,104**; the 武具 curtain door beside it, on the street side, is the arms shop **21,103** (the 武 curtain on the other face is a dead door). The camera swings on long moves: move in <=1 s pulses with a screenshot after each. After leaving a shop the camera flips, so "down" walks straight back in. Storehouse (預所 sign, across from the sundries stall) not re-reached.
+- Shop list rows (sub_8225F380): the name is `{0233}` (0x82087584) at col 1, `sub_822BE968` offsets 8 cells by +8 px, the price `{02032700}{0209}両` at col 10, then the game packs the price's 8 cells one at a time (BE968 r8=1, x -12 px a cell).
+- `{0233}`: entry id/kind = two u16 at **0x82C4C9A4** (kind 0: table 0x826E2D30 x44, else 0x826DE2F0 x72, as sub_8217D090 / D868). Followed by the glue's VarText now (the names were grid-spaced).
+- `sub_822BE968(w, col, row, f1, f2, n)`: x/y offset (+8/+12) of n cells (0x8204760C = leave). Glue: extends n over an English run (scroll title "(Battl e)": 6 cells for （戦闘時）); a single-cell call inside English keeps x (the price packing).
+- A field laid where the previous English call on the row still runs (name longer than its 9 cells) starts after that run, drawn at its own column; a field after English on the same row is spaced even without Latin letters (prices).
+- List price is `{02032100}{0209}` (no "ryo": 18 cells a row, waiver in text/waivers.tsv); batches.py allows a number code's width nibble to change.
+- Arts screen (Y > Arts): the art name ("Flame Toad", col 18 of a 64x5 grid) shows as "Toad" over "Flame" far right: not caused by this; open.
+- ZIRIA_CELL_LOG=1: a row's glyph records after each layout / BE968 call.

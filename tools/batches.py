@@ -177,8 +177,10 @@ def problems(jp, en, form, terms):
         out.append('characters other than plain ASCII: %s' % bad)
     if '\t' in en or re.search(r'\\u[0-9a-fA-F]{4}', en):
         out.append('tab or escape in the English')
-    want = [t for t in TAG.findall(jp) if t not in FREE]
-    have = [t for t in TAG.findall(en) if t not in FREE]
+    # A number's field width ({0203 fw 00}: low nibble w) may change to fit.
+    width = lambda t: re.sub(r'^(\{020[34].).', r'\1?', t)
+    want = [width(t) for t in TAG.findall(jp) if t not in FREE]
+    have = [width(t) for t in TAG.findall(en) if t not in FREE]
     if want != have:
         out.append('codes differ (keep every {...} except {n}, same order): JP %s EN %s' % (want, have))
     if form == 'name' and '{n}' in en:

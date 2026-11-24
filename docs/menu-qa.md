@@ -8,7 +8,8 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Scroll title: 鬼火 "Wisp", users J/T (2026-11-22, in text/en.tsv).
 - [x] Tactics 操作: "Mode" (in text/en.tsv).
 - [x] Scroll cost "Cost/{0200}" pushed the digits under the user field (col 13): now "TP/" (3 cells like 消費／); the cost shows (2026-11-24).
-- [ ] "（戦闘時）" "(Battle)" at col 17 of the scroll title: still "(Battl e)" (2026-11-24); laid twice at col 17 (8219E0B4, 8219E0DC), cause not found.
+- [x] "（戦闘時）" "(Battle)" at col 17 of the scroll title: sub_822BE968 offset 6 cells (the Japanese length); now the whole run (2026-11-24, checked).
+- [ ] Arts screen: art name "Flame Toad" shows as "Toad" over "Flame", far right.
 
 ## Engine / not text
 - [ ] Save confirm "０２番のデータから再開します" and "1段" are composed with sprintf-style formatting (full-width digits), not the expander: format strings never pass a hook. Find the formatter (or hook its callers) to translate the format.
@@ -24,13 +25,13 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Shops reached by walking (2026-11-22): Tsuchiura storehouse is map 21,106 (預り所; door with 道 on it, west of the inn, facing west). Warping into a building still spawns in the void. The stick follows the camera, which turns as you walk: steer with a screenshot after each move.
 
 ## Shops (2026-11-22)
-- [x] **Names from `{0230}`..`{0234}` variables were grid-spaced and cut** (status equipment, Equip screen; storehouse and shop lists likely the same). The layout expands these codes itself (an id in a global -> table entry -> name), so the spacing hook saw no Latin letter and skipped them; then `sub_822BE6C8` re-placed the run on a fixed step, cut at the Japanese length. Fixed in the glue (VarText follows them; a 6C8 hook extends the run and puts the spacing back). Checked in game 2026-11-24: status, Equip, Items, Scrolls. **Shop and storehouse lists not rechecked** (couldn't walk back there).
+- [x] **Names from `{0230}`..`{0234}` variables were grid-spaced and cut** (status equipment, Equip screen; storehouse and shop lists likely the same). The layout expands these codes itself (an id in a global -> table entry -> name), so the spacing hook saw no Latin letter and skipped them; then `sub_822BE6C8` re-placed the run on a fixed step, cut at the Japanese length. Fixed in the glue (VarText follows them; a 6C8 hook extends the run and puts the spacing back). Checked in game 2026-11-24: status, Equip, Items, Scrolls. Shop lists fixed and checked 2026-11-24 ({0233}); storehouse not rechecked.
 - [ ] Storehouse "Stored Items 1/24" header scrambled ("Stored Im s  t e1／24") and the party name in the list ("J aiyra"): same path.
 - [ ] Images: storehouse header 預り所 + tabs 持物/巻物/お金; shop header 雑貨 + tabs 買う/売る.
 - [ ] 両 after prices and the 所持金 label in the shop money box: Japanese (not in exe_ja.tsv as strings; drawn by the same path or a texture).
 - [x] Town compass (北東南西): redrawn N/E/S/W (text/gfx/compass.tsv), checked in game 2026-11-24.
-- [ ] Shop UI texture (1288x512: brush titles, Buy/Sell, Money/ryo labels): redrawn and packed (text/gfx/shop_ui.tsv), not yet seen in game.
-- [ ] Shop buy list: item names grid-spaced, run into the prices ("Cooling P30").
+- [x] Shop UI texture (1288x512: brush titles, Buy/Sell, Money/ryo labels): checked in game (Items, Arms).
+- [x] Shop buy/sell lists: names ({0233}) spaced and whole, prices in their column (item shop, arms shop; 2026-11-24).
 - [x] Typed prompts lost their last mark: the box types one call a character, and a tail with no Latin letter ("？", "．") went to its grid column (col 43 = outside the box, col 16 = "Which will it be      ?"). Fixed in the glue (follows the pen).
 - [x] Japanese ruby over English ("M oney" with きんす): the furigana dictionary has 263 readings with a digit prefix (3きんす, 94じらいあ) the redirect didn't recognise, so 金子 -> "Money", 自来也 -> "Jiraiya" etc. got ruby wherever the English appeared. Fixed (redirects 3500 -> 3237); not yet seen in game.
 - [x] Storehouse prompt shortened: "Whose {0210} to store or take back?".

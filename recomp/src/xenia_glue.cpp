@@ -582,6 +582,7 @@ void Spacing(uint16_t code, float pen, float* x, float* advance) {
 struct PenEnd {
   int row, col;
   float pen;
+  int start;  // the column the call started at
 };
 std::unordered_map<uint32_t, PenEnd> pen_end;
 
@@ -605,15 +606,15 @@ bool IsEnglish(const uint8_t* p) {
 // Layout codes that lay out a string in place (sub_822C1FA0's 02 xx cases).
 bool IsVariable(uint16_t code) {
   return (code >= 0x0210 && code <= 0x0217) ||
-         (code >= 0x0230 && code <= 0x0232) || code == 0x0234;
+         (code >= 0x0230 && code <= 0x0234);
 }
 
 // The string a variable lays out, or 0. 02 10..02 17: a pointer in a slot at
 // 0x82C40000 + offset (a name, a button icon). 02 30..02 32: the name (+0) of
 // entry id (a global; 0xFFFF = none) in a table, as sub_8217D090 / D868 /
 // 82181130 index it (equipment names on the status screen, shop lists).
-// 02 34: the string at [[0x82B6B6B0]]. (02 33 takes its id from the layout's
-// stack: not followed.)
+// 02 33: an entry of table 0 (kind 0) or 1 (else), id and kind two u16 at
+// 0x82C4C9A4 (shop and storehouse lists). 02 34: the string at [[0x82B6B6B0]].
 uint32_t VarText(uint8_t* base, uint16_t code) {
   static constexpr int kVarSlot[8] = {-8800, -13936, -8960, -9044,
                                       -8980, -8788,  -8816, -8976};
@@ -629,6 +630,10 @@ uint32_t VarText(uint8_t* base, uint16_t code) {
   } else if (code >= 0x0230 && code <= 0x0232) {
     const Table& t = kTables[code - 0x0230];
     const uint32_t id = PPC_LOAD_U32(t.id);
+    if (id != 0xffff) v = PPC_LOAD_U32(t.table + id * t.size);
+  } else if (code == 0x0233) {
+    const uint32_t id = PPC_LOAD_U16(0x82C4C9A4u);
+    const Table& t = kTables[PPC_LOAD_U16(0x82C4C9A6u) ? 1 : 0];
     if (id != 0xffff) v = PPC_LOAD_U32(t.table + id * t.size);
   } else if (code == 0x0234) {
     const uint32_t q = PPC_LOAD_U32(0x82B6B6B0u);
@@ -663,6 +668,22 @@ int FormatNumber(uint8_t f, int32_t v, uint8_t* out) {
     }
   }
   return n;
+}
+
+// ZIRIA_CELL_LOG=1: a row's glyph records (debug).
+void DumpRow(uint8_t* base, uint32_t w, int row, const char* tag) {
+  static const bool log = getenv("ZIRIA_CELL_LOG");
+  if (!log) return;
+  const int cols = PPC_LOAD_U32(w + 276);
+  const uint32_t recs = PPC_LOAD_U32(w + 284);
+  fprintf(stderr, "recomp: cells %s w %08x r%d:", tag, w, row);
+  for (int c = 0; c < std::min(cols, 20); c++) {
+    const uint32_t r = recs + (row * cols + c) * 52;
+    fprintf(stderr, " [%d x%.2f s%.2f/%.2f f%x t%u]", c, LoadF(base, r),
+            LoadF(base, r + 8), LoadF(base, r + 12), PPC_LOAD_U32(r + 16),
+            PPC_LOAD_U32(r + 48));
+  }
+  fprintf(stderr, "\n");
 }
 
 // English text, or a variable in it that lays out English (an item name).
@@ -918,6 +939,17 @@ PPC_FUNC(sub_822C1FA0) {
   // Flag 1 (the dialogue box, typing): a newline goes to column 0 and calls
   // go on from the last one; else to the column the call started at.
   const bool typing = ctx.r8.u32 & 1;
+  // The cells a field starts at may still hold the English of the field
+  // before it on the row (a shop item name longer than its 9 Japanese cells
+  // runs into the price's). Lay this one in the cells after that run, drawn
+  // where it was meant to be (pen_col).
+  const int pen_col = col;
+  if (auto last = pen_end.find(w); !typing && last != pen_end.end() &&
+      last->second.row == row && last->second.start < col &&
+      col < last->second.col && last->second.col < int(PPC_LOAD_U32(w + 276))) {
+    col = last->second.col;
+    ctx.r4.u64 = col;
+  }
   const int start_col = col;
   if (draw_log) {
     char fn[16];
@@ -945,14 +977,18 @@ PPC_FUNC(sub_822C1FA0) {
   // but must follow the pen, or it lands on its grid column.
   const bool goes_on = typing && col > 0 && it != pen_end.end() &&
                        it->second.row == row && it->second.col == col;
+  // A field after English on the same row (a shop price after the item
+  // name) is spaced too, whatever it holds, so the row reads as one line.
+  const bool follows = !typing && it != pen_end.end() &&
+                       it->second.row == row && it->second.start < pen_col;
   if (stop <= text || stop - text > 4096 ||
-      (!goes_on && !LaysEnglish(base, base + text, base + stop))) {
+      (!goes_on && !follows && !LaysEnglish(base, base + text, base + stop))) {
     return;
   }
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
   const uint32_t recs = PPC_LOAD_U32(w + 284);
   const bool dialogue = cols == kWideCols && rows == kDialogueRows;
-  float pen = goes_on ? it->second.pen : col * kCell;
+  float pen = goes_on ? it->second.pen : pen_col * kCell;
   const uint8_t* p = base + text;
   const uint8_t* end = base + stop;
   uint16_t code;
@@ -995,7 +1031,7 @@ PPC_FUNC(sub_822C1FA0) {
       if (code == 0x0100) {
         row += 1;
         col = typing ? 0 : start_col;
-        pen = col * kCell;
+        pen = (typing ? 0 : pen_col) * kCell;
       } else if (code == 0x0102) {
         row = 0;
         col = 0;
@@ -1024,7 +1060,8 @@ PPC_FUNC(sub_822C1FA0) {
     pen += advance;
     col += 1;
   }
-  pen_end[w] = {row, col, pen};
+  pen_end[w] = {row, col, pen, goes_on ? it->second.start : start_col};
+  DumpRow(base, w, row, "1FA0");
   if (dialogue) {
     FindPlateName(base, w);
     SpacePlate(base, recs);
@@ -1187,6 +1224,36 @@ PPC_FUNC(sub_822BE6C8) {
     const uint32_t r = first + k * 52;
     StoreF(base, r, x0 + (spaced_x[r] - s0) * step);
   }
+}
+
+// Offsets r8 cells of window r3 from (r4, r5) by f1, f2 px (+8, +12; the
+// float at 0x8204760C leaves one as is): the scroll title's "（戦闘時）", 6 cells. English laid by the hook runs past the
+// Japanese length ("(Battl e)"): cover the whole spaced run.
+PPC_FUNC_IMPL(__imp__sub_822BE968);
+PPC_FUNC(sub_822BE968) {
+  const uint32_t w = ctx.r3.u32;
+  const int col = ctx.r4.s32, row = ctx.r5.s32;
+  const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+  const uint32_t recs = PPC_LOAD_U32(w + 284);
+  auto spaced = [&](int c) {  // as the layout hook left it (not stale)
+    const uint32_t r = recs + (row * cols + c) * 52;
+    auto it = spaced_x.find(r);
+    return it != spaced_x.end() && LoadF(base, r) == it->second;
+  };
+  int n = ctx.r8.s32;
+  if (col >= 0 && row >= 0 && row < rows && n >= 1 && col + n <= cols &&
+      spaced(col)) {
+    if (n == 1) {
+      // One cell at a time: the shop list packs a price's digits (x - 12 px
+      // a cell), which the English spacing has done already. Keep x.
+      ctx.f1.f64 = LoadF(base, 0x8204760Cu);
+    } else {
+      while (col + n < cols && spaced(col + n)) n++;
+      ctx.r8.u64 = n;
+    }
+  }
+  __imp__sub_822BE968(ctx, base);
+  DumpRow(base, w, row, "968");
 }
 
 // Clears a block of cells of window r3 from (r4 column, r5 row), r6 wide,
