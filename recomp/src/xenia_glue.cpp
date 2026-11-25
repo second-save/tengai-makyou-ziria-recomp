@@ -285,8 +285,13 @@ uint64_t Fnv64(const uint8_t* p, uint32_t n) {
 // key -> guest address of the translation.
 using TextTable = std::unordered_map<uint64_t, uint32_t>;
 
-// The last plain-text expansion: the speaker's name on the plate.
-std::string last_name;
+// The speaker's name on the plate: the text the dialogue box lays on its row 3
+// (sub_821A9364 lays the name there, whoever speaks: the expander only sees
+// some of them, never Ziria's).
+std::string plate_name;
+// The plate x positions SpacePlate last wrote: a plate already spaced is left
+// alone (narrow glyphs stay evenly spaced, so "???" kept being squeezed).
+std::vector<float> plate_spaced;
 
 // Translations the load redirected table slots to -> the Japanese they
 // replaced (the layout then only sees the English).
@@ -495,22 +500,38 @@ void DropEnglishRuby(uint8_t* p) {
 // The text expander (message, buffer, ...): copies a message into its
 // buffer, expanding names and numbers. Every message the scripts show passes
 // through it, so a translation goes in by changing the message pointer.
+// sub_821A85D8(p): is p event-script text (inside the loaded script or the
+// expander's output)? The expander reads {0235 id} as a key item (table
+// 0x826E8208) only then: a translation lives in ziria_en.bin, so the letter
+// in "Ziria received ..." came out blank. The range of the translation of a
+// script message being expanded counts as script.
+uint32_t script_en_lo = 0, script_en_hi = 0;
+
+PPC_FUNC_IMPL(__imp__sub_821A85D8);
+PPC_FUNC(sub_821A85D8) {
+  if (ctx.r3.u32 - script_en_lo < script_en_hi - script_en_lo) {
+    ctx.r3.u64 = 1;
+    return;
+  }
+  __imp__sub_821A85D8(ctx, base);
+}
+
 PPC_FUNC_IMPL(__imp__sub_822BFF88);
 PPC_FUNC(sub_822BFF88) {
+  script_en_lo = script_en_hi = 0;
   if (uint32_t t = Translate(reinterpret_cast<RecompFrame*>(&ctx)->x,
                              ctx.r3.u32)) {
+    PPCContext probe = ctx;
+    __imp__sub_821A85D8(probe, base);  // the Japanese original's answer
+    if (probe.r3.u32 & 0xff) {
+      script_en_lo = t;
+      script_en_hi = t + MeasureMessage(base + t, 8192) + 2;
+    }
     ctx.r3.u64 = t;
   }
   __imp__sub_822BFF88(ctx, base);
+  script_en_lo = script_en_hi = 0;
   DropEnglishRuby(base + ctx.r3.u32);
-  // A speaker's name, kept for the name plate (see SpacePlate): plain text,
-  // no codes. Messages start with codes, so they never replace it.
-  const char* out = reinterpret_cast<const char*>(base + ctx.r3.u32);
-  const size_t n = strnlen(out, 65);
-  if (n && n <= 64 &&
-      std::all_of(out, out + n, [](char ch) { return uint8_t(ch) >= 0x20; })) {
-    last_name.assign(out, n);
-  }
 }
 
 // Proportional spacing in the dialogue box. The box lays text out on a grid
@@ -855,8 +876,8 @@ bool LaysEnglish(uint8_t* base, const uint8_t* p, const uint8_t* end) {
 void FindPlateName(uint8_t* base, uint32_t w) {
   // ZIRIA_PLATE_LOG: where the window keeps the speaker name (debug).
   static const bool log = getenv("ZIRIA_PLATE_LOG");
-  if (!log || last_name.size() < 6) return;
-  const uint8_t* n = reinterpret_cast<const uint8_t*>(last_name.data());
+  if (!log || plate_name.size() < 6) return;
+  const uint8_t* n = reinterpret_cast<const uint8_t*>(plate_name.data());
   for (uint32_t o = 0; o < 0x20000; o++) {
     if (!memcmp(base + w + o, n, 6)) {
       const uint8_t* q = base + w + o;
@@ -871,8 +892,8 @@ void SpacePlate(uint8_t* base, uint32_t recs) {
   uint16_t codes[kWideCols];
   int n = 0;
   const uint8_t* p =
-      reinterpret_cast<const uint8_t*>(last_name.data());
-  const uint8_t* const end = p + last_name.size();
+      reinterpret_cast<const uint8_t*>(plate_name.data());
+  const uint8_t* const end = p + plate_name.size();
   uint16_t code;
   while (p < end && n < kWideCols) {
     const int t = NextToken(p, &code);
@@ -892,19 +913,23 @@ void SpacePlate(uint8_t* base, uint32_t recs) {
   const float x0 = LoadF(base, row);
   const float step = (LoadF(base, row + second * 52) - x0) / second;
   if (step <= 0) return;
+  std::vector<float> now(m);
+  for (int k = 0; k < m; k++) now[k] = LoadF(base, row + k * 52);
+  if (now == plate_spaced) return;  // ours
   for (int k = 1; k < m; k++) {
-    if (type(k) == 2 &&
-        std::fabs(LoadF(base, row + k * 52) - (x0 + k * step)) > 0.5f) {
-      return;  // spaced already
+    if (type(k) == 2 && std::fabs(now[k] - (x0 + k * step)) > 0.5f) {
+      return;  // not freshly laid
     }
   }
   float pen = 0;
   for (int k = 0; k < m; k++) {
     float x, advance;
     Spacing(codes[k], pen, &x, &advance);
-    if (type(k) == 2) StoreF(base, row + k * 52, x0 + x * step / kCell);
+    if (type(k) == 2) now[k] = x0 + x * step / kCell;
+    StoreF(base, row + k * 52, now[k]);
     pen += advance;
   }
+  plate_spaced = now;
 }
 
 }  // namespace
@@ -1260,6 +1285,11 @@ PPC_FUNC(sub_822C1FA0) {
     LogDraw(x, fn, w, text, col, row);
   }
   __imp__sub_822C1FA0(ctx, base);
+  if (row == kDialogueRows - 1 && PPC_LOAD_U32(w + 276) == kWideCols &&
+      PPC_LOAD_U32(w + 280) == kDialogueRows) {
+    plate_name.assign(reinterpret_cast<const char*>(base + text),
+                      MeasureMessage(base + text, 64));
+  }
   // It returns where it stopped, or 0 when it laid out the whole text.
   const uint32_t stop =
       ctx.r3.u32 ? ctx.r3.u32 : text + MeasureMessage(base + text, 4096);
