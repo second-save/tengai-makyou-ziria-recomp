@@ -1,0 +1,175 @@
+diff --git a/src/xenia/app/CMakeLists.txt b/src/xenia/app/CMakeLists.txt
+index 2ece8a932..ca556bc05 100644
+--- a/src/xenia/app/CMakeLists.txt
++++ b/src/xenia/app/CMakeLists.txt
+@@ -99,6 +99,11 @@ target_link_libraries(xenia-app PRIVATE
+   glslang-spirv
+ )
+ 
++# Optional ahead-of-time compiled game code.
++if(XENIA_RECOMP_DIR)
++  add_subdirectory(${XENIA_RECOMP_DIR} ${CMAKE_BINARY_DIR}/recomp)
++endif()
++
+ # Architecture-specific backend
+ if(XE_TARGET_X86_64)
+   target_link_libraries(xenia-app PRIVATE xenia-cpu-backend-x64)
+diff --git a/src/xenia/cpu/processor.cc b/src/xenia/cpu/processor.cc
+index a6239f03b..ae7542d31 100644
+--- a/src/xenia/cpu/processor.cc
++++ b/src/xenia/cpu/processor.cc
+@@ -986,7 +986,9 @@ bool Processor::DemandFunction(Function* function) {
+       static_cast<DynamicCodeModule*>(module)->BoundFunction(
+           static_cast<GuestFunction*>(function));
+     }
+-    if (!frontend_->DefineFunction(static_cast<GuestFunction*>(function),
++    // A precompiled function (precompiled_function_factory) already has code.
++    if (!static_cast<GuestFunction*>(function)->machine_code() &&
++        !frontend_->DefineFunction(static_cast<GuestFunction*>(function),
+                                    debug_info_flags_)) {
+       function->set_status(Symbol::Status::kFailed);
+       return false;
+diff --git a/src/xenia/cpu/xex_module.cc b/src/xenia/cpu/xex_module.cc
+index 775a18143..ae4a0d8b3 100644
+--- a/src/xenia/cpu/xex_module.cc
++++ b/src/xenia/cpu/xex_module.cc
+@@ -1508,7 +1508,17 @@ bool XexModule::GetPageSectionType(uint32_t address,
+   return false;
+ }
+ 
++// Set by a build that carries ahead-of-time compiled code for the title.
++// Returns null for addresses it does not cover.
++std::unique_ptr<GuestFunction> (*precompiled_function_factory)(
++    Module* module, uint32_t address) = nullptr;
++
+ std::unique_ptr<Function> XexModule::CreateFunction(uint32_t address) {
++  if (precompiled_function_factory) {
++    if (auto function = precompiled_function_factory(this, address)) {
++      return function;
++    }
++  }
+   return std::unique_ptr<Function>(
+       processor_->backend()->CreateGuestFunction(this, address));
+ }
+diff --git a/src/xenia/gpu/shared_memory.h b/src/xenia/gpu/shared_memory.h
+index 41db48a4b..bb235b320 100644
+--- a/src/xenia/gpu/shared_memory.h
++++ b/src/xenia/gpu/shared_memory.h
+@@ -20,6 +20,8 @@ namespace gpu {
+ // system page size granularity.
+ class SharedMemory {
+  public:
++  // Ziria translation: texture dumps read guest memory.
++  Memory& guest_memory() const { return memory_; }
+   static constexpr uint32_t kBufferSizeLog2 = 29;
+   static constexpr uint32_t kBufferSize = 1 << kBufferSizeLog2;
+ 
+diff --git a/src/xenia/gpu/texture_cache.cc b/src/xenia/gpu/texture_cache.cc
+index 2a659a699..37f16dec0 100644
+--- a/src/xenia/gpu/texture_cache.cc
++++ b/src/xenia/gpu/texture_cache.cc
+@@ -9,6 +9,9 @@
+ 
+ #include "xenia/gpu/texture_cache.h"
+ 
++#include <cstdio>
++#include <cstdlib>
++
+ #include "xenia/base/clock.h"
+ #include "xenia/base/cvar.h"
+ #include "xenia/base/logging.h"
+@@ -89,6 +92,10 @@ DEFINE_bool(tiled_shared_memory, true,
+ namespace xe {
+ namespace gpu {
+ 
++// Set by the Ziria recompilation glue (recomp/src/xenia_glue.cpp).
++void (*texture_replace_hook)(uint32_t address, uint8_t* data,
++                             uint32_t size) = nullptr;
++
+ const TextureCache::LoadShaderInfo
+     TextureCache::load_shader_info_[kLoadShaderCount] = {
+         {1, 4},   // k8bpb
+@@ -1311,6 +1318,39 @@ bool TextureCache::LoadTextureData(Texture& texture) {
+   bool load_base = base_outdated;
+   bool load_mips = mips_outdated;
+   SkipUnchangedGuestData(texture, load_base, load_mips);
++  // ZIRIA_TEX_DUMP=dir writes each texture's guest base level once, named by
++  // address and key, for finding and redrawing text.
++  if (load_base) {
++    static const char* dump_dir = getenv("ZIRIA_TEX_DUMP");
++    if (dump_dir && *dump_dir) {
++      const uint32_t addr = texture_key.base_page << 12;
++      char path[512];
++      const void* guest =
++          shared_memory().guest_memory().TranslatePhysical(addr);
++      snprintf(path, sizeof path, "%s/%08x_%ux%u_f%u_t%u_e%u_p%u_%016llx.bin",
++               dump_dir, addr, texture_key.GetWidth(),
++               texture_key.GetHeight(), uint32_t(texture_key.format),
++               uint32_t(texture_key.tiled), uint32_t(texture_key.endianness),
++               uint32_t(texture_key.pitch),
++               (unsigned long long)XXH3_64bits(guest, texture.GetGuestBaseSize()));
++      if (FILE* f = fopen(path, "rb")) {
++        fclose(f);
++      } else if (FILE* out = fopen(path, "wb")) {
++        fwrite(shared_memory().guest_memory().TranslatePhysical(addr), 1,
++               texture.GetGuestBaseSize(), out);
++        fclose(out);
++      }
++    }
++  }
++  // Ziria translation: the recompiled game's glue may swap a texture's guest
++  // data for a redrawn one (English menu graphics) before it is loaded.
++  if (load_base && texture_replace_hook) {
++    const uint32_t addr = texture_key.base_page << 12;
++    texture_replace_hook(
++        addr,
++        static_cast<uint8_t*>(shared_memory().guest_memory().TranslatePhysical(addr)),
++        texture.GetGuestBaseSize());
++  }
+   if (load_base || load_mips) {
+     if (!LoadTextureDataFromResidentMemoryImpl(texture, load_base,
+                                                load_mips)) {
+diff --git a/src/xenia/kernel/xam/xam_input.cc b/src/xenia/kernel/xam/xam_input.cc
+index bfb8786f1..1385db314 100644
+--- a/src/xenia/kernel/xam/xam_input.cc
++++ b/src/xenia/kernel/xam/xam_input.cc
+@@ -7,6 +7,8 @@
+  ******************************************************************************
+  */
+ 
++#include <ctime>
++
+ #include "xenia/base/logging.h"
+ #include "xenia/emulator.h"
+ #include "xenia/hid/input.h"
+@@ -157,6 +159,30 @@ dword_result_t XamInputGetState_entry(dword_t user_index, dword_t flags,
+     }
+   }
+ 
++  // Test aid (ziriar): ZIRIA_AUTOPRESS=1 taps A, and START every 8th tap, so a
++  // run can get through menus and dialogue with nobody at the controller.
++  static const bool autopress = getenv("ZIRIA_AUTOPRESS") != nullptr;
++  if (autopress && input_state && actual_user_index == 0) {
++    static uint32_t calls = 0;
++    const uint32_t tap = calls++ / 12;  // 12 polls down, 12 polls up
++    result = X_ERROR_SUCCESS;
++    input_state->packet_number = calls;
++    // ZIRIA_AUTOPRESS=<seconds>: after that long, stop tapping and walk
++    // instead, with a new stick direction every 240 polls.
++    static const time_t walk_at = time(nullptr) + atoi(getenv("ZIRIA_AUTOPRESS"));
++    static const bool walks = atoi(getenv("ZIRIA_AUTOPRESS")) > 1;
++    if (walks && time(nullptr) >= walk_at) {
++      const uint32_t dir = calls / 240 * 3 % 4;
++      input_state->gamepad = {};
++      (dir & 1 ? input_state->gamepad.thumb_ly : input_state->gamepad.thumb_lx) =
++          dir & 2 ? -32767 : 32767;
++    } else if (tap & 1) {
++      input_state->gamepad.buttons = (tap & 15) == 15
++                                         ? hid::X_INPUT_GAMEPAD_START
++                                         : hid::X_INPUT_GAMEPAD_A;
++    }
++  }
++
+   if (input_state && result == X_ERROR_SUCCESS) {
+     // Only system callers see the guide button, which belongs to the console.
+     if (!(flags & kInputFlagSystem)) {
