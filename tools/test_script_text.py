@@ -28,6 +28,9 @@ assert st.line_width(st.fullwidth('Hi'), ink) == (29 - 5 + 1 + 3) + (22 - 14 + 1
 assert not st.check_text('Welcome!{n}This is the Tsuchiura inn.')
 assert st.check_text('W' * 30)  # 30 W's are wider than the box
 assert st.check_text('a{n}b{n}c{n}d')  # four lines on one page
+assert not st.check_letter('Dear Ziria,{n}{n}Hi', '拝啓{n}{n}よ')
+assert st.check_letter('Dear Ziria,{n}Hi{n}', '拝啓{n}{n}よ')  # blank moved
+assert st.check_letter('a' * 41, 'よ')  # past 40 cells
 here = os.path.dirname(__file__)
 assert st.sync_ink(os.path.join(here, '..', 'recomp', 'src', 'xenia_glue.cpp'), write=False), \
     'kInk differs from text/glyph_ink.tsv: run script_text.py sync-ink'

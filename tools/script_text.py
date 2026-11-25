@@ -278,16 +278,51 @@ def check_text(text, ink=None):
     return problems
 
 
-def check(in_tsv):
+# Letters (the 11 read from Items, laid vertically by the game and horizontally
+# by the glue): the letter's script fades in one line per Japanese line and
+# hides the Japanese blank lines, and a line holds 40 cells.
+LETTERS = set("""7aa92e4a6cfb6b71 8d79b76d38a7d2dd 5319a4e1a812ce8f 914f351694386026
+    e59de774f7bb5410 a4d6389f4e38f7cf e271d2fb73ac590d 51e61d8bfcb69cb8
+    b7f71749a958c101 750cab76e7aa2ee9 75672d211c21f701""".split())
+LETTER_CHARS = 40
+
+
+def check_letter(text, japanese):
+    """Problems with a letter: its lines must follow the Japanese ones (same
+    count, blank where the Japanese is blank) and fit 40 cells."""
+    ja = japanese.split('{n}')
+    en = text.split('{n}')
+    problems = []
+    if len(en) != len(ja):
+        problems.append('letter: %d lines, the Japanese has %d' % (len(en), len(ja)))
+    for i, (j, e) in enumerate(zip(ja, en)):
+        if (not j.strip('　')) != (not e.strip()):
+            problems.append('letter line %d: blank in one language only' % i)
+    problems += ['letter line %d: %d characters > %d' % (i, len(e), LETTER_CHARS)
+                 for i, e in enumerate(en) if len(e) > LETTER_CHARS]
+    return problems
+
+
+def check(in_tsv, ja_tsv=os.path.join(os.path.dirname(__file__), '..', 'build', 'exe_ja.tsv')):
     """Problems in a translation TSV, one line each."""
     ink = load_ink()
     problems = []
+    japanese = {}
+    if os.path.exists(ja_tsv):
+        for line in open(ja_tsv, encoding='utf-8'):
+            f = line.rstrip('\n').split('\t')
+            if f[0] in LETTERS:
+                japanese[f[0]] = f[-1]
+    if len(japanese) != len(LETTERS):
+        problems.append('%s: letters missing, their lines are not checked' % ja_tsv)
     for n, line in enumerate(open(in_tsv, encoding='utf-8'), 1):
         line = line.rstrip('\n')
         if not line or line.startswith('#'):
             continue
         key, text = line.split('\t')[0], line.split('\t')[-1]
-        problems += ['%s:%d %s: %s' % (in_tsv, n, key, p) for p in check_text(text, ink)]
+        found = (check_letter(text, japanese[key]) if key in japanese
+                 else [] if key in LETTERS else check_text(text, ink))
+        problems += ['%s:%d %s: %s' % (in_tsv, n, key, p) for p in found]
     return problems
 
 

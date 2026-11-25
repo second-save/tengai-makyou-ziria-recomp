@@ -8,11 +8,11 @@ Source: Japanese Wikipedia (天外魔境 ZIRIA, read 2026-11-21), which covers t
 - Now a foreign religion, the **Daimon Cult** ("demon"), spreads through Bando. Its leader **Jashinsai** (360: its High Priest) has won over the Shogun. Its real goal: revive Masakado and rule Jipang. Its bosses are **the Thirteen**.
 
 ## Heroes
-- **Jiraiya**: Fire Clan, raised on **Mount Tsukuba** by **the Toad Sage**; a boyish, cocky hero who travels as an actor (旅役者). (360) Opening: Gen'omaru, one of the Thirteen, beats Jiraiya and carries the Toad Sage off to the Centipede Palace (百足御殿); Jiraiya recovers and sets out to rescue him.
+- **Ziria**: Fire Clan, raised on **Mount Tsukuba** by **the Toad Sage**; a boyish, cocky hero who travels as an actor (旅役者). (360) Opening: Gen'omaru, one of the Thirteen, beats Ziria and carries the Toad Sage off to the Centipede Palace (百足御殿); Ziria recovers and sets out to rescue him.
 - **Tsunade**: Fire Clan (Slug Clan), a girl of tremendous strength, raised by **the Slug Sage**.
 - **Orochimaru**: Fire Clan (Snake Clan), handsome archer (360: spear); raised by Grand Councilor **Yanagisawa Yoshiyasu**. Often appears disguised (as a teahouse girl). His sister is **Princess Hebi** of the Thirteen.
-- **Kumogiri**: leader of righteous thieves with hideouts in every province; Jiraiya's senior under the Toad Sage.
-- Helpers: **Kinta** (tanuki cub disguised as Jiraiya), **Hoteimaru** (inventor missionary), **Basho** (360, joins for a while), the sacred beasts (White Cat, White Toad, White Dragon, White Monkey, White Snake).
+- **Kumogiri**: leader of righteous thieves with hideouts in every province; Ziria's senior under the Toad Sage.
+- Helpers: **Kinta** (tanuki cub disguised as Ziria), **Hoteimaru** (inventor missionary), **Basho** (360, joins for a while), the sacred beasts (White Cat, White Toad, White Dragon, White Monkey, White Snake).
 
 ## Route (province order)
 1. **Tsukuba**: Lord Mito has been driven from Mito Castle by **Gomon**, who uses tanuki and extracts souls from captives. Tsuchiura is a town on Lake Kasumigaura with the only Daimon church in Tsukuba.

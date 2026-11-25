@@ -180,8 +180,8 @@ def encode(dump, edited, out):
     """Re-encode the blocks of EDITED (PNG) that differ from DUMP's image and
     write a dump-format file (same tiling, endianness, size) to OUT."""
     info = parse(dump)
-    if info['fmt'] not in (6, 20):
-        sys.exit('encode: only 8888 (format 6) and DXT5 (format 20) so far')
+    if info['fmt'] not in (6, 18, 20):
+        sys.exit('encode: only 8888 (format 6), DXT1 (18) and DXT5 (20) so far')
     data = open(dump, 'rb').read()
     texels, bpb, bw, bh, pb = layout(info)
     if info['fmt'] == 6:
@@ -195,7 +195,10 @@ def encode(dump, edited, out):
         return pad.reshape(bh, 4, bw, 4, 4).transpose(0, 2, 1, 3, 4).reshape(bh * bw, 16, 4)
     ob, nb = blocks(old), blocks(new)
     changed = np.nonzero((ob != nb).any((1, 2)))[0]
-    enc = np.concatenate([encode_alpha(nb[changed, :, 3]), encode_color(nb[changed, :, :3])], 1)
+    if info['fmt'] == 18:  # opaque DXT1: encode_color always gives c0 > c1 (4 colours)
+        enc = encode_color(nb[changed, :, :3])
+    else:
+        enc = np.concatenate([encode_alpha(nb[changed, :, 3]), encode_color(nb[changed, :, :3])], 1)
     swapped = bytearray(swap(data, info['endian']))
     for i, blk in zip(changed, enc):
         y, x = divmod(int(i), bw)

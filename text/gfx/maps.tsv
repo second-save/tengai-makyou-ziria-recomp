@@ -1,0 +1,168 @@
+# Area and town maps (data0.afs maptex_NNN.igb, 1280x720 DXT1, tools/maptex.py).
+# map	x0	y0	x1	y1	kind	JP	EN   (coordinates in the upright image, build/maps/NNN.png)
+000	1080	100	1138	216	mapplate	筑波	Tsukuba
+001	1080	100	1138	216	mapplate	磐毛	Banmo
+002	1080	100	1138	216	mapplate	陸羽	Rikuu
+003	1080	100	1138	216	mapplate	陸奥	Mutsu
+004	1080	100	1138	216	mapplate	信濃	Shinano
+005	1080	100	1138	216	mapplate	富士	Fuji
+006	1080	100	1138	216	mapplate	相模	Sagami
+007	1080	100	1138	216	mapplate	千葉	Chiba
+008	1080	100	1138	216	mapplate	武蔵	Musashi
+009	1078	90	1140	425	mapplate	江戸・東町区	Edo · East Ward
+010	1078	90	1140	425	mapplate	江戸・遊技区	Edo · Amusement Ward
+011	1078	90	1140	425	mapplate	江戸・中町区	Edo · Central Ward
+012	1078	90	1140	478	mapplate	江戸・江戸城門	Edo · Castle Gate
+013	1078	90	1140	425	mapplate	江戸・西町区	Edo · West Ward
+014	1078	90	1140	525	mapplate	江戸・大門教会区	Edo · Church Ward
+015	1078	90	1140	525	mapplate	闇の江戸・東町区	Dark Edo · East Ward
+016	1078	90	1140	525	mapplate	闇の江戸・中町区	Dark Edo · Central Ward
+017	1078	90	1140	578	mapplate	闇の江戸・江戸城門	Dark Edo · Castle Gate
+018	1078	90	1140	525	mapplate	闇の江戸・西町区	Dark Edo · West Ward
+021	1078	90	1140	263	mapplate	土浦町	Tsuchiura
+022	1078	90	1140	277	mapplate	水戸町	Mito
+023	1078	90	1140	327	mapplate	宇都宮町	Utsunomiya
+024	1078	90	1140	277	mapplate	白河町	Shirakawa
+025	1078	90	1140	277	mapplate	米沢町	Yonezawa
+026	1078	90	1140	277	mapplate	多賀町	Taga
+027	1078	90	1140	277	mapplate	弘前町	Hirosaki
+028	1078	90	1140	277	mapplate	土崎町	Tsuchizaki
+029	1078	90	1140	277	mapplate	松本町	Matsumoto
+030	1078	90	1140	277	mapplate	甲府町	Kofu
+031	1078	90	1140	336	mapplate	御殿場町	Gotemba
+032	1078	90	1140	327	mapplate	小田原町	Odawara
+033	1078	90	1140	277	mapplate	鎌倉町	Kamakura
+034	1078	90	1140	327	mapplate	久留里町	Kururi
+035	1078	90	1140	277	mapplate	前橋町	Maebashi
+036	1078	90	1140	277	mapplate	忍　町	Oshi
+037	1078	90	1140	277	mapplate	川越町	Kawagoe
+038	1078	90	1140	277	mapplate	岩槻町	Iwatsuki
+039	1078	90	1140	268	mapplate	筑波村	Tsukuba Village
+040	1078	90	1140	278	mapplate	潮来村	Itako Village
+041	1078	90	1140	278	mapplate	黒骨村	Kurobone Village
+042	1078	90	1140	278	mapplate	太田村	Ota Village
+043	1078	90	1140	278	mapplate	平泉村	Hiraizumi Village
+044	1078	90	1140	278	mapplate	鳴子村	Naruko Village
+045	1078	90	1140	278	mapplate	猫魔村	Nekoma Village
+046	1078	90	1140	328	mapplate	白カメ村	White Turtle Village
+047	1078	90	1140	328	mapplate	白ツル村	White Crane Village
+048	1078	90	1140	278	mapplate	長野村	Nagano Village
+049	1078	90	1140	328	mapplate	上高地村	Kamikochi Village
+050	1078	90	1140	328	mapplate	上諏訪村	Kamisuwa Village
+051	1078	90	1140	328	mapplate	下諏訪村	Shimosuwa Village
+052	1078	90	1140	276	mapplate	沼津村	Numazu Village
+053	1078	90	1140	278	mapplate	三島村	Mishima Village
+054	1078	90	1140	328	mapplate	修善寺村	Shuzenji Village
+055	1078	90	1140	328	mapplate	神奈川村	Kanagawa Village
+056	1078	90	1140	278	mapplate	六郷村	Rokugo Village
+057	1078	90	1140	278	mapplate	三浦村	Miura Village
+058	1078	90	1140	278	mapplate	千葉村	Chiba Village
+059	1078	90	1140	278	mapplate	八幡村	Yahata Village
+060	1078	90	1140	378	mapplate	酸ヶ湯温泉	Sukayu Hot Springs
+061	1078	90	1140	328	mapplate	蔵王温泉	Zao Hot Springs
+062	1078	90	1140	328	mapplate	熱海温泉	Atami Hot Springs
+063	1078	90	1140	428	mapplate	取手の渡り橋	Toride Bridge
+064	1078	90	1140	327	mapplate	久慈の関	Kuji Barrier
+065	1078	90	1140	327	mapplate	白河の関	Shirakawa Barrier
+066	1078	90	1140	327	mapplate	白河の関	Shirakawa Barrier
+067	1078	90	1140	327	mapplate	勿来の関	Nakoso Barrier
+068	1078	90	1140	372	mapplate	最上の渡し	Mogami Crossing
+069	1078	90	1140	277	mapplate	船着場	Landing
+071	1078	90	1140	336	mapplate	箱根の関	Hakone Barrier
+073	1078	90	1140	392	mapplate	雲切の里　1	Kumogiri's Hideout 1
+074	1078	90	1140	392	mapplate	雲切の里　2	Kumogiri's Hideout 2
+075	1078	90	1140	393	mapplate	雲切の里　3	Kumogiri's Hideout 3
+076	1078	90	1140	392	mapplate	雲切の里　4	Kumogiri's Hideout 4
+077	1078	90	1140	393	mapplate	雲切の里　5	Kumogiri's Hideout 5
+078	1078	90	1140	393	mapplate	雲切の里　6	Kumogiri's Hideout 6
+079	1078	90	1140	393	mapplate	雲切の里　7	Kumogiri's Hideout 7
+080	1078	90	1140	393	mapplate	雲切の里　8	Kumogiri's Hideout 8
+081	1078	90	1140	326	mapplate	鹿島神社	Kashima Shrine
+082	1078	90	1140	326	mapplate	香取神社	Katori Shrine
+083	1078	90	1140	372	mapplate	二荒山神社	Futarasan Shrine
+084	1078	90	1140	376	mapplate	白タカ神社	White Hawk Shrine
+085	1078	90	1140	326	mapplate	猿田神社	Saruta Shrine
+086	1078	90	1140	426	mapplate	富士浅間大社	Fuji Sengen Grand Shrine
+087	1078	90	1140	326	mapplate	白虎神社	Byakko Shrine
+088	1078	90	1140	376	mapplate	富士見神社	Fujimi Shrine
+089	1078	90	1140	426	mapplate	白ムカデの社	Shrine of the White Centipede
+090	1078	90	1140	426	mapplate	白クジラの社	Shrine of the White Whale
+091	1078	90	1140	376	mapplate	白ウマの社	Shrine of the White Horse
+092	1078	90	1140	476	mapplate	白フクロウの社	Shrine of the White Owl
+093	1078	90	1140	326	mapplate	白狼の社	Shrine of the White Wolf
+094	1078	90	1140	426	mapplate	白タヌキの社	Shrine of the White Tanuki
+095	1078	90	1140	476	mapplate	白カワウソの社	Shrine of the White Otter
+096	1078	90	1140	476	mapplate	白ムササビの社	Shrine of the White Flying Squirrel
+097_0	1078	90	1140	484	mapplate	筑波山　麓エリア	Mount Tsukuba · Foothills
+097_1	1078	90	1140	524	mapplate	筑波山　奇岩エリア	Mount Tsukuba · Crags
+097_2	1078	90	1140	484	mapplate	筑波山　庵エリア	Mount Tsukuba · Hermitage
+099	1078	90	1140	327	mapplate	足利学校	Ashikaga School
+101	1078	90	1140	224	mapplate	恐山	Mount Osore
+102	1078	90	1140	278	mapplate	十三港	Tosaminato
+103	1078	90	1140	328	mapplate	上田の砦	Ueda Fort
+104	1078	90	1140	274	mapplate	戸隠山	Mount Togakushi
+105	1078	90	1140	469	mapplate	鎌倉コロシアム	Kamakura Colosseum
+106	1078	90	1140	327	mapplate	養老の滝	Yoro Falls
+012	594	281	691	315	maplabel	江戸城	Edo Castle
+017	606	282	703	316	maplabel	江戸城	Edo Castle
+021	530	121	627	155	maplabel	土浦城	Tsuchiura Castle
+022	626	160	722	194	maplabel	水戸城	Mito Castle
+023	573	153	701	188	maplabel	宇都宮城	Utsunomiya Castle
+024	384	198	509	232	maplabel	白河城	Shirakawa Castle
+025	537	188	669	230	maplabel	米沢城	Yonezawa Castle
+026	588	293	682	328	maplabel	多賀城	Taga Castle
+027	721	141	834	179	maplabel	弘前城	Hirosaki Castle
+028	691	142	788	177	maplabel	土崎城	Tsuchizaki Castle
+029	758	190	881	232	maplabel	松本城	Matsumoto Castle
+030	599	322	719	364	maplabel	甲府城	Kofu Castle
+032	503	200	643	240	maplabel	小田原城	Odawara Castle
+032	854	253	973	287	maplabel	提灯屋	Lantern Shop
+033	614	248	712	283	maplabel	鎌倉城	Kamakura Castle
+034	497	197	625	231	maplabel	久留里城	Kururi Castle
+035	559	298	705	340	maplabel	前橋城	Maebashi Castle
+036	599	311	661	352	maplabel	忍城	Oshi Castle
+037	582	316	678	350	maplabel	川越城	Kawagoe Castle
+038	581	316	678	350	maplabel	岩槻城	Iwatsuki Castle
+039	542	121	707	163	maplabel	村長の家	Chief's House
+041	348	305	516	347	maplabel	村長の家	Chief's House
+042	715	173	791	215	maplabel	社	Shrine
+043	746	275	806	308	maplabel	社	Shrine
+043	694	320	814	362	maplabel	中尊寺	Chusonji
+043	743	387	861	429	maplabel	金色堂	Konjikido
+044	375	190	530	232	maplabel	村長の家	Chief's House
+044	685	364	805	396	maplabel	こけし屋	Kokeshi Shop
+045	781	177	912	213	maplabel	村長の家	Chief's House
+045	687	389	767	427	maplabel	社	Shrine
+046	566	154	696	189	maplabel	神獣神社	Sacred Beast Shrine
+047	566	154	696	189	maplabel	神獣神社	Sacred Beast Shrine
+048	579	130	704	170	maplabel	善光寺	Zenkoji Temple
+048	656	209	690	240	maplabel	社	Shrine
+050	665	178	823	220	maplabel	神獣神社	Sacred Beast Shrine
+050	587	289	740	355	maplabel	鏡の宝物庫	Mirror Treasury
+051	710	346	857	388	maplabel	神獣神社	Sacred Beast Shrine
+052	407	145	551	183	maplabel	村長の家	Chief's House
+053	856	216	986	253	maplabel	神獣神社	Sacred Beast Shrine
+057	884	169	1040	211	maplabel	神獣神社	Sacred Beast Shrine
+058	559	351	637	393	maplabel	道場	Dojo
+061	547	92	677	134	maplabel	神獣神社	Sacred Beast Shrine
+081	551	192	681	227	maplabel	神獣神社	Sacred Beast Shrine
+082	559	565	735	607	maplabel	神獣神社	Sacred Beast Shrine
+083	465	315	618	357	maplabel	神獣神社	Sacred Beast Shrine
+084	564	219	720	261	maplabel	神獣神社	Sacred Beast Shrine
+085	613	143	743	177	maplabel	神獣神社	Sacred Beast Shrine
+086	503	171	749	212	maplabel	富士浅間大社	Fuji Sengen Grand Shrine
+087	566	202	697	244	maplabel	神獣神社	Sacred Beast Shrine
+088	626	117	756	152	maplabel	神獣神社	Sacred Beast Shrine
+089	616	132	650	165	maplabel	社	Shrine
+090	607	125	685	166	maplabel	社	Shrine
+091	607	125	685	166	maplabel	社	Shrine
+092	616	132	650	165	maplabel	社	Shrine
+093	616	132	650	165	maplabel	社	Shrine
+094	607	125	685	166	maplabel	社	Shrine
+095	607	125	685	166	maplabel	社	Shrine
+096	616	132	650	165	maplabel	社	Shrine
+099	462	229	615	269	maplabel	足利学校	Ashikaga School
+102	310	464	479	506	maplabel	村長の家	Chief's House
+104	639	219	678	258	maplabel	庵	Hermitage
+104	494	329	639	367	maplabel	村長の家	Chief's House
+105	485	185	745	227	maplabel	鎌倉コロシアム	Kamakura Colosseum

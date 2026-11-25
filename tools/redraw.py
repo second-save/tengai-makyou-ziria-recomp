@@ -13,6 +13,10 @@ the Japanese it replaces:
   vword   vertical label: the English drawn rotated, reading top to bottom
   tileN   glyph on a coloured tile (compass): painted over, letter turned N
           degrees counter-clockwise
+  mapplate  a map's vertical name plate (opaque): the black ink painted out
+          from the plate around it, the English drawn turned, top to bottom
+  maplabel  a label on a map (opaque): the ink painted out, the English drawn
+          across, centred, up to twice the label's width
 Font: EB Garamond (tools/fonts, OFL; docs/fonts.md).
 """
 import os
@@ -92,6 +96,51 @@ def draw_text(img, box, text, fill, halo, halo_px, bold, max_size, outline=None,
     img.alpha_composite(layer)
 
 
+def paint_out(rgb, mask):
+    """rgb with the mask's pixels filled in from around them (spread inwards
+    by repeated blurring), plus grain like the rest's so a patterned plate
+    does not get a flat patch."""
+    work = rgb.astype(float)
+    known = ~mask
+    work[mask] = np.median(work[known], 0) if known.any() else 128
+    for _ in range(60):
+        blur = np.array(Image.fromarray(work.astype(np.uint8)).filter(ImageFilter.BoxBlur(2))).astype(float)
+        work[mask] = blur[mask]
+    smooth = np.array(Image.fromarray(rgb.astype(np.uint8)).filter(ImageFilter.BoxBlur(2))).astype(float)
+    grain = (rgb.astype(float) - smooth)[known].std(0) if known.any() else 0
+    noise = np.random.default_rng(1).normal(0, 1, work.shape) * grain
+    work[mask] += noise[mask]
+    return np.clip(work, 0, 255).astype(np.uint8)
+
+
+def map_ink(rgb):
+    """The black (near-grey) strokes of a map's kanji, grown 2 px to take their
+    soft edges; the plates' dark olive frame lines stay."""
+    ink = (rgb.max(2) < 80) & (rgb.max(2) - rgb.min(2) < 40)
+    grown = Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    return ink, np.array(grown) > 0
+
+
+def redraw_map(img, box, kind, en, px):
+    rgb = px[:, :, :3]
+    core, mask = map_ink(rgb)
+    back = sample(px, ~mask)
+    region = px.copy()
+    region[:, :, :3] = paint_out(rgb, mask)
+    img.paste(Image.fromarray(region), box[:2])
+    # The maps' kanji are black; labels over trees need a light halo to read.
+    fill = (20, 16, 12, 255)
+    halo = (back[0], back[1], back[2], 220) if kind == 'mapplate' else (238, 228, 200, 230)
+    x0, y0, x1, y1 = box
+    if kind == 'mapplate':
+        draw_text(img, (x0 + 12, y0 + 6, x1 - 12, y1 - 6), en, fill, halo, 1, True, 32, rotate=True)
+    else:
+        w = max(int((x1 - x0) * 2), 110)
+        cx = (x0 + x1) // 2
+        draw_text(img, (cx - w // 2, y0 - 2, cx + w // 2, y1 + 2), en, fill, halo, 2, True,
+                  max(14, min(24, y1 - y0 - 8)))
+
+
 def redraw(src, table, out):
     img = Image.open(src).convert('RGBA')
     for line in open(table, encoding='utf-8'):
@@ -104,6 +153,9 @@ def redraw(src, table, out):
         px = np.array(img.crop(box))
         a = px[:, :, 3]
         lum = px[:, :, :3].astype(int).sum(2)
+        if kind in ('mapplate', 'maplabel'):
+            redraw_map(img, box, kind, en, px)
+            continue
         if kind == 'badge':
             h, w = a.shape
             yy, xx = np.mgrid[0:h, 0:w]

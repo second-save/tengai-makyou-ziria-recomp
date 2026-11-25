@@ -288,6 +288,10 @@ using TextTable = std::unordered_map<uint64_t, uint32_t>;
 // The last plain-text expansion: the speaker's name on the plate.
 std::string last_name;
 
+// Translations the load redirected table slots to -> the Japanese they
+// replaced (the layout then only sees the English).
+std::unordered_map<uint32_t, uint32_t> japanese_of;
+
 TextTable* LoadTextTable(XCtx* x) {
   auto* table = new TextTable();
   auto* entry =
@@ -347,6 +351,7 @@ TextTable* LoadTextTable(XCtx* x) {
     if (!n) continue;
     auto it = table->find(Fnv64(mem + v, n));
     if (it == table->end()) continue;
+    japanese_of.emplace(it->second, v);
     const uint32_t t = __builtin_bswap32(it->second);
     memcpy(mem + a, &t, 4);
     slots++;
@@ -456,6 +461,35 @@ uint32_t TranslateRuns(XCtx* x, uint32_t a) {
   return dst;
 }
 
+// An item name in a message ({0235}/{0236}) expands to {0220}reading{0220}name,
+// the reading drawn as ruby over the name. The name is English (its table slot
+// is redirected) and the ruby left it blank ("received “”!"): drop the
+// reading when an English letter or digit follows it.
+void DropEnglishRuby(uint8_t* p) {
+  uint32_t len = MeasureMessage(p, 5120);
+  auto step = [&](uint32_t i) -> uint32_t {
+    const uint8_t c = p[i];
+    if (c < 0x20 || c == 0x7f) return 2 + std::max(0, ArgBytes(c, p[i + 1]));
+    return ((c >= 0x81 && c <= 0x9f) || c >= 0xe0) ? 2 : 1;
+  };
+  for (uint32_t i = 0; i + 1 < len;) {
+    if (!(p[i] == 0x02 && p[i + 1] == 0x20)) {
+      i += step(i);
+      continue;
+    }
+    uint32_t j = i + 2;
+    while (j + 1 < len && !(p[j] == 0x02 && p[j + 1] == 0x20)) j += step(j);
+    const uint32_t name = j + 2;
+    if (name + 1 >= len || p[name] != 0x82 || p[name + 1] < 0x4f ||
+        p[name + 1] > 0x9a) {
+      i = name;
+      continue;
+    }
+    memmove(p + i, p + name, len + 2 - name);  // with the 00 00 after
+    len -= name - i;
+  }
+}
+
 }  // namespace
 
 // The text expander (message, buffer, ...): copies a message into its
@@ -468,6 +502,7 @@ PPC_FUNC(sub_822BFF88) {
     ctx.r3.u64 = t;
   }
   __imp__sub_822BFF88(ctx, base);
+  DropEnglishRuby(base + ctx.r3.u32);
   // A speaker's name, kept for the name plate (see SpacePlate): plain text,
   // no codes. Messages start with codes, so they never replace it.
   const char* out = reinterpret_cast<const char*>(base + ctx.r3.u32);
@@ -491,6 +526,14 @@ constexpr float kCell = 36;
 constexpr float kGap = 3;     // between ink of neighbouring letters
 constexpr float kSpace = 11;  // full-width space in English text
 constexpr int kDialogueCols = 22, kDialogueRows = 4, kWideCols = 64;
+// Letters (vertical text) laid horizontally. A record's x is drawn at
+// x * 72 px + the window's x origin (+4), y at about 38 px a unit (15 units
+// fit the page). A line holds 40 cells (the grid's columns); en.tsv keeps
+// letter lines to 40 characters and to the Japanese line breaks
+// (tools/script_text.py check).
+constexpr float kLetterUnitX = 72, kLetterMargin = 108;  // px from the left
+constexpr float kLetterLine = 1.15f, kLetterHeight = 15;
+
 
 struct Ink {
   uint16_t code;
@@ -534,6 +577,41 @@ float LoadF(uint8_t* base, uint32_t a) {
   float f;
   memcpy(&f, &u, 4);
   return f;
+}
+
+// The letter's script (sub_821BF400; pointer at 0x82B837B0, 8-byte entries:
+// value, float): a voice id (>= 0) or -1 fades in the next line, -2 skips a
+// line (a Japanese blank line), -3 turns the page and sets the window's x
+// origin to the float, -4 ends. Per line: its page's x origin and the line's
+// place on its page, and the page's line count. False if no end was found.
+struct LetterLine {
+  float origin;
+  int index, count;
+};
+bool LetterPages(uint8_t* base, uint32_t w, std::vector<LetterLine>* out) {
+  const uint32_t sp = PPC_LOAD_U32(0x82B837B0u);
+  float origin = LoadF(base, w + 4);
+  size_t first = 0;
+  auto close_page = [&] {
+    for (size_t i = first; i < out->size(); i++) (*out)[i].count = int(out->size() - first);
+    first = out->size();
+  };
+  for (int i = 0; sp && i < 512; i++) {
+    const int32_t v = int32_t(PPC_LOAD_U32(sp + i * 8));
+    if (v == -4) {
+      close_page();
+      return true;
+    }
+    if (v == -3) {
+      close_page();
+      origin = LoadF(base, sp + i * 8 + 4);
+    } else if (v >= -2) {
+      out->push_back({origin, int(out->size() - first), 0});
+    } else {
+      return false;
+    }
+  }
+  return false;
 }
 
 void StoreF(uint8_t* base, uint32_t a, float f) {
@@ -595,23 +673,55 @@ std::unordered_map<uint32_t, float> spaced_x;
 // the field before), by the record they were asked at: the column they went to.
 std::unordered_map<uint32_t, int> moved_to;
 
+// English fields the layout hook laid on one row (not typed), by the record of
+// their first cell: the column after their last. A field asked inside one
+// goes after it (the volume number at the Japanese label's end); the same
+// field laid again shorter ("Battle" -> "Field") gets its old tail cleared.
+std::unordered_map<uint32_t, int> field_end;
+
+uint32_t Rec(uint8_t* base, uint32_t w, int col, int row) {
+  return PPC_LOAD_U32(w + 284) + (row * PPC_LOAD_U32(w + 276) + col) * 52;
+}
+
+// The end of the English field on the row that started before col and runs
+// past it, or -1.
+int CoveredUntil(uint8_t* base, uint32_t w, int col, int row) {
+  int end = -1;
+  for (int s = 0; s < col; s++) {
+    auto it = field_end.find(Rec(base, w, s, row));
+    if (it != field_end.end() && it->second > col) end = std::max(end, it->second);
+  }
+  return end;
+}
+
+// Where a call that styles cells from (col, row) should go: the column the
+// layout hook moved that field to.
+int MovedCol(uint8_t* base, uint32_t w, int col, int row) {
+  const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+  if (col < 0 || row < 0 || row >= rows || col >= cols) return col;
+  auto m = moved_to.find(Rec(base, w, col, row));
+  return m != moved_to.end() ? m->second : col;
+}
+
 // For a call that styles n cells of a field from (col, row) (sub_822BE968,
-// sub_822BE820): the column the field was really laid at, and n widened to
-// the English run the layout hook spaced there (the game counts the Japanese).
+// sub_822BE820, sub_822BEA10): the column the field was really laid at, and n
+// widened to the English the layout hook spaced there (the game counts the
+// Japanese): the field's own cells, or the spaced run from a cell inside one.
 // True when the field is English the hook spaced.
 bool SpacedRun(uint8_t* base, uint32_t w, int* col, int row, int* n) {
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
-  const uint32_t recs = PPC_LOAD_U32(w + 284);
   if (*col < 0 || row < 0 || row >= rows || *col >= cols) return false;
-  if (auto m = moved_to.find(recs + (row * cols + *col) * 52); m != moved_to.end()) {
-    *col = m->second;
-  }
+  *col = MovedCol(base, w, *col, row);
   auto spaced = [&](int c) {  // as the layout hook left it (not stale)
-    const uint32_t r = recs + (row * cols + c) * 52;
+    const uint32_t r = Rec(base, w, c, row);
     auto it = spaced_x.find(r);
     return it != spaced_x.end() && LoadF(base, r) == it->second;
   };
   if (*n < 1 || *col + *n > cols || !spaced(*col)) return false;
+  if (auto f = field_end.find(Rec(base, w, *col, row)); f != field_end.end()) {
+    *n = std::max(*n, std::min(f->second, cols) - *col);
+    return true;
+  }
   while (*col + *n < cols && spaced(*col + *n)) ++*n;
   return true;
 }
@@ -710,6 +820,16 @@ void DumpRow(uint8_t* base, uint32_t w, int row, const char* tag) {
             PPC_LOAD_U32(r + 48));
   }
   fprintf(stderr, "\n");
+}
+
+// ZIRIA_CELL_LOG=1: a cell helper's call (n cells from col), then the row.
+void CellLog(uint8_t* base, uint32_t w, int row, const char* tag, int col,
+             int n, uint32_t lr) {
+  static const bool log = getenv("ZIRIA_CELL_LOG");
+  if (!log) return;
+  fprintf(stderr, "recomp: call %s w %08x col %d row %d n %d lr %08x\n", tag, w,
+          col, row, n, lr);
+  DumpRow(base, w, row, tag);
 }
 
 // English text, or a variable in it that lays out English (an item name).
@@ -913,7 +1033,7 @@ int WideCols(int cols, int rows) {
   if (cols == kDialogueCols && rows == kDialogueRows) return kWideCols;
   // English has up to ~3x the characters of the Japanese (windows sized by
   // pixel width, sub_822BF430, are narrower than their letter count); tiny
-  // grids (a 3-cell name box) need more still: Jiraiya is 7.
+  // grids (a 3-cell name box) need more still: Tsunade is 7.
   if (rows <= 0) return cols;
   for (int k : {3, 2}) {
     const int wide = std::min(std::max(cols * k, cols + 6), kWideCols);
@@ -950,7 +1070,7 @@ PPC_FUNC(sub_822C1E10) {
 // Who can use an item or scroll: the game strcats each user's mark (自 綱 大,
 // at 0x82070540/3C/38) into a 7-byte buffer, drawn as one string (a pair like
 // 自綱 has no translation). Build the English instead, in buffers of our own:
-// full names ("Jiraiya, Tsunade") and initials ("J/T") for a row too full.
+// full names ("Ziria, Tsunade") and initials ("Z/T") for a row too full.
 uint32_t users_full = 0, users_short = 0;
 
 PPC_FUNC_IMPL(__imp__sub_8219AED0);
@@ -984,6 +1104,76 @@ PPC_FUNC(sub_8219AED0) {
   ctx.r3.u64 = users_full;
 }
 
+// Option rows laid as one string ("　目標　　体力大　　　体力小", Orders):
+// the game colours each option by its Japanese cells (col 5 + 6k, 4 cells).
+// The English row has the same options split by double spaces, at other
+// cells. Per window row: each Japanese option's cells and its English one's.
+struct Segment {
+  int j0, j1, e0, e1;  // [start, end) columns
+};
+// shortcut: a row re-laid with text that has no translation keeps its old
+// map; erase on every layout call if a screen mixes the two on one row.
+std::unordered_map<uint64_t, std::vector<Segment>> segments;
+
+// Splits a one-line text laid from col into runs of glyphs: Japanese at any
+// full-width space, English at two or more. False if it has other codes.
+bool Runs(const uint8_t* p, int col, int min_gap, std::vector<std::pair<int, int>>* out) {
+  uint16_t code;
+  int spaces = 0, start = -1;
+  for (const uint8_t* end = p + MeasureMessage(p, 4096); p < end; col++) {
+    const int t = NextToken(p, &code);
+    if (t < 0) return false;
+    if (t == 0) {
+      col--;  // no cell
+      if (code >> 8 != 0x03) return false;  // colours only
+      continue;
+    }
+    if (code == 0x8140) {
+      if (++spaces == min_gap && start >= 0) {
+        out->push_back({start, col - min_gap + 1});
+        start = -1;
+      }
+      continue;
+    }
+    if (start < 0) start = col;
+    spaces = 0;
+  }
+  if (start >= 0) out->push_back({start, col - spaces});
+  return true;
+}
+
+void MapSegments(uint8_t* base, uint32_t w, int col, int row, uint32_t ja, uint32_t en) {
+  const uint64_t key = uint64_t(w) << 16 | uint32_t(row & 0xffff);
+  segments.erase(key);
+  std::vector<std::pair<int, int>> j, e;
+  if (!Runs(base + ja, col, 1, &j) || !Runs(base + en, col, 2, &e) ||
+      j.size() != e.size() || j.empty()) {
+    return;
+  }
+  auto& v = segments[key];
+  for (size_t i = 0; i < j.size(); i++) {
+    v.push_back({j[i].first, j[i].second, e[i].first, e[i].second});
+  }
+}
+
+// A colouring call's cells [col, col + n) in Japanese, mapped onto the
+// English options they cover. False if the row has no map or no option there.
+bool MapColour(uint32_t w, int row, int* col, int* n) {
+  auto it = segments.find(uint64_t(w) << 16 | uint32_t(row & 0xffff));
+  if (it == segments.end()) return false;
+  int e0 = -1, e1 = -1;
+  for (const Segment& s : it->second) {
+    if (s.j0 >= *col && s.j1 <= *col + *n) {
+      if (e0 < 0) e0 = s.e0;
+      e1 = s.e1;
+    }
+  }
+  if (e0 < 0) return false;
+  *col = e0;
+  *n = e1 - e0;
+  return true;
+}
+
 // Width (px) the layout hook gives English text; *cells: the cells it takes.
 float TextWidth(const uint8_t* p, int* cells) {
   float pen = 0, x, advance;
@@ -1004,6 +1194,7 @@ float TextWidth(const uint8_t* p, int* cells) {
 // returns where it stopped. The dialogue box calls it once a character as the
 // text types out; a newline or page break in that stretch moves the layout
 // to the start of the next row or page.
+PPC_FUNC_IMPL(__imp__sub_822BE518);
 PPC_FUNC_IMPL(__imp__sub_822C1FA0);
 PPC_FUNC(sub_822C1FA0) {
   // Menus, items and system lines come straight from the executable.
@@ -1031,9 +1222,14 @@ PPC_FUNC(sub_822C1FA0) {
     ctx.r4.u64 = first;
     lead = start - first * kCell;
   } else if (uint32_t t = Translate(x, ctx.r6.u32, false)) {
+    if (!(ctx.r8.u32 & 1)) MapSegments(base, ctx.r3.u32, ctx.r4.s32, ctx.r5.s32, ctx.r6.u32, t);
     ctx.r6.u64 = t;
   } else if (!(ctx.r8.u32 & 1)) {  // not typing: the dialogue is done above
-    if (uint32_t r = TranslateRuns(x, ctx.r6.u32)) ctx.r6.u64 = r;
+    if (auto ja = japanese_of.find(ctx.r6.u32); ja != japanese_of.end()) {
+      MapSegments(base, ctx.r3.u32, ctx.r4.s32, ctx.r5.s32, ja->second, ctx.r6.u32);
+    } else if (uint32_t r = TranslateRuns(x, ctx.r6.u32)) {
+      ctx.r6.u64 = r;
+    }
   }
   const uint32_t w = ctx.r3.u32, text = ctx.r6.u32;
   int col = ctx.r4.s32, row = ctx.r5.s32;
@@ -1047,14 +1243,17 @@ PPC_FUNC(sub_822C1FA0) {
   const int pen_col = col;
   const uint32_t asked = PPC_LOAD_U32(w + 284) + (row * PPC_LOAD_U32(w + 276) + col) * 52;
   moved_to.erase(asked);
-  if (auto last = pen_end.find(w); !typing && last != pen_end.end() &&
-      last->second.row == row && last->second.start < col &&
-      col < last->second.col && last->second.col < int(PPC_LOAD_U32(w + 276))) {
-    col = last->second.col;
-    ctx.r4.u64 = col;
-    moved_to[asked] = col;
+  bool moved = false;
+  if (!typing) {
+    const int covered = CoveredUntil(base, w, col, row);
+    if (covered > col && covered < int(PPC_LOAD_U32(w + 276))) {
+      col = covered;
+      ctx.r4.u64 = col;
+      moved_to[asked] = col;
+      moved = true;
+    }
   }
-  const int start_col = col;
+  const int start_col = col, start_row = row;
   if (draw_log) {
     char fn[16];
     snprintf(fn, sizeof fn, "1FA0@%08X", uint32_t(ctx.lr));
@@ -1083,19 +1282,59 @@ PPC_FUNC(sub_822C1FA0) {
                        it->second.row == row && it->second.col == col;
   // A field after English on the same row (a shop price after the item
   // name) is spaced too, whatever it holds, so the row reads as one line.
-  const bool follows = !typing && it != pen_end.end() &&
-                       it->second.row == row && it->second.start < pen_col;
+  // A field moved past English is laid in other cells, so it must be drawn
+  // back where it was asked whatever it holds.
+  const bool follows = !typing && (moved || (it != pen_end.end() &&
+                                             it->second.row == row &&
+                                             it->second.start < pen_col));
   if (stop <= text || stop - text > 4096 ||
       (!goes_on && !follows && !LaysEnglish(base, base + text, base + stop))) {
+    if (!typing) field_end.erase(Rec(base, w, start_col, start_row));
     return;
   }
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
   const uint32_t recs = PPC_LOAD_U32(w + 284);
   const bool dialogue = cols == kWideCols && rows == kDialogueRows;
+  // Vertical text (letters, sub_821C1778): the layout put the cell's x at its
+  // line (39 - line, right to left) and y at its character. English is
+  // re-placed horizontally in the same cells, so the game's per-line fade and
+  // its pages still apply: x along the pen, y the line on its page.
+  const uint32_t r0 = Rec(base, w, start_col, start_row);
+  const bool vertical = start_row < rows && start_col < cols &&
+                        PPC_LOAD_U32(r0 + 16) && PPC_LOAD_U32(r0 + 48) != 2 &&
+                        LoadF(base, r0) != float(start_col);
+  std::vector<LetterLine> letter;
+  if (vertical && !LetterPages(base, w, &letter)) {
+    return;  // no script to place pages by: left as the game laid it
+  }
   float pen = goes_on ? it->second.pen : pen_col * kCell + lead;
   const uint8_t* p = base + text;
   const uint8_t* end = base + stop;
   uint16_t code;
+  // Each line of a field (not typed): clear what it held past its new end
+  // (shorter than before: "Battle" -> "Field"; the game clears the Japanese
+  // length, if at all), then keep where it ends.
+  auto end_line = [&](int line, int end) {
+    if (typing || dialogue || vertical || line < 0 || line >= rows) return;
+    const uint32_t first = Rec(base, w, start_col, line);
+    auto old = field_end.find(first);
+    if (old != field_end.end() && old->second > end && old->second <= cols) {
+      const PPCContext saved = ctx;
+      ctx.r3.u64 = w;
+      ctx.r4.u64 = end;
+      ctx.r5.u64 = line;
+      ctx.r6.u64 = old->second - end;
+      ctx.r7.u64 = 1;
+      __imp__sub_822BE518(ctx, base);
+      ctx = saved;
+    }
+    field_end[first] = end;
+  };
+  // An option row: each English option starts no further left than its
+  // Japanese one did, so the columns, the cursor and the colours line up.
+  const auto seg_it = segments.find(uint64_t(w) << 16 | uint32_t(start_row & 0xffff));
+  const std::vector<Segment>* const segs =
+      !typing && seg_it != segments.end() ? &seg_it->second : nullptr;
   // Variables lay out a string in place; follow it like the layout does.
   const uint8_t* resume = nullptr;
   const uint8_t* resume_end = nullptr;
@@ -1133,6 +1372,7 @@ PPC_FUNC(sub_822C1FA0) {
     }
     if (t == 0) {
       if (code == 0x0100) {
+        end_line(row, col);
         row += 1;
         col = typing ? 0 : start_col;
         pen = (typing ? 0 : pen_col) * kCell;
@@ -1151,9 +1391,22 @@ PPC_FUNC(sub_822C1FA0) {
       continue;
     }
     const uint32_t rec = recs + (row * cols + col) * 52;
+    if (segs && row == start_row) {
+      // Not a row's label ("　目標" indented one cell): English labels are
+      // longer and the cursor sits before the first option.
+      for (size_t k = segs->size() > 1 ? 1 : 0; k < segs->size(); k++) {
+        if ((*segs)[k].e0 == col) pen = std::max(pen, (*segs)[k].j0 * kCell);
+      }
+    }
     float x, advance;
     Spacing(code, pen, &x, &advance);
-    if (PPC_LOAD_U32(rec + 48) == 2) {
+    if (vertical) {
+      if (row >= int(letter.size())) break;  // past the script: never shown
+      const LetterLine& l = letter[row];
+      StoreF(base, rec, (kLetterMargin + x - l.origin) / kLetterUnitX);
+      StoreF(base, rec + 4,
+             l.index * std::min(kLetterLine, kLetterHeight / std::max(1, l.count - 1)));
+    } else if (PPC_LOAD_U32(rec + 48) == 2) {
       // Pixel position (name plate, centred menus): the layout put it a full
       // cell a column from the row's start.
       StoreF(base, rec, LoadF(base, rec) - col * kCell + x);
@@ -1165,6 +1418,7 @@ PPC_FUNC(sub_822C1FA0) {
     col += 1;
   }
   pen_end[w] = {row, col, pen, goes_on ? it->second.start : start_col};
+  end_line(row, col);
   DumpRow(base, w, row, "1FA0");
   if (dialogue) {
     FindPlateName(base, w);
@@ -1173,16 +1427,23 @@ PPC_FUNC(sub_822C1FA0) {
 }
 
 // Colours count cells of window r3 from (r4 column, r5 row), e.g. the gold of
-// equipped items in the item list (10 cells). English takes up to twice the
-// cells of the Japanese (see WideCols), so colour twice as many, to the row's
-// end at most.
+// equipped items in the item list (10 cells), the grey of unpicked Orders
+// options. An English field: its own cells, where the layout hook laid it
+// (an option asked inside the longer label before it greyed the label's
+// tail). Else twice as many (English takes up to twice the cells, see
+// WideCols), to the row's end at most.
 PPC_FUNC_IMPL(__imp__sub_822BEA10);
 PPC_FUNC(sub_822BEA10) {
-  const int cols = PPC_LOAD_U32(ctx.r3.u32 + 276);
-  const int room = cols - ctx.r4.s32;
-  if (ctx.r6.s32 > 0 && room > ctx.r6.s32) {
-    ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
+  const uint32_t w = ctx.r3.u32;
+  const int cols = PPC_LOAD_U32(w + 276);
+  int col = ctx.r4.s32, n = ctx.r6.s32;
+  if (!MapColour(w, ctx.r5.s32, &col, &n) &&
+      !SpacedRun(base, w, &col, ctx.r5.s32, &n) && n > 0 && cols - col > n) {
+    n = std::min(n * 2, cols - col);
   }
+  ctx.r4.u64 = col;
+  ctx.r6.u64 = n;
+  CellLog(base, w, ctx.r5.s32, "A10", ctx.r4.s32, ctx.r6.s32, uint32_t(ctx.lr));
   __imp__sub_822BEA10(ctx, base);
 }
 
@@ -1261,7 +1522,8 @@ MAP_LOG_HOOK(sub_8215B4F8)
 PPC_FUNC_IMPL(__imp__sub_822BEC48);
 PPC_FUNC(sub_822BEC48) {
   const uint32_t w = ctx.r3.u32;
-  const int col = ctx.r4.s32, row = ctx.r5.s32;
+  const int row = ctx.r5.s32, col = MovedCol(base, w, ctx.r4.s32, row);
+  ctx.r4.u64 = col;
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
   const uint32_t recs = PPC_LOAD_U32(w + 284);
   int n = ctx.r6.s32;
@@ -1302,7 +1564,8 @@ PPC_FUNC(sub_822BEC48) {
 PPC_FUNC_IMPL(__imp__sub_822BE6C8);
 PPC_FUNC(sub_822BE6C8) {
   const uint32_t w = ctx.r3.u32;
-  const int col = ctx.r4.s32, row = ctx.r5.s32;
+  const int row = ctx.r5.s32, col = MovedCol(base, w, ctx.r4.s32, row);
+  ctx.r4.u64 = col;
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
   const uint32_t recs = PPC_LOAD_U32(w + 284);
   // Still as the layout hook spaced it (a stale entry from older text fails).
@@ -1317,8 +1580,12 @@ PPC_FUNC(sub_822BE6C8) {
                   col + n <= cols && spaced(col);
   if (ok) {
     while (col + n < cols && spaced(col + n)) n++;
+    if (auto f = field_end.find(recs + (row * cols + col) * 52); f != field_end.end()) {
+      n = std::min(n, std::max(ctx.r8.s32, f->second - col));  // its own cells
+    }
     ctx.r8.u64 = n;
   }
+  CellLog(base, w, row, "6C8", col, n, uint32_t(ctx.lr));
   const float unset = LoadF(base, 0x8204760Cu);
   const float step_arg = float(ctx.f3.f64);
   __imp__sub_822BE6C8(ctx, base);
@@ -1349,8 +1616,8 @@ PPC_FUNC(sub_822BE968) {
   }
   ctx.r4.u64 = col;
   ctx.r8.u64 = n;
+  CellLog(base, w, row, "968", col, n, uint32_t(ctx.lr));
   __imp__sub_822BE968(ctx, base);
-  DumpRow(base, w, row, "968");
 }
 
 // Places r8 cells of window r3 from (r4, r5) at pixels, offset f1/f2, in
@@ -1362,6 +1629,7 @@ PPC_FUNC(sub_822BE820) {
   SpacedRun(base, ctx.r3.u32, &col, ctx.r5.s32, &n);
   ctx.r4.u64 = col;
   ctx.r8.u64 = n;
+  CellLog(base, ctx.r3.u32, ctx.r5.s32, "820", col, n, uint32_t(ctx.lr));
   __imp__sub_822BE820(ctx, base);
 }
 
@@ -1371,6 +1639,10 @@ PPC_FUNC(sub_822BE820) {
 PPC_FUNC_IMPL(__imp__sub_822BE518);
 PPC_FUNC(sub_822BE518) {
   const int cols = PPC_LOAD_U32(ctx.r3.u32 + 276);
+  if (ctx.r7.s32 == 1) {  // one row: a field, maybe moved past English
+    ctx.r4.u64 = MovedCol(base, ctx.r3.u32, ctx.r4.s32, ctx.r5.s32);
+  }
+  CellLog(base, ctx.r3.u32, ctx.r5.s32, "518", ctx.r4.s32, ctx.r6.s32, uint32_t(ctx.lr));
   const int room = cols - ctx.r4.s32;
   if (ctx.r6.s32 > 0 && room > ctx.r6.s32) {
     ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
@@ -1441,17 +1713,24 @@ TexPack* LoadTexPack() {
 void ReplaceTexture(uint32_t address, uint8_t* data, uint32_t size) {
   static TexPack* pack = LoadTexPack();
   static const bool log = getenv("ZIRIA_TEX_LOG");
+  // Entries sharing a mask (the 103 maps) share the hash: one pass per mask.
+  std::unordered_map<uint64_t, uint64_t> hashed;
   for (const TexEntry& e : pack->entries) {
     if (e.size != size) continue;
-    const uint8_t* mask = pack->map->data() + e.mask;
-    XXH64_state_t st;
-    XXH64_reset(&st, 0);
-    for (uint32_t i = 0; i < size / e.block; i++) {
-      if (mask[i >> 3] >> (i & 7) & 1) {
-        XXH64_update(&st, data + i * e.block, e.block);
+    const uint64_t key = uint64_t(e.mask) << 32 | e.block;
+    auto h = hashed.find(key);
+    if (h == hashed.end()) {
+      const uint8_t* mask = pack->map->data() + e.mask;
+      XXH64_state_t st;
+      XXH64_reset(&st, 0);
+      for (uint32_t i = 0; i < size / e.block; i++) {
+        if (mask[i >> 3] >> (i & 7) & 1) {
+          XXH64_update(&st, data + i * e.block, e.block);
+        }
       }
+      h = hashed.emplace(key, XXH64_digest(&st)).first;
     }
-    const uint64_t hash = XXH64_digest(&st);
+    const uint64_t hash = h->second;
     if (log) {
       fprintf(stderr, "recomp: texture %08x size %u visible hash %016llx\n",
               address, size, (unsigned long long)hash);

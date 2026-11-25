@@ -52,10 +52,14 @@ def build(out, pairs):
         masks.append(mask)
         blobs.append(n)
     offset = 8 + 24 * len(pairs)
-    mask_offs = []
+    # Identical masks (every map has the same layout) are stored once, so the
+    # glue hashes a texture once per mask.
+    unique, mask_offs = {}, []
     for m in masks:
-        mask_offs.append(offset)
-        offset += len(m)
+        if m not in unique:
+            unique[m] = offset
+            offset += len(m)
+        mask_offs.append(unique[m])
     data_offs = []
     for b in blobs:
         data_offs.append(offset)
@@ -64,7 +68,7 @@ def build(out, pairs):
         f.write(b'ZTX2' + struct.pack('<I', len(pairs)))
         for (h, size, bpb), mo, do in zip(head, mask_offs, data_offs):
             f.write(struct.pack('<QIIII', h, size, do, mo, bpb))
-        f.write(b''.join(masks) + b''.join(blobs))
+        f.write(b''.join(unique) + b''.join(blobs))
     print('%d textures, %d bytes in %s' % (len(pairs), offset, out))
 
 

@@ -1,6 +1,6 @@
 # Translator brief - Tengai Makyou Ziria: Haruka naru Jipang (Xbox 360, 2006)
 
-You translate part of the Japanese script of this RPG into English for a fan patch. It's a comic-heroic adventure in a fantasy Edo-period Japan ("Jipang"): Jiraiya, a cocky young Fire Clan hero raised by the Toad Sage, travels the provinces of Bando with Tsunade and Orochimaru to stop the Daimon Cult from reviving the demon Masakado. Lots of puns, eccentric townsfolk and period color.
+You translate part of the Japanese script of this RPG into English for a fan patch. It's a comic-heroic adventure in a fantasy Edo-period Japan ("Jipang"): Ziria, a cocky young Fire Clan hero raised by the Toad Sage, travels the provinces of Bando with Tsunade and Orochimaru to stop the Daimon Cult from reviving the demon Masakado. Lots of puns, eccentric townsfolk and period color.
 Work only on the batches named in your dispatch, one at a time in the order given, each to a passing check before the next. Do all translation yourself; do not dispatch subagents. Work from the repo root `/Users/antoineclerc-renaud/develop/ziriar`.
 
 ## Read first
@@ -30,7 +30,7 @@ Work only on the batches named in your dispatch, one at a time in the order give
 ## Style
 - Faithful: keep the information and the order of ideas; adapt idiom, not meaning. Don't add facts the Japanese doesn't state; don't summarise or skip. Adapt puns and wordplay so the joke still lands (no translator notes).
 - Keep the speaker audible (see the voice table): old men's じゃ/わし -> "my boy", "mark my words"; rough ぜ/ねぇ -> "ain't", "ya", dropped g's; feminine かしら/わ -> "I wonder", "you know"; polite shop and soldier speech stays crisp. A line any speaker could have said is a mistake.
-- Honorifics are dropped: 様 on nobles -> Lord/Lady/Princess; 自来也様 from commoners -> "Master Jiraiya"; ちゃん/さん/くん -> just the name. Names and terms exactly as in the glossary.
+- Honorifics are dropped: 様 on nobles -> Lord/Lady/Princess; 自来也様 from commoners -> "Master Ziria"; ちゃん/さん/くん -> just the name. Names and terms exactly as in the glossary.
 - Punctuation: 「」 -> "...", ・・・ -> `...`, ！！ -> `!!`, ？！ -> `?!`. Full-width spaces inside Japanese lines are pauses, not words: use commas or nothing.
 - Sound effects and cries become English ones (コケッ -> "Cluck!", ガハハ -> "Gahaha!", うう -> "Ugh...").
 - Never abbreviate to fit. If a page can't fit 3 lines of 792 px without losing meaning, rephrase tighter; if still impossible, keep the meaning, make it fit by splitting differently within the page, and report `LONG: id`.

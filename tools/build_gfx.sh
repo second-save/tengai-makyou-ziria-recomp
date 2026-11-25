@@ -23,5 +23,9 @@ done <<'EOF'
 1cb30000_180x152 text/gfx/compass.tsv
 1bbc5000_1288x512 text/gfx/shop_ui.tsv
 EOF
+# Area and town maps: built from the game files (tools/maptex.py), no dumps needed.
+game="Tengai Makyou Ziria - Haruka naru Jipang"
+[ -f build/maps/021.png ] || $py tools/maptex.py extract "$game" build/maps > /dev/null || exit 1
+maps=$($py tools/maptex.py build build/maps text/gfx/maps.tsv build/maps_en) || exit 1
 # shellcheck disable=SC2086
-$py tools/texpack.py "Tengai Makyou Ziria - Haruka naru Jipang/ziria_tex.bin" $pairs
+$py tools/texpack.py "$game/ziria_tex.bin" $pairs $maps

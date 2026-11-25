@@ -2,7 +2,7 @@
 
 ## Policy (user rulings, 2026-11-21; options and reasons in docs/decisions.md)
 - **Honorifics dropped.** Respect goes into English wording: 様 -> "Lord/Lady/Princess" or "my lord/my lady"; ちゃん/くん/さん -> nothing or a friendly form ("little Miyo" only if the tone calls for it). Given names, no family-first inversion issues (period Japanese names stay in Japanese order: Yanagisawa Yoshiyasu).
-- **Romanization:** Hepburn without macrons (Jiraiya, Ryu, Otoko); where the 2023 LIPEMCO! PC Engine patch has a form for the same name, use it. Readings for places come from the game's own furigana dictionary (build/ruby_raw.txt).
+- **Romanization:** Hepburn without macrons (Ryu, Otoko; the hero is Ziria, the developer's spelling); where the 2023 LIPEMCO! PC Engine patch has a form for the same name, use it. Readings for places come from the game's own furigana dictionary (build/ruby_raw.txt).
 - **Register:** lively, natural modern English with an Edo-period flavor (ryo, shrines, lords, inns). Character quirks and dialects become English devices; jokes and puns are adapted so they still land. No translator notes.
 - **Full words, no abbreviations.** The dialogue box holds 3 lines of 792 px (about 45 characters each); `tools/script_text.py check` is the gate.
 - **Approval:** fully pre-approved run; report at the end.
@@ -13,12 +13,12 @@
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
-| 自来也 / ジライア | Jiraiya | | hero, Fire Clan, raised by the Toad Sage on Mount Tsukuba; introduced as a 旅役者 | Ziria, Jiraia |
+| 自来也 / ジライア | Ziria | | hero, Fire Clan, raised by the Toad Sage on Mount Tsukuba; introduced as a 旅役者 | Jiraiya, Jiraia |
 | 綱手 / ツナデ | Tsunade | | Fire Clan (Slug Clan), super-strong girl | |
 | 大蛇丸 / オロチ丸 | Orochimaru | | Fire Clan (Snake Clan); raised by Grand Councilor Yanagisawa in this version | |
-| ガマ仙人 | the Toad Sage | | Jiraiya's master on Mount Tsukuba | Gama Sennin, Toad Hermit |
+| ガマ仙人 | the Toad Sage | | Ziria's master on Mount Tsukuba | Gama Sennin, Toad Hermit |
 | ナメクジ仙人 | the Slug Sage | | raised Tsunade | |
-| 雲切 | Kumogiri | | leader of the righteous thieves, Jiraiya's senior | |
+| 雲切 | Kumogiri | | leader of the righteous thieves, Ziria's senior | |
 | 美代 | Miyo | | | Miyo-chan |
 | 月姫 | Princess Tsuki | | the Shogun's daughter | Tsukihime |
 | ショーグン / 将軍 | the Shogun | | ruler of Bando, in Edo | |
@@ -256,7 +256,7 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 香月疲弊守 / 香月様 | Lord Katsuki | | lord of Hirosaki Castle | |
 | 大里悦楽守 / 大里様 | Lord Osato | | lord of Yonezawa Castle | |
 | 真妙 | Shinmyo | | monk | |
-| 自来也殿 | Sir Jiraiya | | from lords and Basho | |
+| 自来也殿 | Sir Ziria | | from lords and Basho | |
 | 憑き姫 | the Spirit Princess / princess possessed | | pun on 月姫; don't reveal early | |
 | 巫女 | shrine maiden / maiden | | | |
 | ヌエ | Nue | | | |
@@ -268,7 +268,7 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 黄金都市 | the Golden City | | | |
 | 大門教徒 | Daimon cultist / Daimon believer / Daimon follower | | | |
 | 足利学校 | the Ashikaga School | | | |
-| ホタテ丸 | Potatomaru | | Tsunade/Jiraiya mangling Hoteimaru's name (food pun) | Hotatemaru, Hotcakemaru |
+| ホタテ丸 | Potatomaru | | Tsunade/Ziria mangling Hoteimaru's name (food pun) | Hotatemaru, Hotcakemaru |
 | 若殿 | the young lord | | 勇気ある若殿 the Brave Young Lord | |
 | 大殿 | the old lord | | lord of Shirakawa Castle | |
 | 稲荷女 | Inari Maiden | | | |
@@ -297,13 +297,13 @@ Suffix rules: 〜国 "the province of X" / "X Province"; 〜町 "X" or "the town
 | 技力 | TP | | | skill power |
 | 瀕死 | Near Death | | status | |
 
-- Hoteimaru (missionary, katakana English): playful broken English, "Mister Jiraiya", words like "yes~"; keep it readable.
+- Hoteimaru (missionary, katakana English): playful broken English, "Mister Ziria", words like "yes~"; keep it readable.
 - 宗主 of a clan: "the head".
 - お通 (a woman's name) = Otsu; not お通し ("let through").
 - 四天王・泥黒/暗鉄/銀老/金剛 without 鬼 in the remake: still Deikokuki / Antetsuki / Ginroki / Kongoki.
 - Fox cries コン/コ～ン: "yip".
 - Shop name plates: 宿屋 Innkeeper, 武具屋 Armorer, 道具屋 Item Dealer, 雑貨屋 Sundries Dealer, お客さん Customer, 茶屋娘 Teahouse Girl.
-- ガマ仙人のじっちゃん: "my gramps, the Toad Sage" in narration; Jiraiya to him: "old Toad Sage" / "Gramps".
+- ガマ仙人のじっちゃん: "my gramps, the Toad Sage" in narration; Ziria to him: "old Toad Sage" / "Gramps".
 - Status words: 毒 Poison, 酸 Acid, 瀕死 Near Death.
 - A speaker label can be wrong (the script's name table is a guess): follow what the line itself shows (a woman using アタイ is a woman).
 - Junk rows (a stray kanji or two around a code, e.g. 囮羨{0200}): output just the codes.
@@ -315,7 +315,7 @@ Consistency pass over the executable's menu, item and skill text (docs/menu-term
 | 腕輪 | Bracelet / bracelet | 16 | 英知の腕輪 Wisdom Bracelet, 武神の腕輪 Martial Bracelet, 犬神の腕輪 Inugami Bracelet; sacred-beast bracelets drop "White" in the menu (Boar Bracelet) | Bangle, Band |
 | 極・ | Apex | 16 | top skill tier: 極・X Apex X; 真・X True X; drop the base name's last word if it won't fit (Apex Steam, Apex Focus) | Ultra |
 | 真・ | True | 16 | second skill tier | |
-| 大蝦蟇 / 大ガマ | Giant Toad | | Jiraiya's summon; 召喚 大蝦蟇 Call Giant Toad | Great Toad, Big Toad |
+| 大蝦蟇 / 大ガマ | Giant Toad | | Ziria's summon; 召喚 大蝦蟇 Call Giant Toad | Great Toad, Big Toad |
 | 大蛞蝓 / 大ナメクジ | Giant Slug | | Tsunade's summon; Call Giant Slug | Great Slug, Big Slug |
 | 大白蛇 | Giant Snake | | Orochimaru's summon; Call Giant Snake | White Serpent, Giant Serpent, Great Snake, Big Snake |
 | 召喚獣 | summon / Summon / summoned beast | | | |
