@@ -6,9 +6,16 @@
 #include <cstdio>
 #include <cstdlib>
 #include <mach-o/dyld.h>
+#include <chrono>
+#include <condition_variable>
 #include <cstring>
+#include <fstream>
+#include <map>
 #include <memory>
+#include <mutex>
+#include <sstream>
 #include <string>
+#include <thread>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -20,7 +27,11 @@
 #include "xenia/cpu/function.h"
 #include "xenia/cpu/processor.h"
 #include "xenia/cpu/thread_state.h"
+#include "xenia/emulator.h"
 #include "xenia/kernel/kernel_state.h"
+#include "xenia/ui/imgui_drawer.h"
+#include "xenia/ui/window.h"
+#include "xenia/ui/windowed_app_context.h"
 #include "xenia/memory.h"
 #include "xenia/vfs/virtual_file_system.h"
 
@@ -213,6 +224,100 @@ extern "C" void RecompCallXenia(PPCContext& ctx, uint32_t address,
   ToRecomp(x, ctx);
 }
 
+namespace xe::kernel {
+KernelState* kernel_state();  // kernel_state.cc
+}  // namespace xe::kernel
+
+// Movie subtitles: game:\ziria_subs.tsv, built by tools/movie_subs.py from
+// text/movies.tsv. One cue per line: movie name (movie_001, RED_CI as in the
+// game's movie table), start s, end s, text ("\n"
+// written as a backslash-n). The player below blocks until the movie ends, so
+// a host thread shows each cue on the emulator's ImGui overlay meanwhile.
+namespace {
+
+struct Cue {
+  double start, end;
+  std::string text;
+};
+
+const std::map<std::string, std::vector<Cue>>& MovieCues() {
+  static const auto cues = [] {
+    std::map<std::string, std::vector<Cue>> cues;
+    auto* ks = xe::kernel::kernel_state();
+    auto* entry =
+        ks ? ks->file_system()->ResolvePath("game:\\ziria_subs.tsv") : nullptr;
+    auto map = entry ? entry->OpenMapped(xe::MappedMemory::Mode::kRead)
+                     : nullptr;
+    if (!map) return cues;
+    std::istringstream in(
+        std::string(reinterpret_cast<const char*>(map->data()), map->size()));
+    std::string line;
+    while (std::getline(in, line)) {
+      std::istringstream f(line);
+      std::string name, start, end, text;
+      if (!std::getline(f, name, '\t') || !std::getline(f, start, '\t') ||
+          !std::getline(f, end, '\t') || !std::getline(f, text)) {
+        continue;
+      }
+      for (size_t i; (i = text.find("\\n")) != std::string::npos;) {
+        text.replace(i, 2, "\n");
+      }
+      cues[name].push_back({atof(start.c_str()), atof(end.c_str()), text});
+    }
+    fprintf(stderr, "recomp: ziria_subs.tsv: %zu movies\n", cues.size());
+    return cues;
+  }();
+  return cues;
+}
+
+void ShowSubtitle(std::string text) {
+  auto* emulator = xe::kernel::kernel_state()->emulator();
+  auto* drawer = emulator->imgui_drawer();
+  if (!drawer || !emulator->display_window()) return;
+  emulator->display_window()->app_context().CallInUIThread(
+      [drawer, text = std::move(text)] { drawer->SetSubtitle(text); });
+}
+
+class SubtitleTrack {
+ public:
+  explicit SubtitleTrack(const std::vector<Cue>* cues) {
+    if (cues) thread_ = std::thread([this, cues] { Run(*cues); });
+  }
+  ~SubtitleTrack() {
+    if (!thread_.joinable()) return;
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      stop_ = true;
+    }
+    wake_.notify_all();
+    thread_.join();
+    ShowSubtitle({});
+  }
+
+ private:
+  void Run(const std::vector<Cue>& cues) {
+    const auto t0 = std::chrono::steady_clock::now();
+    auto at = [t0](double s) {
+      return t0 + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+                      std::chrono::duration<double>(s));
+    };
+    std::unique_lock<std::mutex> lock(mutex_);
+    for (const Cue& cue : cues) {
+      if (wake_.wait_until(lock, at(cue.start), [this] { return stop_; })) return;
+      ShowSubtitle(cue.text);
+      if (wake_.wait_until(lock, at(cue.end), [this] { return stop_; })) return;
+      ShowSubtitle({});
+    }
+  }
+
+  std::thread thread_;
+  std::mutex mutex_;
+  std::condition_variable wake_;
+  bool stop_ = false;
+};
+
+}  // namespace
+
 // Movie player (index, skip button mask, pad source, name). The story movies
 // pass no skip mask; give them START so a long cutscene can be skipped.
 PPC_FUNC_IMPL(__imp__sub_821687F8);
@@ -220,6 +325,22 @@ PPC_FUNC(sub_821687F8) {
   if (!ctx.r4.u32) {
     ctx.r4.u64 = 0x0010;  // XINPUT_GAMEPAD_START
   }
+  // QA: ZIRIA_MOVIE=N plays movie N in place of the first boot logo.
+  static const char* test_movie = getenv("ZIRIA_MOVIE");
+  if (test_movie && ctx.r3.u32 == 18) {
+    ctx.r3.u64 = uint32_t(atoi(test_movie));
+    test_movie = nullptr;
+  }
+  // The movie table: 28-byte entries, +4 the file's base name (movie_001).
+  std::string name;
+  if (ctx.r3.u32 <= 20) {
+    name = reinterpret_cast<const char*>(
+        base + PPC_LOAD_U32(0x826CECD8 + 28 * ctx.r3.u32));
+  }
+  fprintf(stderr, "recomp: movie %u %s\n", ctx.r3.u32, name.c_str());
+  const auto& cues = MovieCues();
+  const auto it = cues.find(name);
+  SubtitleTrack track(it == cues.end() ? nullptr : &it->second);
   __imp__sub_821687F8(ctx, base);
 }
 
@@ -1687,10 +1808,6 @@ PPC_FUNC(sub_822BE518) {
 // texture cache loads it.
 #define XXH_INLINE_ALL
 #include "xxhash/xxhash.h"
-
-namespace xe::kernel {
-KernelState* kernel_state();  // kernel_state.cc
-}  // namespace xe::kernel
 
 namespace xe::gpu {
 extern void (*texture_replace_hook)(uint32_t address, uint8_t* data,

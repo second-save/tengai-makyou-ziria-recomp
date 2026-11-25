@@ -1,0 +1,199 @@
+# Movie subtitles: movie (game's movie table name), start s, end s, Japanese heard, English.
+# Built into game:\ziria_subs.tsv by tools/movie_subs.py. Times from whisper (large-v3, DTW token times)
+# on the 5.1 audio layers; Japanese transcribed by ear-model and checked against the script and glossary.
+# Not subtitled: movie_010 (no clear speech), movie_014, movie_017, movie_OP (music only).
+movie_001	8.14	11.02	急がんとマストが折れるぞ	Hurry, or the mast'll snap!
+movie_001	16.12	23.68	ハッチを塞げ 浸水するぞ	Seal the hatch! We're taking on water!
+movie_001	36.20	36.86	ジパングだ	It's Jipang!
+movie_001	39.10	40.86	あれが	So that's...
+movie_001	43.02	44.92	ジパング	...Jipang!
+movie_002	3.20	8.30	（筑波山）	^Mount Tsukuba
+movie_002	8.80	15.64	どうした、ジライア。それでもガマ族の血の一族か? 師匠として情けないぞ!	What's the matter, Ziria? Call yourself Toad Clan?\nAs your master, I'm ashamed of you!
+movie_002	19.16	27.82	構えよ。そんなことではジパングを救う火の勇者になどなれんぞ、ジライア。	On guard! At this rate you'll never become\nthe Fire Hero who saves Jipang, Ziria!
+movie_002	40.18	41.08	あれがそうか	Is that the one?
+movie_002	41.52	42.52	そのはずです	It should be, my lord.
+movie_002	47.72	50.80	試してみるか	Shall we put him to the test?
+movie_002	51.50	53.70	幻王丸様、お待ちを	Lord Gen'omaru, wait!
+movie_002	54.26	56.24	まだまだ!	I'm not done yet!
+movie_002	59.96	61.04	なんだお前は!	Who are you?!
+movie_002	61.26	63.62	いかん!ジライア!逃げろ!	No! Ziria! Run!
+movie_002	71.28	72.16	このーっ!	Why, you...!
+movie_002	86.14	90.92	貴様、大門教か!	You... You're with the Daimon Cult!
+movie_002	95.82	96.94	ジライア!	Ziria!
+movie_002	102.02	103.70	ジライア、よけろー!	Ziria, get out of the way!
+movie_002	108.46	109.98	ジライアー!	Ziria!
+movie_002	110.62	113.66	次はお前だ、ジジイ	You're next, old man.
+movie_002	130.18	132.62	幻王丸様、お怪我は?	Lord Gen'omaru, are you hurt?
+movie_002	133.80	136.94	火の一族など大したことはないではないか	So much for the mighty Fire Clan.
+movie_002	138.74	140.96	父上は何を恐れているのだ	What is Father so afraid of?
+movie_002	148.32	149.46	桜か	Cherry blossoms...
+movie_002	152.60	154.66	ジジイには聞きたいことがある	I have questions for the old man.
+movie_002	155.22	157.76	は。して、こやつは?	Yes, my lord. And this one?
+movie_002	158.94	159.92	焼き殺せ	Burn him.
+movie_002	189.56	191.20	お前は火の一族だ	You are of the Fire Clan.
+movie_002	191.62	195.22	ジパングに危機が訪れたときには戦わねばならぬ	When danger comes to Jipang,\nyou must fight.
+movie_002	196.02	196.68	ジライア	Ziria...
+movie_002	198.94	201.76	じっちゃん	Gramps...
+movie_003	2.98	6.88	我々の住むこのジパングは周囲を海に囲まれ	This land of ours, Jipang, is surrounded by the sea,
+movie_003	7.22	12.34	春夏秋冬を問わず花が咲き乱れる平和で美しい国じゃ	a peaceful, beautiful country where flowers\nbloom in every season of the year.
+movie_003	14.04	18.74	遠い遠い遥か何千年の昔から今日に至るまでの	So it has been from thousands of years ago\nright up to this very day.
+movie_003	20.68	26.60	しかしじゃ、このジパングがかつて一度だけ滅びかけたことがあったのじゃ	And yet, once, just once,\nthis Jipang came close to perishing.
+movie_003	30.32	33.24	それもたった一人の男のためにじゃ	And all because of a single man.
+movie_003	33.76	35.88	それがマサカドじゃ	That man was Masakado.
+movie_003	37.36	40.50	マサカドは自らをジパングの王と名乗り	Masakado named himself King of Jipang
+movie_003	40.92	43.66	自らの理想郷を作ろうとしたのじゃ	and set out to build his own paradise.
+movie_003	45.28	50.12	そしてその土台作りとしてジパングのすべてを無に返すべく	To lay its foundations, he meant to return\nall of Jipang to nothing,
+movie_003	50.40	52.62	破壊に破壊を重ねたのじゃ	and he wrought destruction upon destruction.
+movie_003	58.14	66.56	大地はひび割れて裂け、川は枯れ、水は干上がり、空は漆黒の闇と化した	The earth cracked and split, the rivers withered,\nthe waters dried up and the sky turned pitch black.
+movie_003	67.96	74.36	ゴーゴーとどよめく風の中で、すべての命が死に絶えようとしていたその時	In the roaring, howling wind,\nevery living thing was on the verge of death.
+movie_003	76.40	82.92	火の一族と呼ばれる者たちが、いずこからともなく現れ、マサカドに立ち向かったのじゃ	Then the ones called the Fire Clan appeared\nfrom who knows where and stood against Masakado.
+movie_003	104.84	107.38	火の一族とマサカドの死闘は	The deadly battle between the Fire Clan and Masakado
+movie_003	107.78	111.96	延々百日の長きにわたって続いたと言われておる	raged on, they say, for a hundred long days.
+movie_003	117.28	119.42	マサカドの力は凄まじく	Masakado's power was terrible,
+movie_003	119.78	124.40	火の一族のほとんどがその戦いの中で死に絶えていった	and most of the Fire Clan perished in that battle.
+movie_003	127.78	132.24	だがついに火の一族の三人の勇者が	But at last, three heroes of the Fire Clan
+movie_003	133.32	136.38	マサカドを地中に封印したのじゃ	sealed Masakado beneath the earth.
+movie_003	163.18	170.26	ヘビ玉、ナメクジ玉	With the Snake Jewel, the Slug Jewel...
+movie_003	171.88	176.36	そしてガマ玉の三つの玉の力を借りてな	...and the Toad Jewel. The power of three jewels.
+movie_004	6.56	10.56	悠久より続く長い歴史の中で	In the long history that stretches back\nto time immemorial,
+movie_004	11.96	18.56	たった一人の男のためにジパングが滅びかけたことがあった	Jipang once came close to perishing\nbecause of a single man.
+movie_004	24.74	27.92	その男こそマサカドである	That man was Masakado.
+movie_004	29.30	33.18	彼は自らをジパングの王であると称し	He proclaimed himself King of Jipang
+movie_004	34.24	37.34	己の思い描く理想郷を作ろうとした	and set out to build the paradise he envisioned.
+movie_004	38.68	41.30	マサカドはその手始めとして	As his first step,
+movie_004	42.38	49.70	ジパングのすべてを無に返す破壊に破壊を重ねたのである	Masakado wrought destruction upon destruction\nto return all of Jipang to nothing.
+movie_004	51.00	53.74	大地はひび割れめくれ上がり	The earth cracked and heaved,
+movie_004	54.50	59.28	川は枯れ海が干上がり空は漆黒の闇に変わった	the rivers withered, the seas dried up,\nand the sky turned pitch black.
+movie_004	60.48	67.60	その結果としてジパングに住む全ての命が絶滅の危機に瀕したと言われている	It is said that every life in Jipang\nwas brought to the brink of extinction.
+movie_005	0.16	7.76	マサカドがジパングを破壊し尽くし、全ての命が死に絶えようとした時	When Masakado had laid Jipang to waste\nand every life was about to die out,
+movie_005	11.16	16.56	火の一族と呼ばれる者たちが、いずこからともなく現れ	the ones called the Fire Clan appeared\nfrom who knows where
+movie_005	18.18	20.70	マサカドに戦いを挑んだ	and challenged Masakado to battle.
+movie_005	46.92	50.04	火の一族とマサカドの死闘は	The deadly battle between the Fire Clan and Masakado
+movie_005	51.18	52.50	百日間続き	lasted a hundred days,
+movie_005	54.52	56.18	火の一族のほとんどは	and most of the Fire Clan,
+movie_005	56.94	60.42	その戦いの中で死に絶えたという	it is said, perished in that battle.
+movie_005	63.14	67.12	しかし火の一族の三人の勇者が	But three heroes of the Fire Clan,
+movie_005	68.36	70.52	三つの玉の力を使って	using the power of three jewels,
+movie_005	71.28	77.26	ついにマサカドを地中深くに封印したのです	at last sealed Masakado\ndeep beneath the earth.
+movie_006	2.00	5.82	ジパングにはこの国が危機に陥った時	Whenever this land of Jipang falls into peril,
+movie_006	7.22	11.32	いずこからともなく現れる謎の一族がいる	a mysterious clan appears from who knows where.
+movie_006	13.34	16.02	その名は火の一族と	Its name: the Fire Clan.
+movie_006	45.52	48.74	火の一族には様々なものがいる	The Fire Clan has many kinds of people.
+movie_006	50.66	53.94	中でも火の勇者と呼ばれる者は	Among them, those called Fire Heroes
+movie_006	55.56	58.66	ジパングを守る宿命を背負っていると	are said to bear the destiny of protecting Jipang.
+movie_006	60.44	63.72	マサカドを封印した三人の火の勇者は	The three Fire Heroes who sealed Masakado
+movie_006	64.76	71.36	ガマ族、ヘビ族、ナメクジ族の戦士であったと伝えられている	are said to have been warriors\nof the Toad, Snake and Slug Clans.
+movie_006	73.24	77.08	他にも火の一族の伝説は存在する	There are other Fire Clan legends as well:
+movie_006	78.98	83.00	ヤマトの七聖剣と七人の火の勇者の伝説	the legend of the Seven Holy Swords of Yamato\nand the seven Fire Heroes,
+movie_006	84.92	89.36	筑紫の火の一族の巫女、火巫女の伝説などがある	the legend of the Fire Clan's shrine maiden\nof Tsukushi, the Fire Maiden, and more.
+movie_007	0.40	4.92	三人の火の勇者は三つの玉の力を借りて	With the power of three jewels,\nthe three Fire Heroes
+movie_007	5.94	10.62	荒れ狂うマサカドを地中深くに封印したのだと	sealed the raging Masakado\ndeep beneath the earth, it is said.
+movie_007	11.98	14.84	マサカドを封印した三つの玉は	The three jewels that sealed Masakado
+movie_007	15.84	18.06	ガマ族に伝わるガマ玉	are the Toad Jewel of the Toad Clan,
+movie_007	19.24	20.44	ヘビ族のヘビ玉	the Snake Jewel of the Snake Clan
+movie_007	21.72	24.66	ナメクジ族のナメクジ玉である	and the Slug Jewel of the Slug Clan.
+movie_007	26.06	27.78	ガマ玉、ヘビ玉	The Toad Jewel, the Snake Jewel
+movie_007	28.86	37.86	ナメクジ玉はその力を恐れる者たちによってジパングのどこかに封印されたのだという	and the Slug Jewel were sealed away somewhere\nin Jipang, it is said, by those who feared them.
+movie_007	39.32	48.72	この伝説の三つの玉がどこに封印されているのかは歴史の謎に包まれたままである	Where these three legendary jewels lie sealed\nremains one of history's mysteries.
+movie_008	7.70	8.80	な、なんだ?	Wh-what was that?!
+movie_008	24.32	25.14	何か落ちたぞ	Something fell!
+movie_008	26.02	27.88	あれは白河の関の方じゃ	That's over by the Shirakawa Barrier!
+movie_008	28.88	30.36	何?何が起きたの?	What? What happened?
+movie_009	0.76	3.28	一体どこへ行ったのかしら、あの子	Wherever could that child have gone?
+movie_009	5.22	6.50	あった!	There it is!
+movie_009	11.12	13.84	大丈夫かい	Are you all right?
+movie_009	15.12	15.90	あ、ありがとう	Th-thank you.
+movie_011	0.50	4.02	将軍様のお帰り	Make way! The Shogun returns!
+movie_011	6.66	7.30	なんだ	What's that?
+movie_011	32.96	33.50	邪神斎	Jashinsai.
+movie_011	34.38	35.36	邪神斎?	Jashinsai?
+movie_012	6.68	10.66	このような稚拙な結界でこの幻王丸を防ごうとはな	You thought a barrier this crude\ncould keep out Gen'omaru?
+movie_012	11.54	13.08	私も舐められたものだ	How you underestimate me.
+movie_012	13.74	14.52	幻王丸!	Gen'omaru!
+movie_012	16.52	19.38	ジライア君、ご苦労なことだ	How very diligent of you, Ziria.
+movie_012	20.08	23.30	だが茶枳尼の香炉は大門教がいただく	But the Dakini Censer\nbelongs to the Daimon Cult.
+movie_012	23.84	24.52	そうはさせぬ!	Not on my watch!
+movie_012	32.56	33.98	ああ、ごめん、オロチマル!	Ah, sorry, Orochimaru!
+movie_012	37.22	43.14	ちょっと、何してんのよ、ジライア!	Hey! What are you doing, Ziria?!
+movie_012	45.20	46.52	死ね	Die.
+movie_012	47.52	48.92	幻王丸、させるか	Gen'omaru! I won't let you!
+movie_012	51.78	56.46	茶枳尼の香炉はこの中だ	The Dakini Censer is in here.
+movie_012	57.44	58.82	待て、幻王丸!	Wait, Gen'omaru!
+movie_012	59.86	60.50	ダメー!	No!
+movie_012	61.14	62.90	させるか!	I won't let you!
+movie_012	68.16	72.26	茶枳尼の香炉、確かに大門教が頂戴した	The Dakini Censer...\nthe Daimon Cult thanks you kindly.
+movie_012	72.38	74.12	くっ、オロチマル!	Ngh... Orochimaru!
+movie_012	74.60	77.08	後始末は任せるぞ、コウモリ夜太	I leave the cleanup to you, Yota the Bat.
+movie_012	77.44	77.90	よい	Good.
+movie_012	78.54	79.86	では、さらばだ、諸君	Farewell, then, gentlemen.
+movie_016	18.54	21.56	ムサシ!やっちまいなー!	Musashi! Let 'em have it!
+movie_016	27.76	28.94	行け行けー!	Go, go, go!
+movie_016	32.16	35.04	何だあれは?	What's that?
+movie_016	52.08	54.06	月姫ー!	Princess Tsuki!
+movie_016	56.50	57.72	あ、ジライア…	Ah... Ziria...
+movie_016	62.36	62.96	ジライア!	Ziria!
+movie_016	63.26	65.14	おとなしくおし	Be a good girl and hold still.
+movie_016	65.72	66.80	離して!	Let me go!
+movie_016	67.74	68.78	ジライア!	Ziria!
+movie_016	72.96	76.76	ムサシ殿のような方が、このような下賤な場に出てこられるとは	For a man like you, Lord Musashi,\nto appear in such a lowly place...
+movie_016	77.78	79.30	この戦いに義はありませんぞ	There is no honor in this fight!
+movie_016	80.28	82.30	どうか我らに協力を、ムサシ殿	Please, help us, Lord Musashi!
+movie_016	89.26	91.92	オロチマル、危なーい!	Orochimaru, look out!
+movie_016	98.90	99.68	ムサシ殿…	Lord Musashi...
+movie_016	100.36	103.90	私はムサシなどではないわ	I am no Musashi.
+movie_016	104.00	109.24	なに?幻王丸!	What? Gen'omaru!
+movie_016	110.52	112.36	見事に罠にかかったようだな	It seems you walked right into our trap,
+movie_016	112.62	114.36	火の一族。見ろ!	Fire Clan. Look!
+movie_016	128.16	128.80	な、なんだ	Wh-what?
+movie_016	129.36	131.84	ジライア、なんだかまずい雰囲気…	Ziria, this is starting to look bad...
+movie_016	132.76	136.70	どうする、火の一族	What will you do now, Fire Clan?
+movie_016	137.92	142.62	わしは大門教宗主、邪神斎じゃ	I am Jashinsai, High Priest of the Daimon Cult.
+movie_016	143.32	145.94	火の一族よ、もはや逃げ場はない	Fire Clan, you have nowhere left to run.
+movie_016	146.66	148.62	このままおとなしく降伏すればよし	Surrender quietly and all will be well.
+movie_016	149.32	151.56	さもなくばここで抹殺するまでじゃ	Otherwise, you die here.
+movie_016	152.34	154.52	へっ、誰が降伏なんかするか	Hah! Like I'd ever surrender!
+movie_016	155.50	158.62	月姫を助け出して、必ずここから脱出してやる	I'm rescuing Princess Tsuki\nand busting out of here, you'll see!
+movie_016	159.90	160.62	ジライア	Ziria...
+movie_016	160.96	161.92	愚かな	Fools.
+movie_016	163.14	165.20	構わぬ、幻王丸、殺せ	No matter. Gen'omaru, kill them.
+movie_016	166.40	168.46	父上のお許しが出た	Father has given his leave.
+movie_016	169.22	171.80	今度は善光寺の時のように手加減はせんぞ	This time I won't go easy on you\nlike I did at Zenkoji.
+movie_016	182.54	183.64	げっ、これは!	Wha-? What is this?!
+movie_016	186.14	187.62	時空を歪める技よ	A technique that warps space and time.
+movie_016	188.24	191.30	我ら大門教はお前たちとは出来が違うのよ	We of the Daimon Cult are made\nof finer stuff than you.
+movie_016	205.54	206.32	ジライア!	Ziria!
+movie_016	207.04	207.62	終わりだな	It's over.
+movie_016	208.68	210.24	鬼動戦士、とどめだ!	Kido Warrior, finish them!
+movie_016	220.00	222.26	ジライアー!	Ziria!
+movie_016	225.04	227.62	始まったか	So it has begun...
+movie_016	240.64	243.00	何だ、何が起こった	What? What's happening?
+movie_016	257.82	262.76	バカな、これは	Impossible! This is...
+movie_016	271.84	273.36	やつか、月姫	Is it her? Princess Tsuki?
+movie_016	274.22	276.94	これがマサカドのよりしろの力か	So this is the power of Masakado's vessel!
+movie_016	298.98	300.98	火の者よ、礼を言うぞ	You have my thanks, Fire Clan.
+movie_016	302.06	306.24	これでマサカド様を呼び起こすよりしろの姫が手に入ったわ	Now the vessel princess who will awaken\nLord Masakado is ours.
+movie_016	307.34	309.34	まもなく、まもなくじゃ	Soon... very soon.
+movie_016	310.02	312.00	マサカド様が復活するのじゃ	Lord Masakado will rise again!
+movie_018	8.90	9.78	最後のコケシが!	The last kokeshi doll!
+movie_018	10.48	13.66	死ねー!やめろー!	Die!\nStop!
+movie_018	44.42	44.68	しまった	Blast!
+movie_018	47.16	48.32	お、おばけ	A... a ghost!
+movie_018	49.26	53.46	こ、これがマサカドの…	S-so this is Masakado's...
+movie_019	1.20	4.28	月姫、起きろ、起きてくれ!	Princess Tsuki, wake up! Please, wake up!
+movie_019	4.84	6.58	せっかく助けに来たんだぞ!	I came all this way to save you!
+movie_019	7.42	9.56	これから新しい時代が始まるんだぞ!	A new age is about to begin!
+movie_019	10.70	14.36	月姫が望んでいた平和な世界が始まるんじゃないか!	The peaceful world you wished for\nis about to begin, don't you see?
+movie_019	15.50	19.04	月姫、月姫、月姫!	Princess Tsuki! Princess Tsuki!
+movie_019	21.72	23.06	大丈夫だ、ジライア	It's all right, Ziria.
+movie_019	24.22	25.88	月姫様は眠っているだけだ	The princess is only sleeping.
+movie_019	26.72	29.08	本当か、本当だな、オロチマル	Really? You mean it, Orochimaru?
+movie_019	30.16	30.48	ああ	Yes.
+movie_019	31.54	33.86	疲れたんだね、月姫は	She's worn out, poor thing.
+movie_019	34.88	35.82	いろいろあったもんね	She's been through so much.
+movie_019	37.10	38.82	しばらくすれば目を覚ますよ	She'll wake up after a little rest.
+movie_019	40.98	41.30	よかった	Thank goodness...
+movie_019	42.82	46.02	よかった、よかった	Thank goodness... thank goodness...
+movie_019	47.10	47.46	月姫	Princess Tsuki...
+movie_019	49.02	51.16	平和になれば	Once there is peace,
+movie_019	52.56	54.10	私たち火の勇者は必要ない	we Fire Heroes will no longer be needed.
+movie_019	55.14	57.42	あとは人々が時代を作るのだ	The rest is up to the people.\nThey will shape the new age.

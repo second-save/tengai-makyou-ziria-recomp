@@ -173,3 +173,159 @@ index bfb8786f1..1385db314 100644
    if (input_state && result == X_ERROR_SUCCESS) {
      // Only system callers see the guide button, which belongs to the console.
      if (!(flags & kInputFlagSystem)) {
+diff --git a/src/xenia/ui/imgui_drawer.cc b/src/xenia/ui/imgui_drawer.cc
+index 4c5b3966f..37b151ca8 100644
+--- a/src/xenia/ui/imgui_drawer.cc
++++ b/src/xenia/ui/imgui_drawer.cc
+@@ -9,9 +9,11 @@
+ 
+ #include "xenia/ui/imgui_drawer.h"
+ 
++#include <algorithm>
+ #include <cfloat>
+ #include <cstring>
+ #include <ranges>
++#include <string_view>
+ 
+ #include "embedded_font.h"
+ #include "third_party/imgui/imgui.h"
+@@ -173,6 +175,11 @@ void ImGuiDrawer::Initialize() {
+ 
+   InitializeFonts(font_size);
+   InitializeFonts(title_font_size);
++  // Latin only: the Japanese glyphs at this size would bloat the atlas.
++  ImFontConfig subtitle_config;
++  if (LoadCustomFont(io, subtitle_config, 48.f)) {
++    subtitle_font_ = io.Fonts->Fonts.back();
++  }
+ 
+   auto& style = ImGui::GetStyle();
+   style.ScrollbarRounding = 6.0f;
+@@ -593,7 +600,7 @@ void ImGuiDrawer::Draw(UIDrawContext& ui_draw_context) {
+     return;
+   }
+ 
+-  if (dialogs_.empty() && notifications_.empty()) {
++  if (dialogs_.empty() && notifications_.empty() && subtitle_.empty()) {
+     return;
+   }
+ 
+@@ -659,6 +666,10 @@ void ImGuiDrawer::Draw(UIDrawContext& ui_draw_context) {
+   }
+   dialog_loop_next_index_ = SIZE_MAX;
+ 
++  if (!subtitle_.empty()) {
++    DrawSubtitle(io);
++  }
++
+   if (!notifications_.empty() && are_notifications_enabled_) {
+     auto guest_notifications =
+         notifications_ | std::views::filter([](auto* notification) {
+@@ -723,6 +734,63 @@ void ImGuiDrawer::Draw(UIDrawContext& ui_draw_context) {
+   }
+ }
+ 
++void ImGuiDrawer::SetSubtitle(std::string text) {
++  const bool was_shown = !subtitle_.empty();
++  subtitle_ = std::move(text);
++  if (subtitle_.empty()) {
++    if (was_shown) {
++      DetachIfLastWindowRemoved();
++    }
++    return;
++  }
++  if (presenter_) {
++    if (!was_shown && dialogs_.empty() && notifications_.empty()) {
++      ResetFrameTimeIfIdle();
++      presenter_->AddUIDrawerFromUIThread(this, z_order_);
++    }
++    presenter_->RequestUIPaintFromUIThread();
++  }
++}
++
++void ImGuiDrawer::DrawSubtitle(ImGuiIO& io) {
++  ImFont* font = subtitle_font_ ? subtitle_font_ : io.Fonts->Fonts[0];
++  // Sized and placed from the window height (the game output is 16:9).
++  const float size = io.DisplaySize.y * 0.048f;
++  const float outline = std::max(1.f, size * 0.06f);
++  ImDrawList* draw_list = ImGui::GetForegroundDrawList();
++  // A leading '^' puts the text at the top (captions over on-screen titles).
++  std::string_view text(subtitle_);
++  const bool top = text.starts_with('^');
++  if (top) {
++    text.remove_prefix(1);
++  }
++  std::vector<std::string_view> lines;
++  for (auto line : std::views::split(text, '\n')) {
++    lines.emplace_back(line.begin(), line.end());
++  }
++  const float line_height = size * 1.2f;
++  float y = top ? io.DisplaySize.y * 0.06f
++                : io.DisplaySize.y * 0.94f - line_height * lines.size();
++  for (std::string_view line : lines) {
++    const char* begin = line.data();
++    const char* end = begin + line.size();
++    const float width = font->CalcTextSizeA(size, FLT_MAX, 0.f, begin, end).x;
++    const ImVec2 pos((io.DisplaySize.x - width) * 0.5f, y);
++    for (int dy = -1; dy <= 1; ++dy) {
++      for (int dx = -1; dx <= 1; ++dx) {
++        if (dx || dy) {
++          draw_list->AddText(font, size,
++                             ImVec2(pos.x + dx * outline, pos.y + dy * outline),
++                             IM_COL32(0, 0, 0, 230), begin, end);
++        }
++      }
++    }
++    draw_list->AddText(font, size, pos, IM_COL32(255, 255, 255, 255), begin,
++                       end);
++    y += line_height;
++  }
++}
++
+ void ImGuiDrawer::ClearDialogs() {
+   assert_false(IsDrawingDialogs());
+   // Each one removes itself as it's destroyed.
+@@ -987,7 +1055,8 @@ void ImGuiDrawer::DetachIfLastWindowRemoved() {
+   // only dialog, then adding a dialog, from within a dialog's Draw function,
+   // re-registering the ImGuiDrawer may result in ImGui being drawn multiple
+   // times in the current frame.
+-  if (!dialogs_.empty() || !notifications_.empty() || IsDrawingDialogs()) {
++  if (!dialogs_.empty() || !notifications_.empty() || !subtitle_.empty() ||
++      IsDrawingDialogs()) {
+     return;
+   }
+   if (presenter_) {
+diff --git a/src/xenia/ui/imgui_drawer.h b/src/xenia/ui/imgui_drawer.h
+index 685b0188d..f48a457bd 100644
+--- a/src/xenia/ui/imgui_drawer.h
++++ b/src/xenia/ui/imgui_drawer.h
+@@ -15,6 +15,7 @@
+ #include <memory>
+ #include <optional>
+ #include <span>
++#include <string>
+ #include <unordered_set>
+ #include <vector>
+ 
+@@ -70,6 +71,10 @@ class ImGuiDrawer : public WindowInputListener, public UIDrawer {
+   // Drops every queued notification.
+   void ClearNotifications();
+   void EnableNotifications(bool enable) { are_notifications_enabled_ = enable; }
++  // Text drawn centered at the bottom of the screen until replaced; empty
++  // hides it. Lines are split at '\n'; a leading '^' draws it at the top.
++  // UI thread only.
++  void SetSubtitle(std::string text);
+ 
+   std::unique_ptr<ImmediateTexture> LoadImGuiIcon(
+       std::span<const uint8_t> data);
+@@ -144,6 +149,10 @@ class ImGuiDrawer : public WindowInputListener, public UIDrawer {
+   // All currently-attached dialogs that get drawn.
+   std::vector<ImGuiDialog*> dialogs_;
+ 
++  std::string subtitle_;
++  ImFont* subtitle_font_ = nullptr;
++  void DrawSubtitle(ImGuiIO& io);
++
+   // All queued notifications. Notification at index 0 is currently presented
+   // one.
+   std::vector<ImGuiNotification*> notifications_;
