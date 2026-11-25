@@ -19,3 +19,6 @@
 | Packed menu fields (a field ends where the next starts: scroll name before its cost, tactics table) | short forms there / full names, cut off until more engine work | **short forms allowed in packed fields** | a doubled cell map broke glyphs placed by helpers (NOTES.md); names elsewhere stay full |
 | Staff credits | romanize / keep Japanese | **romanize** (given name first) | English readers |
 | HP/skill badges and text (体力 技力) | St / Sk, stamina / skill power | **HP / TP** everywhere (user, 2026-11-22) | consistent with the other games in the series; the player is not confused |
+
+## Map shop icons stay in kanji (user ruling, 2026-11-25)
+The shop icons on the town maps (宿 茶 武 道 雑 預 遊 鍛 細 呉 南蛮; sprite sheet 1dfcb000, 840x144 DXT5) show at about 35 px with ~10 px kanji: English words would be unreadable. Options were initials or new pictograms; the user chose to keep the kanji as shop-sign symbols (the shop's English name shows on its banner inside).

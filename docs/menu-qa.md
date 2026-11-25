@@ -14,7 +14,7 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Item/scroll users ("J"): full names, right-aligned; initials when the row is too full (2026-11-24, checked).
 
 ## Engine / not text
-- [x] Area and town maps (X): plates and labels in English for all 103 maps (2026-11-25; Tsuchiura checked in game). Shop icons on the map (武 道 預 雑) still Japanese: separate sprites.
+- [x] Area and town maps (X): plates and labels in English for all 103 maps (2026-11-25; Tsuchiura checked in game). Shop icons on the map (武 道 預 雑) kept as kanji: user ruling, docs/decisions.md.
 - [x] Letters (Orochimaru #1...): were blank in English; now laid horizontally by the glue, pages and fade from the letter script (2026-11-25, checked: Orochimaru #1). Other letters not opened in game.
 - [ ] Save confirm "０２番のデータから再開します" and "1段" are composed with sprintf-style formatting (full-width digits), not the expander: format strings never pass a hook. Find the formatter (or hook its callers) to translate the format.
 - [x] Status screen equipment names: `{0231}` variable + sub_822BE6C8 re-placing (see Shops); fixed 2026-11-24.
