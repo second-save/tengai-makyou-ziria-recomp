@@ -5,7 +5,9 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#ifdef __APPLE__
 #include <mach-o/dyld.h>
+#endif
 #include <chrono>
 #include <condition_variable>
 #include <cstring>
@@ -160,8 +162,10 @@ struct Init {
       import_thunks->insert(*t);
     }
     // Xenia's crash log gives raw host PCs: subtract this, then `atos`.
+#ifdef __APPLE__
     fprintf(stderr, "recomp: image slide 0x%lx\n",
             long(_dyld_get_image_vmaddr_slide(0)));
+#endif
     if (const char* range = getenv("ZIRIA_JIT_RANGE")) {
       char* end;
       RecompJitLo = strtoul(range, &end, 16);

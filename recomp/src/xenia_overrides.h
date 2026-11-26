@@ -18,6 +18,22 @@ extern "C" uint64_t RecompTimebase();
 // Xenia maps the vE0000000 heap 0x1000 higher on 16K-page hosts (Memory::TranslateVirtual).
 #define PPC_HOST_PTR(x) (base + (x) + ((uint32_t)(x) >= 0xE0000000u ? 0x1000 : 0))
 
+#if defined(__x86_64__)
+// GPU registers (0x7FC8xxxx) fault and Xenia's x86 MMIO handler emulates the
+// access, but it decodes only plain mov/movbe. Clang folds even volatile loads
+// into ALU ops (orl 0x7fc83c00(%rbx),%edi), so 32-bit accesses go through a mov.
+static inline uint32_t RecompLoad32(const void* p) {
+  uint32_t v;
+  __asm__ volatile("movl %1, %0" : "=r"(v) : "m"(*(const uint32_t*)p));
+  return v;
+}
+static inline void RecompStore32(void* p, uint32_t v) {
+  __asm__ volatile("movl %1, %0" : "=m"(*(uint32_t*)p) : "r"(v));
+}
+#define PPC_LOAD_U32(x) __builtin_bswap32(RecompLoad32(PPC_HOST_PTR(x)))
+#define PPC_STORE_U32(x, y) RecompStore32(PPC_HOST_PTR(x), __builtin_bswap32(y))
+#endif
+
 // Xenia threads are cooperative fibers: poll the preempt flag, whose address
 // the glue keeps right after the context (RecompFrame in xenia_glue.cpp).
 #define PPC_SAFEPOINT() \
