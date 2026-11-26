@@ -8,6 +8,15 @@
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
 #endif
+#ifdef __linux__
+#include <dirent.h>
+#include <dlfcn.h>
+#include <execinfo.h>
+#include <signal.h>
+#include <sys/syscall.h>
+#include <ucontext.h>
+#include <unistd.h>
+#endif
 #include <chrono>
 #include <condition_variable>
 #include <cstring>
@@ -149,8 +158,45 @@ std::unique_ptr<xe::cpu::GuestFunction> CreateRecompFunction(
       module, address, reinterpret_cast<PPCFunc*>(RecompFuncTable[offset >> 2]));
 }
 
+#ifdef __linux__
+// `kill -USR1 <pid>`: every thread writes "sample <tid> <pc> <frames...>" to
+// stderr as offsets into the executable, for hangs where no debugger runs.
+// Symbolize with the unstripped build: llvm-symbolizer -e xenia_edge 0xOFF.
+void SampleThread(int, siginfo_t*, void* uc) {
+  Dl_info d;
+  dladdr(reinterpret_cast<void*>(&SampleThread), &d);
+  const auto base = reinterpret_cast<uintptr_t>(d.dli_fbase);
+  void* pcs[32];
+  const int n = backtrace(pcs, 32);
+  char buf[640];
+  int len = snprintf(buf, sizeof(buf), "sample %ld %lx", long(syscall(SYS_gettid)),
+                     static_cast<ucontext_t*>(uc)->uc_mcontext.gregs[REG_RIP] - base);
+  for (int i = 2; i < n && len < int(sizeof(buf)) - 20; i++) {  // 0-1: handler, trampoline
+    len += snprintf(buf + len, sizeof(buf) - len, " %lx", reinterpret_cast<uintptr_t>(pcs[i]) - base);
+  }
+  buf[len++] = '\n';
+  write(2, buf, len);
+}
+void SampleAll(int, siginfo_t*, void*) {
+  if (DIR* dir = opendir("/proc/self/task")) {
+    while (dirent* e = readdir(dir)) {
+      if (e->d_name[0] != '.') syscall(SYS_tgkill, getpid(), atoi(e->d_name), SIGUSR2);
+    }
+    closedir(dir);
+  }
+}
+#endif
+
 struct Init {
   Init() {
+#ifdef __linux__
+    struct sigaction sa = {};
+    sa.sa_flags = SA_SIGINFO | SA_RESTART;
+    sa.sa_sigaction = SampleAll;
+    sigaction(SIGUSR1, &sa, nullptr);
+    sa.sa_sigaction = SampleThread;
+    sigaction(SIGUSR2, &sa, nullptr);
+#endif
     RecompFuncTable =
         static_cast<void**>(calloc(PPC_CODE_SIZE / 4 + 1, sizeof(void*)));
     for (auto* m = PPCFuncMappings; m->host; m++) {
