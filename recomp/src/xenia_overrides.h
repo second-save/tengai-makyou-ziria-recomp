@@ -16,7 +16,12 @@ extern "C" uint64_t RecompTimebase();
 #define PPC_QUERY_TIMEBASE() RecompTimebase()
 
 // Xenia maps the vE0000000 heap 0x1000 higher on 16K-page hosts (Memory::TranslateVirtual).
+// On 4K-page hosts (all x86-64) the file mapping carries that skew and the pointer is flat.
+#if defined(__x86_64__)
+#define PPC_HOST_PTR(x) (base + (x))
+#else
 #define PPC_HOST_PTR(x) (base + (x) + ((uint32_t)(x) >= 0xE0000000u ? 0x1000 : 0))
+#endif
 
 #if defined(__x86_64__)
 // GPU registers (0x7FC8xxxx) fault and Xenia's x86 MMIO handler emulates the
