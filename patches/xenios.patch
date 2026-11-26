@@ -51,6 +51,42 @@ index 775a18143..ae4a0d8b3 100644
    return std::unique_ptr<Function>(
        processor_->backend()->CreateGuestFunction(this, address));
  }
+diff --git a/src/xenia/gpu/pm4_command_processor_implement.h b/src/xenia/gpu/pm4_command_processor_implement.h
+index a2335e7e3..47fe8b96d 100644
+--- a/src/xenia/gpu/pm4_command_processor_implement.h
++++ b/src/xenia/gpu/pm4_command_processor_implement.h
+@@ -1055,6 +1055,10 @@ bool COMMAND_PROCESSOR::ExecutePacketType3_WAIT_REG_MEM(
+   uint32_t polls = 0;
+ 
+   bool poll_woken = false;
++  // ZIRIA_WAIT_LOG=1: report waits that last over a second (hang triage).
++  static const bool ziria_wait_log = getenv("ZIRIA_WAIT_LOG") != nullptr;
++  const auto ziria_wait_start = std::chrono::steady_clock::now();
++  bool ziria_wait_logged = false;
+ 
+   do {
+     // Before the value is read, so a callback that writes it after the read
+@@ -1089,6 +1093,20 @@ bool COMMAND_PROCESSOR::ExecutePacketType3_WAIT_REG_MEM(
+       ++poll_iters;
+     }
+ 
++    if (ziria_wait_log && !matched && !ziria_wait_logged &&
++        std::chrono::steady_clock::now() - ziria_wait_start >
++            std::chrono::seconds(1)) {
++      ziria_wait_logged = true;
++      XELOGW(
++          "ZIRIA wait stuck: {} {:08X} value={:08X} mask={:08X} ref={:08X} "
++          "func={} wait={:X} held_signals={}",
++          is_memory ? "mem" : "reg", poll_reg_addr, value, mask, ref,
++          wait_info & 7, wait, held_guest_signals_.size());
++    }
++    if (ziria_wait_logged && matched) {
++      XELOGW("ZIRIA wait ended: {} {:08X} value={:08X}",
++             is_memory ? "mem" : "reg", poll_reg_addr, value);
++    }
+     if (!matched) {
+       // The guest may be waiting for a held-back signal before it writes what
+       // this waits for. Checked again before waiting if any was performed.
 diff --git a/src/xenia/gpu/shared_memory.h b/src/xenia/gpu/shared_memory.h
 index 41db48a4b..bb235b320 100644
 --- a/src/xenia/gpu/shared_memory.h
