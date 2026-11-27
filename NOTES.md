@@ -410,3 +410,17 @@ Permission: `~/.claude/settings.json` allows running `tools/XeniOS.app/Contents/
 - **Audio:** XeniOS's SDL audio (`apu = "sdl"`) freezes the game on Batocera 2026 (labwc, PipeWire) at the second logo movie, even on the JIT. The Batocera launcher copy runs with `--apu=nop` for now. Not fixed.
 - On Batocera, start the launcher with `bash` (the Ports script does): the script lost its exec bit there.
 - **Batocera battle hang (2026-11-26):** after an enemy's death animation (and once outside the house) the game stops advancing but keeps presenting. Thread samples (`kill -USR1 <pid>`, sampler in the glue, Linux only): the game's main thread spins in D3D's GPU-alive check `sub_822DEFF8` (ring read pointer unchanged for 2000 ms); XeniOS's command processor sits in `ExecutePacketType3_WAIT_REG_MEM` → `WaitForGuestCallback`, waiting for a guest memory word nobody writes; the presenter waits in `VulkanGPUCompletionTimeline::AwaitSubmission`. The kernel reports no GPU hang. The JIT run froze in the same function, so it's XeniOS's Vulkan path (the Mac uses Metal), not the recompiled code. Not fixed.
+
+Battle hang, 2nd sample (2026-11-27): no WAIT_REG_MEM stall logged. The CP thread
+(IssueDraw) and presenter are both in vkWaitForFences (UINT64_MAX): a GPU
+submission never completes, and the kernel reports no GPU hang. Suspect:
+the submission waits on the semaphore from vkQueueBindSparse (sparse shared
+memory) on Mesa 26.2 ANV, Intel CML GT2, which is never signalled. Testing
+--vulkan_sparse_shared_memory=false in the Batocera launcher.
+Result: --vulkan_sparse_shared_memory=false did not help (still hangs). Not sparse binding.
+
+Optimized x86 build (2026-11-27): ppc code at -O2 and everything at -march=x86-64-v3.
+No visible speedup on Batocera. Thread samples show both the game and the command
+processor waiting on the GPU, so the Intel UHD (CML GT2) iGPU is the bottleneck,
+not the recompiled code. Reverted in the repo (it only narrowed CPU support).
+The battle hang still happens (1-enemy battle, right after the enemy dies).
