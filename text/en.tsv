@@ -7914,8 +7914,8 @@ abb3f455932efbad	Chime
 95566aaf0030d077	Shadow Oni Tournament ranking entered
 09b699cdd09f347e	New Record
 d442bae078789804	Not enough coins!{n}The Shooting Gallery costs 100 coins.
-35e84c49dda89a9a	{n}.................................{n}Rank   Score   Tool
-b517c85a5a4d5c47	{n}.................................{n}Rank   Time   Challenger
+518b3d66881e28db	{0110}Rankings{0110}{n}.................................{n}Rank   Score   Tool
+9cfa6470a0cd25f6	{0110}Rankings{0110}{n}.................................{n}Rank   Time   Challenger
 b2608941211e1269	1st {0208}0000{0209} pts
 f80fe0d2404d0bef	2nd {0208}0000{0209} pts
 9b05448b0a81bb14	3rd {0208}0000{0209} pts
@@ -9879,7 +9879,7 @@ ccc6256811bdce96	Choose the save data to resume your game.{n}Select{040a}{040b} 
 8b3be8bbecf1d34d	No storage device is selected.{n}{n}You can't load without{n}selecting one. Is that OK?{n}{n}Select a storage device{n}Return without loading
 9c721d01ae8794b4	No gamer profile is selected.{n}{n}You can't save unless you{n}select one. Is that OK?{n}{n}Select a gamer profile{n}Start without saving
 5ab4dc2c9ea80be1	Latest
-330a6040b3b1267e	Current
+330a6040b3b1267e	Now
 594f301caea8ac92	{0301}Corrupted
 3418c59bcfdf9fd4	{0302}Out of Space
 30110a60330fc143	{0303}Unused
@@ -10599,3 +10599,29 @@ d40ba36cfbea78a8	Stored {02031700}{0209} ryo
 bb9f98e210f5c7db	{0209}Defeated{02032400}{0209}
 62be69356c6487f2	{0209}{02032300}{0209} to go
 beb4da8409f8f76c	Left{02032400}{0209}/{02042400}{0209}
+0e16cd9a9ec92447	{0110}{0307}Uses 60% of TP. Lasers burn foes.{0110}
+e425f5ec2e48bd7a	{0110}{0307}Uses 30% of TP. Claws blast foes.{0110}
+8b9e8d2ba5fef1c9	{0110}{0307}Uses 15% of TP. Breathes fire at foes.{0110}
+51e555b5083b00de	{0110}{0307}Flee the battle.{0110}
+fd7629283914e292	{0110}{0307}Uses TP to unleash a special attack.{0110}
+64f77518b61271be	{0110}{0307}Hit an enemy.{0110}
+8e609d3d4a430deb	{0110}{0307}Uses 50 TP to restore HP.{0110}
+90f228d9f6b86d84	{0110}{0307}Blocks attacks and restores TP.{0110}
+f83f5f3fcaf9f3e6	{0110}Corrupted{0110}
+6e8b11f11c06bd75	{0110}Unused{0110}
+7df7051ddedc0119	{0110}Out of Space{0110}
+ec6796bd16e377ed	{0110}Error connecting to Xbox Live.{0110}{n}{0110}Could not write the Ashimoto Shop data.{0110}
+d79152ff6e383569	{0110}Error connecting to Xbox Live.{0110}{n}{0110}Could not read the Ashimoto Shop data.{0110}
+775976f2f973f88a	{0110}Error connecting to Xbox Live.{0110}{n}{0110}Could not register the ranking data.{0110}
+bd79535b349e45bb	{0110}Error connecting to Xbox Live.{0110}{n}{0110}Could not read the ranking data.{0110}
+023c38891eec5b2c	{0110}Error connecting to Xbox Live.{0110}{n}{0110}Could not open it.{0110}
+d777bc156a1ba4ef	{0110}Error connecting to Xbox Live.{0110}{n}{0110}No one is signed in.{0110}
+3337c6c3ec79929d	{0110}The connection to Xbox Live{0110}{n}{0110}has been lost!{0110}{n}{0110}Press the Xbox Guide button{0110}{n}{0110}and sign in to Xbox Live.{0110}
+81f374b26ad57499	{0110}How to Play{0110}
+0a52fd5c7f16c269	{0110}Shadow Oni Tournament Rankings{0110}{n}{0110}Ashimoto Shop{0110}{n}{0110}Download{0110}{n}{0110}Back{0110}
+35e087496e15d16e	{0110}Downloadable Content{0110}{n}{0110}Shadow Oni Tournament Prizes{0110}{n}{0110}Ashimoto Shop Exchange Items{0110}{n}{0110}Back{0110}
+bdc11885b8cc7fcc	{0110}Start{0110}{n}{0110}Rankings{0110}{n}{0110}Scoring{0110}{n}{0110}How to Play{0110}
+94fd11911127cb47	{0110}Start{0110}{n}{0110}Rankings{0110}{n}{0110}How to Play{0110}
+2cf3f547ddbd771a	{0110}Keep playing?{0110}{n}{0110}Yes{0110}{n}{0110}No{0110}
+cb9a5859c57524a1	{0110}Quit the Shooting Gallery?{0110}{n}{0110}Yes{0110}{n}{0110}No{0110}
+f309201b50540077	{0110}Scoring{0110}{n}.................................

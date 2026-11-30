@@ -24,7 +24,7 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 ## Battle (2026-11-21, tools/to_battle.sh)
 - [x] Battle messages, command help, enemy names, Attack label: English.
 - [x] Tutorial pages: {0210} Y icon line, larger centred titles, previous page leftovers (clear routine widened).
-- [ ] Tutorial titles longer than the game's 25-cell run: the tail ("ders]") sits higher; y copy didn't hold (set elsewhere per frame).
+- [x] Tutorial titles longer than the game's 25-cell run: the tail ("ders]") sat higher: the per-frame BE968 offset only covered 25 cells (2026-11-30, checked).
 - [ ] Images: command ring (戦闘/攻撃...), formation name (無形の陣), 自動, results screen header and stat badges.
 - [x] Shops reached by walking (2026-11-22): Tsuchiura storehouse is map 21,106 (預り所; door with 道 on it, west of the inn, facing west). Warping into a building still spawns in the void. The stick follows the camera, which turns as you walk: steer with a screenshot after each move.
 
@@ -48,3 +48,15 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Battle results screen (Results header, Gained, plates, badges): English, checked in game.
 - [ ] Other scene-specific textures (title logo stays as is; NOW LOADING / PRESS START are English already).
 - [x] Font for redrawn graphics: EB Garamond (SIL OFL, tools/fonts/).
+
+## Playtest 2026-11-30 (user screenshots, NOTES.md "PLAYTEST FIXES")
+- [x] Map labels on province maps overlapped / grid-spaced (checked, map 000).
+- [x] Save header 未使用 and 25 more {0110} strings (checked: header).
+- [x] Stale layout state across reused windows (save list, shop, battle list): cleared on grid allocation (not reproducible on a fresh boot).
+- [ ] Number codes {0200}/{0201} in typed lines (boat fare): fix in, not seen in game.
+- [ ] Battle item list colour on the right column: fix in, not re-checked.
+- [ ] Place-name banner: grid = English + 2 ("Tsuchiura Castle"); not re-checked.
+- [ ] Boat destination choice box: English overflows the frame.
+- [ ] Itako Village vertical arrival plate (texture).
+- [ ] Battle move banner "Charg".
+- [ ] Save confirm play time "002 : 17".

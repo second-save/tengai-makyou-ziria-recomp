@@ -402,7 +402,7 @@ namespace {
 // Same rules as measure() in tools/script_text.py; keep the two in step.
 int ArgBytes(uint8_t c, uint8_t s) {
   switch (c << 8 | s) {
-    case 0x0100: case 0x0101: case 0x0102: return 0;
+    case 0x0100: case 0x0101: case 0x0102: case 0x0110: return 0;
     case 0x0200: case 0x0201: case 0x0202: case 0x0203: case 0x0204:
     case 0x0221: case 0x0222:
     case 0x0223: case 0x0235: case 0x0236: return 2;
@@ -703,6 +703,18 @@ PPC_FUNC(sub_822BFF88) {
   __imp__sub_822BFF88(ctx, base);
   script_en_lo = script_en_hi = 0;
   DropEnglishRuby(base + ctx.r3.u32);
+  // ZIRIA_EXPAND_LOG=1: the expander's output (debug).
+  static const bool log = getenv("ZIRIA_EXPAND_LOG");
+  if (log) {
+    const uint8_t* p = base + ctx.r3.u32;
+    std::string hex;
+    char b[3];
+    for (uint32_t i = 0, n = MeasureMessage(p, 5120); i < n; i++) {
+      snprintf(b, 3, "%02x", p[i]);
+      hex += b;
+    }
+    fprintf(stderr, "recomp: expanded %s\n", hex.c_str());
+  }
 }
 
 // Proportional spacing in the dialogue box. The box lays text out on a grid
@@ -870,6 +882,17 @@ std::unordered_map<uint32_t, int> moved_to;
 // goes after it (the volume number at the Japanese label's end); the same
 // field laid again shorter ("Battle" -> "Field") gets its old tail cleared.
 std::unordered_map<uint32_t, int> field_end;
+
+// Option rows laid as one string ("　目標　　体力大　　　体力小", Orders):
+// the game colours each option by its Japanese cells (col 5 + 6k, 4 cells).
+// The English row has the same options split by double spaces, at other
+// cells. Per window row: each Japanese option's cells and its English one's.
+struct Segment {
+  int j0, j1, e0, e1;  // [start, end) columns
+};
+// shortcut: a row re-laid with text that has no translation keeps its old
+// map; erase on every layout call if a screen mixes the two on one row.
+std::unordered_map<uint64_t, std::vector<Segment>> segments;
 
 uint32_t Rec(uint8_t* base, uint32_t w, int col, int row) {
   return PPC_LOAD_U32(w + 284) + (row * PPC_LOAD_U32(w + 276) + col) * 52;
@@ -1238,10 +1261,47 @@ int WideCols(int cols, int rows) {
   return cols;
 }
 
+// A window's grid was (re)made: what the hooks remember about its cells
+// belongs to text laid there before. Windows are reused (the title menu, the
+// money panel and the place-name banner share one), and stale field ends moved
+// fields of the next screen (save list "1 0", "23: 5 5" over the place name).
+void ForgetWindow(uint8_t* base, uint32_t w) {
+  const uint32_t lo = PPC_LOAD_U32(w + 284);
+  const uint32_t hi = lo + PPC_LOAD_U32(w + 276) * PPC_LOAD_U32(w + 280) * 52;
+  auto drop = [&](auto& m) {
+    for (auto it = m.begin(); it != m.end();) {
+      it = it->first - lo < hi - lo ? m.erase(it) : std::next(it);
+    }
+  };
+  drop(spaced_x);
+  drop(moved_to);
+  drop(field_end);
+  pen_end.erase(w);
+  for (auto it = segments.begin(); it != segments.end();) {
+    it = it->first >> 16 == w ? segments.erase(it) : std::next(it);
+  }
+}
+
+float TextWidth(const uint8_t* p, int* cells);
+
 PPC_FUNC_IMPL(__imp__sub_822BE4A8);
 PPC_FUNC(sub_822BE4A8) {
-  ctx.r4.u64 = WideCols(ctx.r4.s32, ctx.r5.s32);
+  const uint32_t w = ctx.r3.u32;
+  int cols = WideCols(ctx.r4.s32, ctx.r5.s32);
+  if (uint32_t(ctx.lr) == 0x821AC4F8u) {
+    // The place-name banner (sub_821AC450, name at r28) sizes its grid by
+    // the Japanese name: 土浦城 = 5 cells cut "Tsuchiura Castle" to 15
+    // letters. A 32-cell grid hid the banner: the name + 2.
+    XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+    if (const uint32_t t = Translate(x, ctx.r28.u32, false)) {
+      int cells;
+      TextWidth(base + t, &cells);
+      cols = std::max(cols, cells + 2);
+    }
+  }
+  ctx.r4.u64 = cols;
   __imp__sub_822BE4A8(ctx, base);
+  ForgetWindow(base, w);
 }
 
 // Creates a text window (r5 cols, r6 rows, f3 cell px, ...) whose frame is
@@ -1259,6 +1319,7 @@ PPC_FUNC(sub_822C1E10) {
     ctx.r5.u64 = rows;
     ctx.f1.f64 = LoadF(base, w + 272);
     __imp__sub_822BE4A8(ctx, base);
+    ForgetWindow(base, w);
     ctx = saved;
   }
 }
@@ -1299,17 +1360,6 @@ PPC_FUNC(sub_8219AED0) {
   memcpy(base + users_short, initials.c_str(), initials.size() + 1);
   ctx.r3.u64 = users_full;
 }
-
-// Option rows laid as one string ("　目標　　体力大　　　体力小", Orders):
-// the game colours each option by its Japanese cells (col 5 + 6k, 4 cells).
-// The English row has the same options split by double spaces, at other
-// cells. Per window row: each Japanese option's cells and its English one's.
-struct Segment {
-  int j0, j1, e0, e1;  // [start, end) columns
-};
-// shortcut: a row re-laid with text that has no translation keeps its old
-// map; erase on every layout call if a screen mixes the two on one row.
-std::unordered_map<uint64_t, std::vector<Segment>> segments;
 
 // Splits a one-line text laid from col into runs of glyphs: Japanese at any
 // full-width space, English at two or more. False if it has other codes.
@@ -1386,6 +1436,56 @@ float TextWidth(const uint8_t* p, int* cells) {
   return pen;
 }
 
+// Map labels (X on a province map, sub_821A0000): each place name is laid
+// twice on its row of a 20-column grid, the shadow at col 0 and the text at
+// col 10, then each character is placed at 30 px steps, the shadow 2 px down
+// and right (sub_822BE6C8 one cell a call, lr 821A03C8 shadow, 821A03FC
+// text). English gets proportional x, aligned by its own width; a name longer
+// than one copy's 10 cells is laid alone in both halves, without a shadow.
+bool MapLabelAlone(uint8_t* base, uint32_t text) {
+  int cells;
+  TextWidth(base + text, &cells);
+  return cells > 10 && IsEnglish(base + text);
+}
+
+// False when the call places nothing (the text copy of a lone label).
+bool MapLabelCell(PPCContext& ctx, uint8_t* base) {
+  const bool shadow = uint32_t(ctx.lr) == 0x821A03C8u;
+  const uint32_t entry = PPC_LOAD_U32(ctx.r28.u32 + 4 * ctx.r5.u32);
+  const uint32_t text = PPC_LOAD_U32(entry + 48);
+  if (!IsEnglish(base + text)) return true;
+  const bool alone = MapLabelAlone(base, text);
+  if (alone && !shadow) return false;  // no copy at col 10
+  const int k = ctx.r4.s32 - (shadow ? 0 : 10);
+  float pen = 0, at = 0, advance;
+  uint16_t code;
+  int i = 0;
+  for (const uint8_t *p = base + text, *end = p + MeasureMessage(p, 4096); p < end;) {
+    const int t = NextToken(p, &code);
+    if (t < 0) break;
+    if (t == 0) continue;
+    Spacing(code, pen, &at, &advance);
+    if (i++ == k) break;
+    pen += advance;
+  }
+  int cells;
+  const float width = TextWidth(base + text, &cells);
+  const float step = float(int32_t(PPC_LOAD_U32(ctx.r26.u32 - 1168)) - 6);
+  // Aligned as the game aligned the Japanese width (cells x step): type 0
+  // centred on the place, 1 left of its icon, else right of it.
+  const uint32_t type = PPC_LOAD_U32(entry + 24);
+  const float slack = cells * step - width;
+  const float shift = type == 0 ? slack / 2 : type == 1 ? slack : 0;
+  float x = float(ctx.f1.f64) - k * step + shift + at;
+  if (alone) {  // the text's place and colour instead of the shadow's
+    x -= 2;
+    ctx.f2.f64 = ctx.f31.f64;
+    ctx.r10.u64 = ctx.r25.u64;
+  }
+  ctx.f1.f64 = x;
+  return true;
+}
+
 // Lays out the text at r6 into cell (r4 column, r5 row) of window r3 and
 // returns where it stopped. The dialogue box calls it once a character as the
 // text types out; a newline or page break in that stretch moves the layout
@@ -1396,6 +1496,15 @@ PPC_FUNC(sub_822C1FA0) {
   // Menus, items and system lines come straight from the executable.
   XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
   float lead = 0;  // px past the column the pen starts at
+  if ((uint32_t(ctx.lr) == 0x821A016Cu || uint32_t(ctx.lr) == 0x821A0190u) &&
+      MapLabelAlone(base, ctx.r6.u32)) {
+    // A map label too long for one copy: the text alone in both halves.
+    if (uint32_t(ctx.lr) == 0x821A0190u) {
+      ctx.r3.u64 = 0;
+      return;
+    }
+    ctx.r7.u64 = ctx.r25.u64;  // the text's colour, not the shadow's
+  }
   if (users_full && ctx.r6.u32 == users_full && !(ctx.r8.u32 & 1)) {
     // The users list: drawn right-aligned where the Japanese field (3 cells)
     // ended; initials when the names would run into the text before them.
@@ -1549,10 +1658,14 @@ PPC_FUNC(sub_822C1FA0) {
     }
     const int t = NextToken(p, &code);
     if (t < 0) break;
-    if (t == 0 && (code == 0x0203 || code == 0x0204) && !resume) {
+    if (t == 0 && code >= 0x0200 && code <= 0x0204 && !resume) {
       // A number the layout formats itself (sub_822BEF28): follow its digits.
+      // 02 00/03 and 02 01/04 read the same slots (03/04 also set a flag);
+      // the boat fare's {0200} people, {0201} ryo shifted every letter after.
       static uint8_t digits[32];
-      const uint32_t v = PPC_LOAD_U32(code == 0x0203 ? 0x82C4DCC8u : 0x82C4DCF8u);
+      static constexpr uint32_t kNumber[5] = {0x82C4DCC8u, 0x82C4DCF8u, 0x82C4C99Cu,
+                                              0x82C4DCC8u, 0x82C4DCF8u};
+      const uint32_t v = PPC_LOAD_U32(kNumber[code - 0x0200]);
       const int n = FormatNumber(p[-2], int32_t(v), digits);
       resume = p;
       resume_end = end;
@@ -1638,8 +1751,12 @@ PPC_FUNC(sub_822BEA10) {
   const uint32_t w = ctx.r3.u32;
   const int cols = PPC_LOAD_U32(w + 276);
   int col = ctx.r4.s32, n = ctx.r6.s32;
-  if (!MapColour(w, ctx.r5.s32, &col, &n) &&
-      !SpacedRun(base, w, &col, ctx.r5.s32, &n) && n > 0 && cols - col > n) {
+  if (MapColour(w, ctx.r5.s32, &col, &n)) {
+    // The option's field may have been laid further right, past the English
+    // before it (the battle item list's right column after a long name).
+    col = MovedCol(base, w, col, ctx.r5.s32);
+    n = std::min(n, cols - col);
+  } else if (!SpacedRun(base, w, &col, ctx.r5.s32, &n) && n > 0 && cols - col > n) {
     n = std::min(n * 2, cols - col);
   }
   ctx.r4.u64 = col;
@@ -1739,7 +1856,9 @@ PPC_FUNC(sub_822BEC48) {
     ctx.r6.u64 = n;
   }
   const int asked = ok ? n : 0;
+  CellLog(base, w, row, ok ? "C48" : "C48-skip", col, ctx.r6.s32, uint32_t(ctx.lr));
   __imp__sub_822BEC48(ctx, base);
+  DumpRow(base, w, row, "C48-after");
   if (!ok) return;
   const uint32_t first = recs + (row * cols + col) * 52;
   const float s0 = spaced_x[first];
@@ -1764,6 +1883,10 @@ PPC_FUNC(sub_822BEC48) {
 // length. Cover the whole English run and put the proportional spacing back.
 PPC_FUNC_IMPL(__imp__sub_822BE6C8);
 PPC_FUNC(sub_822BE6C8) {
+  if (uint32_t(ctx.lr) == 0x821A03C8u || uint32_t(ctx.lr) == 0x821A03FCu) {
+    if (MapLabelCell(ctx, base)) __imp__sub_822BE6C8(ctx, base);
+    return;
+  }
   const uint32_t w = ctx.r3.u32;
   const int row = ctx.r5.s32, col = MovedCol(base, w, ctx.r4.s32, row);
   ctx.r4.u64 = col;
@@ -1809,11 +1932,22 @@ PPC_FUNC(sub_822BE968) {
   const uint32_t w = ctx.r3.u32;
   int col = ctx.r4.s32, n = ctx.r8.s32;
   const int row = ctx.r5.s32;
-  if (SpacedRun(base, w, &col, row, &n) && ctx.r8.s32 == 1) {
-    // One cell at a time: the shop list packs a price's digits (x - 12 px
-    // a cell), which the English spacing has done already. Keep x.
-    ctx.f1.f64 = LoadF(base, 0x8204760Cu);
-    n = 1;
+  if (SpacedRun(base, w, &col, row, &n)) {
+    if (ctx.r8.s32 == 1) {
+      // One cell at a time: the shop list packs a price's digits (x - 12 px
+      // a cell), which the English spacing has done already. Keep x.
+      ctx.f1.f64 = LoadF(base, 0x8204760Cu);
+      n = 1;
+    }
+  } else if (n > 1) {
+    // A run already re-placed in pixels (a tutorial title, sub_822BEC48)
+    // isn't "spaced" any more: cover the English field all the same, or the
+    // title's tail past the game's 25 cells stays behind as the rest moves.
+    const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+    if (col >= 0 && col < cols && row >= 0 && row < rows) {
+      auto f = field_end.find(Rec(base, w, col, row));
+      if (f != field_end.end() && f->second > col + n) n = std::min(f->second, cols) - col;
+    }
   }
   ctx.r4.u64 = col;
   ctx.r8.u64 = n;
