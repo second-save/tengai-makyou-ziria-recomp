@@ -14,6 +14,66 @@ index 2ece8a932..ca556bc05 100644
  # Architecture-specific backend
  if(XE_TARGET_X86_64)
    target_link_libraries(xenia-app PRIVATE xenia-cpu-backend-x64)
+diff --git a/src/xenia/app/xenia_main.cc b/src/xenia/app/xenia_main.cc
+index 61866362c..58c845d6a 100644
+--- a/src/xenia/app/xenia_main.cc
++++ b/src/xenia/app/xenia_main.cc
+@@ -31,6 +31,7 @@
+ #include "xenia/emulator.h"
+ #include "xenia/kernel/xam/profile_package.h"
+ #include "xenia/kernel/xam/xam_module.h"
++#include "xenia/base/system.h"
+ #include "xenia/ui/file_picker.h"
+ #include "xenia/ui/redist_installer_wx.h"
+ #include "xenia/ui/window.h"
+@@ -203,6 +204,14 @@ static void do_ntdll_rdrand_patch() {
+ namespace xe {
+ namespace app {
+ 
++// Set by a build made for one title (a launcher): the target to run when none
++// is given. pick_folder shows a folder picker with that title (empty when
++// cancelled), tell shows a message. Empty result: quit.
++std::filesystem::path (*default_target)(
++    const std::filesystem::path& storage_root,
++    const std::function<std::filesystem::path(const std::string&)>& pick_folder,
++    const std::function<void(const std::string&)>& tell) = nullptr;
++
+ // The file a launch's per-game config comes from: for a XeFu build, the
+ // original Xbox game the launching process left in the drive.
+ static std::filesystem::path GameConfigFile(
+@@ -803,6 +812,32 @@ void EmulatorApp::EmulatorThread() {
+   std::filesystem::path path;
+   if (!cvars::target.empty()) {
+     path = cvars::target;
++  } else if (default_target) {
++    auto pick_folder = [this](const std::string& title) {
++      std::filesystem::path picked;
++      app_context().CallInUIThreadSynchronous([&]() {
++        auto picker = xe::ui::FilePicker::Create();
++        picker->set_mode(ui::FilePicker::Mode::kOpen);
++        picker->set_type(ui::FilePicker::Type::kDirectory);
++        picker->set_multi_selection(false);
++        picker->set_title(title);
++        if (picker->Show(emulator_window_->window()) &&
++            !picker->selected_files().empty()) {
++          picked = picker->selected_files().front();
++        }
++      });
++      return picked;
++    };
++    auto tell = [this](const std::string& message) {
++      app_context().CallInUIThreadSynchronous([&]() {
++        xe::ShowSimpleMessageBox(xe::SimpleMessageBoxType::Warning, message);
++      });
++    };
++    path = default_target(emulator_->storage_root(), pick_folder, tell);
++    if (path.empty()) {
++      app_context().RequestDeferredQuit();
++      return;
++    }
+   }
+ 
+   // Set up launch data BEFORE LaunchPath — LaunchPath starts the game thread,
 diff --git a/src/xenia/cpu/processor.cc b/src/xenia/cpu/processor.cc
 index a6239f03b..ae7542d31 100644
 --- a/src/xenia/cpu/processor.cc

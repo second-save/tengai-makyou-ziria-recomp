@@ -20,7 +20,9 @@
 #include <chrono>
 #include <condition_variable>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
+#include <functional>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -32,6 +34,7 @@
 #include <vector>
 
 #include "xenia/base/clock.h"
+#include "xenia/base/filesystem.h"
 #include "xenia/base/logging.h"
 #include "xenia/base/mapped_memory.h"
 #include "xenia/cpu/backend/backend.h"
@@ -290,14 +293,28 @@ struct Cue {
   std::string text;
 };
 
+// A translation file: from the app (macOS: Contents/Resources, else next to
+// the executable), or else from the game folder (game:\NAME).
+std::unique_ptr<xe::MappedMemory> OpenPatchFile(const char* name) {
+  const auto exe = xe::filesystem::GetExecutableFolder();
+  for (const auto& path : {exe / ".." / "Resources" / name, exe / name}) {
+    std::error_code ec;
+    if (std::filesystem::is_regular_file(path, ec)) {
+      if (auto map = xe::MappedMemory::Open(path, xe::MappedMemory::Mode::kRead)) {
+        return map;
+      }
+    }
+  }
+  auto* ks = xe::kernel::kernel_state();
+  auto* entry = ks ? ks->file_system()->ResolvePath(std::string("game:\\") + name)
+                   : nullptr;
+  return entry ? entry->OpenMapped(xe::MappedMemory::Mode::kRead) : nullptr;
+}
+
 const std::map<std::string, std::vector<Cue>>& MovieCues() {
   static const auto cues = [] {
     std::map<std::string, std::vector<Cue>> cues;
-    auto* ks = xe::kernel::kernel_state();
-    auto* entry =
-        ks ? ks->file_system()->ResolvePath("game:\\ziria_subs.tsv") : nullptr;
-    auto map = entry ? entry->OpenMapped(xe::MappedMemory::Mode::kRead)
-                     : nullptr;
+    auto map = OpenPatchFile("ziria_subs.tsv");
     if (!map) return cues;
     std::istringstream in(
         std::string(reinterpret_cast<const char*>(map->data()), map->size()));
@@ -470,12 +487,8 @@ std::unordered_map<uint32_t, uint32_t> japanese_of;
 
 TextTable* LoadTextTable(XCtx* x) {
   auto* table = new TextTable();
-  auto* entry =
-      x->kernel_state->file_system()->ResolvePath("game:\\ziria_en.bin");
-  if (!entry) {
-    return table;
-  }
-  auto map = entry->OpenMapped(xe::MappedMemory::Mode::kRead);
+  auto map = OpenPatchFile("ziria_en.bin");
+  if (!map) return table;
   const uint8_t* d = map ? map->data() : nullptr;
   uint32_t count = 0;
   if (!d || map->size() < 8 || memcmp(d, "ZEN1", 4) ||
@@ -2044,11 +2057,8 @@ struct TexPack {
 
 TexPack* LoadTexPack() {
   auto* pack = new TexPack();
-  auto* ks = xe::kernel::kernel_state();
-  auto* entry =
-      ks ? ks->file_system()->ResolvePath("game:\\ziria_tex.bin") : nullptr;
-  if (!entry) return pack;
-  pack->map = entry->OpenMapped(xe::MappedMemory::Mode::kRead);
+  pack->map = OpenPatchFile("ziria_tex.bin");
+  if (!pack->map) return pack;
   const uint8_t* d = pack->map ? pack->map->data() : nullptr;
   const size_t total = pack->map ? pack->map->size() : 0;
   uint32_t count = 0;
@@ -2155,3 +2165,73 @@ PPC_FUNC(sub_822BF430) {
   const int cols = int(widest / kCell) + 1;
   if (cols < int(PPC_LOAD_U32(cols_out))) PPC_STORE_U32(cols_out, cols);
 }
+
+// Launcher: the app holds no game data. Started without a target, it asks
+// once for the player's game folder, checks its default.xex is the one this
+// code was recompiled from, remembers the folder and boots it.
+namespace xe::app {
+extern std::filesystem::path (*default_target)(
+    const std::filesystem::path& storage_root,
+    const std::function<std::filesystem::path(const std::string&)>& pick_folder,
+    const std::function<void(const std::string&)>& tell);
+}  // namespace xe::app
+
+namespace {
+
+constexpr uint64_t kXexSize = 7778304, kXexHash = 0x7c6ac059a86edfc7;  // XXH64
+
+// Empty if the folder holds the game, else what is wrong with it.
+std::string CheckGameFolder(const std::filesystem::path& dir) {
+  std::error_code ec;
+  const auto xex = dir / "default.xex";
+  if (!std::filesystem::is_regular_file(xex, ec)) {
+    return "There is no default.xex in that folder.";
+  }
+  auto map = xe::MappedMemory::Open(xex, xe::MappedMemory::Mode::kRead);
+  if (!map || map->size() != kXexSize || XXH64(map->data(), map->size(), 0) != kXexHash) {
+    return "That default.xex is not from the Japanese disc of Tengai Makyou "
+           "Ziria (or it was modified).";
+  }
+  for (const char* f : {"Data/data0.afs", "Data_2/map.hed", "Data_3"}) {
+    if (!std::filesystem::exists(dir / f, ec)) {
+      return std::string("The folder is missing ") + f + ": copy the whole disc.";
+    }
+  }
+  return {};
+}
+
+std::filesystem::path LauncherTarget(
+    const std::filesystem::path& storage_root,
+    const std::function<std::filesystem::path(const std::string&)>& pick_folder,
+    const std::function<void(const std::string&)>& tell) {
+  const auto saved = storage_root / "ziria_game_folder.txt";
+  std::filesystem::path dir;
+  {
+    std::ifstream in(saved);
+    std::string line;
+    if (std::getline(in, line)) dir = xe::to_path(line);
+  }
+  if (!dir.empty() && CheckGameFolder(dir).empty()) return dir / "default.xex";
+  if (!dir.empty()) {
+    tell("The game folder chosen before (" + xe::path_to_utf8(dir) +
+         ") can't be used any more. Please choose it again.");
+  }
+  for (;;) {
+    dir = pick_folder(
+        "Choose your Tengai Makyou Ziria folder (the one with default.xex)");
+    if (dir.empty()) return {};
+    const std::string problem = CheckGameFolder(dir);
+    if (problem.empty()) break;
+    tell(problem);
+  }
+  std::error_code ec;
+  std::filesystem::create_directories(storage_root, ec);
+  std::ofstream(saved) << xe::path_to_utf8(dir) << "\n";
+  return dir / "default.xex";
+}
+
+struct LauncherInit {
+  LauncherInit() { xe::app::default_target = &LauncherTarget; }
+} launcher_init;
+
+}  // namespace

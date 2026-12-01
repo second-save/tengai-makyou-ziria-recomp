@@ -1,7 +1,8 @@
 #!/bin/sh
 # Build the beta release: rebuild the patch files from source, run the checks,
 # then pack two zips into release/:
-#   ziria-en-VERSION-macos.zip   Ziria EN.app (the XeniOS build) + patch files + README
+#   ziria-en-VERSION-macos.zip   Ziria EN.app (launcher: asks for the player's game folder;
+#                                the patch files inside it) + README. No game files.
 #   ziria-en-VERSION-patch.zip   patch files + README only (bring your own build)
 #   ziria-en-VERSION-xbox360-preview.zip   script patcher for the unmodified game
 # usage: tools/release.sh [VERSION]   (default: beta1)
@@ -45,16 +46,16 @@ echo "== zips"
 # The app, without the screenshots and log XeniOS writes next to its binary.
 mac="$out/ziria-en-$version-macos"; mkdir -p "$mac"
 rsync -a --exclude 'MacOS/screenshots' --exclude 'MacOS/*.log' "$app/" "$mac/Ziria EN.app/"
+cp "$out"/patch/ziria_* "$mac/Ziria EN.app/Contents/Resources/"
 codesign --force --deep --sign - "$mac/Ziria EN.app" 2>/dev/null
-cp -R "$out/patch" "$mac/patch"
 cp "$out/README.txt" "$mac/"
-ditto -c -k --keepParent "$mac" "$out-macos.zip"
+ditto -c -k --norsrc --keepParent "$mac" "$out-macos.zip"
 (cd "$out" && mkdir -p p && cp -R patch README.txt p/ && cd p && zip -qr "../../ziria-en-$version-patch.zip" . && cd .. && rm -rf p)
 # Xbox 360: the patcher and the English, run by the player on their own dump.
 x=$out/ziria-en-$version-xbox360-preview
 mkdir -p "$x/apply"
 cp tools/x360_script.py tools/script_text.py tools/zmp.py text/en.tsv "$x/apply/"
 sed -e "s/@VERSION@/$version/g" -e "s/@COMMIT@/$commit/g" docs/release-readme-xbox360.txt > "$x/README.txt"
-ditto -c -k --keepParent "$x" "$out-xbox360-preview.zip"
+ditto -c -k --norsrc --keepParent "$x" "$out-xbox360-preview.zip"
 ls -l release/*"$version"*.zip
 shasum release/*"$version"*.zip
