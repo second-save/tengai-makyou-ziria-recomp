@@ -22,3 +22,4 @@ thirdparty/XenonRecomp/build*
 thirdparty/.venv/
 # Translation batches hold Japanese game text
 work/
+release/

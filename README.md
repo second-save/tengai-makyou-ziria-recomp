@@ -8,8 +8,20 @@ translation.
 
 ## Status
 
-Early reverse engineering. Nothing is playable yet. See `NOTES.md` for findings
-and `docs/` for the variable-width font design.
+Beta. The game runs on macOS through XeniOS with the recompiled code, and the
+whole script, the menus and the graphics text are in English (added at
+runtime). Play testing has reached the second province. An Xbox 360 / stock
+Xenia preview translates the dialogue in the game's own script files.
+See `NOTES.md` for findings.
+
+## Release
+
+    tools/release.sh beta1
+
+Builds the patch files from `text/`, runs the checks, and writes three zips to
+`release/`: the macOS app with the patch files, the patch files alone, and
+the Xbox 360 script patcher (`tools/x360_script.py`). The players' READMEs are
+`docs/release-readme.txt` and `docs/release-readme-xbox360.txt`.
 
 ## Building
 
