@@ -62,7 +62,7 @@ Your game files are only read, never changed. If you move the game folder,
 the app asks for it again. To choose another folder, delete
 ~/.local/share/Xenia/ziria_game_folder.txt.
 
-The app runs this game only. Don't open other games with File > Open.
+The app runs this game only: it refuses to open anything else.
 
 
 Controls

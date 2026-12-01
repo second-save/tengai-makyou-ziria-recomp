@@ -2169,6 +2169,9 @@ PPC_FUNC(sub_822BF430) {
 // Launcher: the app holds no game data. Started without a target, it asks
 // once for the player's game folder, checks its default.xex is the one this
 // code was recompiled from, remembers the folder and boots it.
+namespace xe {
+extern std::string (*launch_filter)(const std::filesystem::path& path);
+}  // namespace xe
 namespace xe::app {
 extern std::filesystem::path (*default_target)(
     const std::filesystem::path& storage_root,
@@ -2230,8 +2233,23 @@ std::filesystem::path LauncherTarget(
   return dir / "default.xex";
 }
 
+// Every launch (File > Open, the game list, a dropped file): this game's
+// default.xex only. The recompiled code fits no other title.
+std::string LaunchFilter(const std::filesystem::path& path) {
+  std::string name = xe::path_to_utf8(path.filename());
+  std::transform(name.begin(), name.end(), name.begin(), ::tolower);
+  if (name == "default.xex" && CheckGameFolder(path.parent_path()).empty()) {
+    return {};
+  }
+  return "This app only runs Tengai Makyou Ziria: Haruka naru Jipang, from "
+         "the folder that holds its default.xex.";
+}
+
 struct LauncherInit {
-  LauncherInit() { xe::app::default_target = &LauncherTarget; }
+  LauncherInit() {
+    xe::app::default_target = &LauncherTarget;
+    xe::launch_filter = &LaunchFilter;
+  }
 } launcher_init;
 
 }  // namespace

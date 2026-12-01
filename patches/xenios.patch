@@ -111,6 +111,30 @@ index 775a18143..ae4a0d8b3 100644
    return std::unique_ptr<Function>(
        processor_->backend()->CreateGuestFunction(this, address));
  }
+diff --git a/src/xenia/emulator.cc b/src/xenia/emulator.cc
+index 81da12e69..91344d0bb 100644
+--- a/src/xenia/emulator.cc
++++ b/src/xenia/emulator.cc
+@@ -764,8 +764,19 @@ static bool IsXboxOriginalDisc(const std::filesystem::path& path) {
+          vfs::FindXboxOriginalXbe(mmap->data(), mmap->size()).has_value();
+ }
+ 
++// Set by a build made for one title: an empty answer lets the path launch;
++// anything else is shown to the user and the launch is refused.
++std::string (*launch_filter)(const std::filesystem::path& path) = nullptr;
++
+ X_STATUS Emulator::LaunchPath(const std::filesystem::path& path,
+                               std::string_view package_path) {
++  if (launch_filter) {
++    if (const std::string refused = launch_filter(path); !refused.empty()) {
++      XELOGE("Launch refused: {}", refused);
++      xe::ShowSimpleMessageBox(xe::SimpleMessageBoxType::Warning, refused);
++      return X_STATUS_ACCESS_DENIED;
++    }
++  }
+   // A relaunch must not tear down what this mounts into and loads from.
+   std::lock_guard<std::recursive_mutex> launch_lock(launch_mutex_);
+   halted_fault_count_.store(0, std::memory_order_relaxed);
 diff --git a/src/xenia/gpu/pm4_command_processor_implement.h b/src/xenia/gpu/pm4_command_processor_implement.h
 index a2335e7e3..47fe8b96d 100644
 --- a/src/xenia/gpu/pm4_command_processor_implement.h
