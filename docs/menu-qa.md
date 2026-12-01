@@ -56,7 +56,7 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [ ] Number codes {0200}/{0201} in typed lines (boat fare): fix in, not seen in game.
 - [ ] Battle item list colour on the right column: fix in, not re-checked.
 - [ ] Place-name banner: grid = English + 2 ("Tsuchiura Castle"); not re-checked.
-- [ ] Boat destination choice box: English overflows the frame.
-- [ ] Itako Village vertical arrival plate (texture).
-- [ ] Battle move banner "Charg".
-- [ ] Save confirm play time "002 : 17".
+- [ ] Boat destination choice box: sized from the English options (event opcode 0x113); box is right-anchored. Not seen with the boatman.
+- [x] Town arrival signs (kNNN.igb, 108): redrawn in English (text/gfx/signs.tsv); Mito's in-game texture hash matches the offline one.
+- [ ] Battle move banner "Charg": frame sized from the English (sub_821D12E8); not seen in game.
+- [ ] Save confirm play time "002 : 17": reproduced ("002 : 18" on the Now panel); fix in, not re-checked.

@@ -1,0 +1,110 @@
+# Town arrival signs (data0.afs kNNN.igb, 160 px wide DXT1, tools/kplate.py).
+# key	x0	y0	x1	y1	kind	JP	EN   (coordinates in the upright image, build/kplates/kNNN.png)
+k009	36	30	124	290	sign	江戸	Edo
+k015	36	30	124	370	sign	闇の江戸	Dark Edo
+k020	36	30	124	290	sign	火の都	City of Fire
+k021	36	30	124	290	sign	土浦町	Tsuchiura
+k022	36	30	124	290	sign	水戸町	Mito
+k023	36	30	124	370	sign	宇都宮町	Utsunomiya
+k024	36	30	124	290	sign	白河町	Shirakawa
+k025	36	30	124	290	sign	米沢町	Yonezawa
+k026	36	30	124	290	sign	多賀町	Taga
+k027	36	30	124	290	sign	弘前町	Hirosaki
+k028	36	30	124	290	sign	土崎町	Tsuchizaki
+k029	36	30	124	290	sign	松本町	Matsumoto
+k030	36	30	124	290	sign	甲府町	Kofu
+k031	36	30	124	370	sign	御殿場町	Gotemba
+k032	36	30	124	370	sign	小田原町	Odawara
+k033	36	30	124	290	sign	鎌倉町	Kamakura
+k034	36	30	124	370	sign	久留里町	Kururi
+k035	36	30	124	290	sign	前橋町	Maebashi
+k036	36	30	124	290	sign	忍町	Oshi
+k037	36	30	124	290	sign	川越町	Kawagoe
+k038	36	30	124	290	sign	岩槻町	Iwatsuki
+k039	36	30	124	290	sign	筑波村	Tsukuba Village
+k040	36	30	124	290	sign	潮来村	Itako Village
+k041-0	36	30	124	290	sign	黒骨村	Kurobone Village
+k041-1	36	30	124	370	sign	黒骨鉱山	Kurobone Mine
+k042	36	30	124	290	sign	太田村	Ota Village
+k043-0	36	30	124	290	sign	平泉村	Hiraizumi Village
+k043-1	36	30	124	450	sign	中尊寺本堂	Chusonji Main Hall
+k043-2	36	30	124	530	sign	中尊寺金色堂	Chusonji Golden Hall
+k044	36	30	124	290	sign	鳴子村	Naruko Village
+k045	36	30	124	290	sign	猫魔村	Nekoma Village
+k046	36	30	124	370	sign	白カメ村	White Turtle Village
+k047	36	30	124	370	sign	白ツル村	White Crane Village
+k048-0	36	30	124	290	sign	長野村	Nagano Village
+k048-1	36	30	124	290	sign	善光寺	Zenkoji Temple
+k049	36	30	124	370	sign	上高地村	Kamikochi Village
+k050	36	30	124	370	sign	上諏訪村	Kamisuwa Village
+k051	36	30	124	370	sign	下諏訪村	Shimosuwa Village
+k052	36	30	124	290	sign	沼津村	Numazu Village
+k053	36	30	124	290	sign	三島村	Mishima Village
+k054-0	36	30	124	370	sign	修善寺村	Shuzenji Village
+k054-1	36	30	124	290	sign	南蛮屋	Nanbanya
+k055	36	30	124	370	sign	神奈川村	Kanagawa Village
+k056	36	30	124	290	sign	六郷村	Rokugo Village
+k057	36	30	124	290	sign	三浦村	Miura Village
+k058	36	30	124	290	sign	千葉村	Chiba Village
+k059	36	30	124	290	sign	八幡村	Yahata Village
+k060	36	30	124	450	sign	酸ヶ湯温泉	Sukayu Hot Springs
+k061	36	30	124	370	sign	蔵王温泉	Zao Hot Springs
+k062	36	30	124	370	sign	熱海温泉	Atami Hot Springs
+k063	36	30	124	530	sign	取手の渡り橋	Toride Bridge
+k064	36	30	124	370	sign	久慈の関	Kuji Barrier
+k065	36	30	124	370	sign	白河の関	Shirakawa Barrier
+k067	36	30	124	370	sign	勿来の関	Nakoso Barrier
+k068	36	30	124	450	sign	最上の渡し	Mogami Crossing
+k069	36	30	124	290	sign	船着場	Landing
+k071	36	30	124	370	sign	箱根の関	Hakone Barrier
+k073	36	30	124	450	sign	雲切の里1	Kumogiri's Hideout 1
+k074	36	30	124	450	sign	雲切の里2	Kumogiri's Hideout 2
+k075	36	30	124	450	sign	雲切の里3	Kumogiri's Hideout 3
+k076	36	30	124	450	sign	雲切の里4	Kumogiri's Hideout 4
+k077	36	30	124	450	sign	雲切の里5	Kumogiri's Hideout 5
+k078	36	30	124	450	sign	雲切の里6	Kumogiri's Hideout 6
+k079	36	30	124	450	sign	雲切の里7	Kumogiri's Hideout 7
+k080	36	30	124	450	sign	雲切の里8	Kumogiri's Hideout 8
+k081	36	30	124	370	sign	鹿島神社	Kashima Shrine
+k082	36	30	124	370	sign	香取神社	Katori Shrine
+k083	36	30	124	450	sign	二荒山神社	Futarasan Shrine
+k084	36	30	124	450	sign	白タカ神社	White Hawk Shrine
+k085	36	30	124	370	sign	猿田神社	Saruta Shrine
+k086	36	30	124	530	sign	富士浅間大社	Fuji Sengen Grand Shrine
+k087	36	30	124	370	sign	白虎神社	Byakko Shrine
+k088	36	30	124	450	sign	富士見神社	Fujimi Shrine
+k089	36	30	124	530	sign	白ムカデの社	Shrine of the White Centipede
+k090	36	30	124	530	sign	白クジラの社	Shrine of the White Whale
+k091	36	30	124	450	sign	白ウマの社	Shrine of the White Horse
+k092	36	30	124	530	sign	白フクロウの社	Shrine of the White Owl
+k093	36	30	124	370	sign	白狼の社	Shrine of the White Wolf
+k094	36	30	124	530	sign	白タヌキの社	Shrine of the White Tanuki
+k095	36	30	124	530	sign	白カワウソの社	Shrine of the White Otter
+k096	36	30	124	530	sign	白ムササビの社	Shrine of the White Flying Squirrel
+k097	36	30	124	290	sign	筑波山	Mount Tsukuba
+k099	36	30	124	370	sign	足利学校	Ashikaga School
+k100	36	30	124	290	sign	達谷窟	Takkoku Cave
+k101	36	30	124	290	sign	恐山	Mount Osore
+k102	36	30	124	290	sign	十三港	Tosaminato
+k103	36	30	124	370	sign	上田の砦	Ueda Fort
+k104	36	30	124	290	sign	戸隠山	Mount Togakushi
+k105	36	30	124	530	sign	鎌倉コロシアム	Kamakura Colosseum
+k106	36	30	124	370	sign	養老の滝	Yoro Falls
+k107	36	30	124	450	sign	ムカデ御殿	Centipede Palace
+k108	36	30	124	370	sign	阿武隈洞	Abukuma Cave
+k109-0	36	30	124	370	sign	安達ヶ原	Adachigahara
+k109-1	36	30	124	290	sign	黒塚	Kurozuka
+k110	36	30	124	290	sign	蛇泉洞	Jasen Cave
+k111	36	30	124	290	sign	羽黒山	Mount Haguro
+k113	36	30	124	290	sign	湯殿山	Mount Yudono
+k114	36	30	124	290	sign	月山	Mount Gassan
+k115	36	30	124	450	sign	鏡の宝物庫	Mirror Treasury
+k116	36	30	124	290	sign	塩山	Enzan
+k117	36	30	124	530	sign	富士への抜け穴	Tunnel to Mount Fuji
+k118-0	36	30	124	370	sign	青木が原	Aokigahara
+k118-1	36	30	124	370	sign	富岳風穴	Fugaku Wind Cave
+k119	36	30	124	530	sign	富士山登山道	Mount Fuji Trail
+k120-0	36	30	124	450	sign	富士山山頂	Mount Fuji Summit
+k120-1	36	30	124	530	sign	浅間大社奥宮	Sengen Inner Shrine
+k121	36	30	124	290	sign	獄門島	Gokumon Island
+k122	36	30	124	450	sign	ヤブシラズ	Yabushirazu

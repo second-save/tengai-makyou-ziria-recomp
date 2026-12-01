@@ -27,5 +27,8 @@ EOF
 game="Tengai Makyou Ziria - Haruka naru Jipang"
 [ -f build/maps/021.png ] || $py tools/maptex.py extract "$game" build/maps > /dev/null || exit 1
 maps=$($py tools/maptex.py build build/maps text/gfx/maps.tsv build/maps_en) || exit 1
+# Town arrival signs (tools/kplate.py), the same way.
+[ -f build/kplates/k021.png ] || $py tools/kplate.py extract "$game" build/kplates > /dev/null || exit 1
+signs=$($py tools/kplate.py build build/kplates text/gfx/signs.tsv build/kplates_en) || exit 1
 # shellcheck disable=SC2086
-$py tools/texpack.py "$game/ziria_tex.bin" $pairs $maps
+$py tools/texpack.py "$game/ziria_tex.bin" $pairs $maps $signs

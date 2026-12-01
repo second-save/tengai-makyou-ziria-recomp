@@ -1309,6 +1309,34 @@ PPC_FUNC(sub_822BE4A8) {
 // keeps its size.
 PPC_FUNC_IMPL(__imp__sub_822C1E10);
 PPC_FUNC(sub_822C1E10) {
+  if (uint32_t(ctx.lr) == 0x821D13E0u) {
+    // Battle move banner (sub_821D12E8, name r28, optional suffix r27): the
+    // frame is the Japanese length + 2 cells and clips the text, so 突進
+    // showed "Charg". Size it by the English width.
+    XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+    float px = 0;
+    int cells;
+    for (const uint32_t a : {ctx.r28.u32, ctx.r27.u32}) {
+      if (!a) continue;
+      const uint32_t t = Translate(x, a, false);
+      px += TextWidth(base + (t ? t : a), &cells);
+    }
+    ctx.r5.s64 = std::max(ctx.r5.s32, int(std::ceil(px / kCell)) + 2);
+  } else if (uint32_t(ctx.lr) == 0x821ADB74u) {
+    // Event choice box (opcode 0x113): r5 = longest Japanese option + 1
+    // cells, r6 options, copied by opcode 0x112 into 68-byte entries at
+    // r3 + 4. The boat's 土浦/潮来村/やめる box ran past its frame.
+    XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+    float widest = 0;
+    int cells;
+    for (int i = 0; i < ctx.r6.s32 && i < 10; i++) {
+      const uint32_t a = ctx.r3.u32 + 4 + i * 68;
+      if (const uint32_t t = Translate(x, a, false)) {
+        widest = std::max(widest, TextWidth(base + t, &cells));
+      }
+    }
+    ctx.r5.s64 = std::max(ctx.r5.s32, int(std::ceil(widest / kCell)) + 1);
+  }
   __imp__sub_822C1E10(ctx, base);
   const uint32_t w = ctx.r3.u32;
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
@@ -1495,6 +1523,7 @@ PPC_FUNC_IMPL(__imp__sub_822C1FA0);
 PPC_FUNC(sub_822C1FA0) {
   // Menus, items and system lines come straight from the executable.
   XCtx* const x = reinterpret_cast<RecompFrame*>(&ctx)->x;
+  const uint32_t lr = uint32_t(ctx.lr);
   float lead = 0;  // px past the column the pen starts at
   if ((uint32_t(ctx.lr) == 0x821A016Cu || uint32_t(ctx.lr) == 0x821A0190u) &&
       MapLabelAlone(base, ctx.r6.u32)) {
@@ -1594,7 +1623,10 @@ PPC_FUNC(sub_822C1FA0) {
   // name) is spaced too, whatever it holds, so the row reads as one line.
   // A field moved past English is laid in other cells, so it must be drawn
   // back where it was asked whatever it holds.
-  const bool follows = !typing && (moved || (it != pen_end.end() &&
+  // Not the save confirm's play time after "Now" (lr 8225C364): the game
+  // closes up its digits itself (sub_822BE968, -16 px a cell).
+  const bool follows = !typing && lr != 0x8225C364u &&
+                       (moved || (it != pen_end.end() &&
                                              it->second.row == row &&
                                              it->second.start < pen_col));
   if (stop <= text || stop - text > 4096 ||

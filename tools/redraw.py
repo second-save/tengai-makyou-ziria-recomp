@@ -17,6 +17,9 @@ the Japanese it replaces:
           from the plate around it, the English drawn turned, top to bottom
   maplabel  a label on a map (opaque): the ink painted out, the English drawn
           across, centred, up to twice the label's width
+  sign    a town's arrival sign (tools/kplate.py): ink of any colour (dark on
+          parchment, light on the blue signs) painted out, the English
+          drawn turned, top to bottom, in the ink's colour
 Font: EB Garamond (tools/fonts, OFL; docs/fonts.md).
 """
 import os
@@ -121,9 +124,17 @@ def map_ink(rgb):
     return ink, np.array(grown) > 0
 
 
+def sign_ink(rgb):
+    """Strokes far from the panel's median brightness, grown 2 px."""
+    lum = rgb.astype(int).sum(2) / 3
+    ink = np.abs(lum - np.median(lum)) > 70
+    grown = Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    return ink, np.array(grown) > 0
+
+
 def redraw_map(img, box, kind, en, px):
     rgb = px[:, :, :3]
-    core, mask = map_ink(rgb)
+    core, mask = sign_ink(rgb) if kind == 'sign' else map_ink(rgb)
     back = sample(px, ~mask)
     region = px.copy()
     region[:, :, :3] = paint_out(rgb, mask)
@@ -134,6 +145,10 @@ def redraw_map(img, box, kind, en, px):
     x0, y0, x1, y1 = box
     if kind == 'mapplate':
         draw_text(img, (x0 + 12, y0 + 6, x1 - 12, y1 - 6), en, fill, halo, 1, True, 32, rotate=True)
+    elif kind == 'sign':
+        fill = sample(px, core)
+        draw_text(img, (x0 + 4, y0, x1 - 4, y1), en, fill, (back[0], back[1], back[2], 160), 1,
+                  True, 60, rotate=True)
     else:
         w = max(int((x1 - x0) * 2), 110)
         cx = (x0 + x1) // 2
@@ -153,7 +168,7 @@ def redraw(src, table, out):
         px = np.array(img.crop(box))
         a = px[:, :, 3]
         lum = px[:, :, :3].astype(int).sum(2)
-        if kind in ('mapplate', 'maplabel'):
+        if kind in ('mapplate', 'maplabel', 'sign'):
             redraw_map(img, box, kind, en, px)
             continue
         if kind == 'badge':
