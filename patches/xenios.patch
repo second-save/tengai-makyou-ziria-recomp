@@ -15,7 +15,7 @@ index 2ece8a932..ca556bc05 100644
  if(XE_TARGET_X86_64)
    target_link_libraries(xenia-app PRIVATE xenia-cpu-backend-x64)
 diff --git a/src/xenia/app/xenia_main.cc b/src/xenia/app/xenia_main.cc
-index 61866362c..58c845d6a 100644
+index 61866362c..b169f0836 100644
 --- a/src/xenia/app/xenia_main.cc
 +++ b/src/xenia/app/xenia_main.cc
 @@ -31,6 +31,7 @@
@@ -31,29 +31,31 @@ index 61866362c..58c845d6a 100644
  namespace app {
  
 +// Set by a build made for one title (a launcher): the target to run when none
-+// is given. pick_folder shows a folder picker with that title (empty when
-+// cancelled), tell shows a message. Empty result: quit.
++// is given. pick_file shows a file picker for games with that title (empty
++// when cancelled), tell shows a message. Empty result: quit.
 +std::filesystem::path (*default_target)(
 +    const std::filesystem::path& storage_root,
-+    const std::function<std::filesystem::path(const std::string&)>& pick_folder,
++    const std::function<std::filesystem::path(const std::string&)>& pick_file,
 +    const std::function<void(const std::string&)>& tell) = nullptr;
 +
  // The file a launch's per-game config comes from: for a XeFu build, the
  // original Xbox game the launching process left in the drive.
  static std::filesystem::path GameConfigFile(
-@@ -803,6 +812,32 @@ void EmulatorApp::EmulatorThread() {
+@@ -803,6 +812,34 @@ void EmulatorApp::EmulatorThread() {
    std::filesystem::path path;
    if (!cvars::target.empty()) {
      path = cvars::target;
 +  } else if (default_target) {
-+    auto pick_folder = [this](const std::string& title) {
++    auto pick_file = [this](const std::string& title) {
 +      std::filesystem::path picked;
 +      app_context().CallInUIThreadSynchronous([&]() {
 +        auto picker = xe::ui::FilePicker::Create();
 +        picker->set_mode(ui::FilePicker::Mode::kOpen);
-+        picker->set_type(ui::FilePicker::Type::kDirectory);
++        picker->set_type(ui::FilePicker::Type::kFile);
 +        picker->set_multi_selection(false);
 +        picker->set_title(title);
++        picker->set_extensions({{"Game (default.xex, *.iso)", "*.xex;*.iso"},
++                                {"All Files", "*"}});
 +        if (picker->Show(emulator_window_->window()) &&
 +            !picker->selected_files().empty()) {
 +          picked = picker->selected_files().front();
@@ -66,7 +68,7 @@ index 61866362c..58c845d6a 100644
 +        xe::ShowSimpleMessageBox(xe::SimpleMessageBoxType::Warning, message);
 +      });
 +    };
-+    path = default_target(emulator_->storage_root(), pick_folder, tell);
++    path = default_target(emulator_->storage_root(), pick_file, tell);
 +    if (path.empty()) {
 +      app_context().RequestDeferredQuit();
 +      return;

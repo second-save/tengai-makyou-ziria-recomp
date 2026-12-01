@@ -47,6 +47,7 @@
 #include "xenia/ui/window.h"
 #include "xenia/ui/windowed_app_context.h"
 #include "xenia/memory.h"
+#include "xenia/vfs/devices/disc_image_device.h"
 #include "xenia/vfs/virtual_file_system.h"
 
 #include "ppc_recomp_shared.h"
@@ -2167,37 +2168,64 @@ PPC_FUNC(sub_822BF430) {
 }
 
 // Launcher: the app holds no game data. Started without a target, it asks
-// once for the player's game folder, checks its default.xex is the one this
-// code was recompiled from, remembers the folder and boots it.
+// once for the player's game (default.xex in the extracted folder, or a disc
+// image), checks it is the one this code was recompiled from, remembers it and
+// boots it.
 namespace xe {
 extern std::string (*launch_filter)(const std::filesystem::path& path);
 }  // namespace xe
 namespace xe::app {
 extern std::filesystem::path (*default_target)(
     const std::filesystem::path& storage_root,
-    const std::function<std::filesystem::path(const std::string&)>& pick_folder,
+    const std::function<std::filesystem::path(const std::string&)>& pick_file,
     const std::function<void(const std::string&)>& tell);
 }  // namespace xe::app
 
 namespace {
 
 constexpr uint64_t kXexSize = 7778304, kXexHash = 0x7c6ac059a86edfc7;  // XXH64
+constexpr const char* kNotZiria =
+    "That is not the Japanese disc of Tengai Makyou Ziria: Haruka naru Jipang "
+    "(or its default.xex was modified).";
 
-// Empty if the folder holds the game, else what is wrong with it.
-std::string CheckGameFolder(const std::filesystem::path& dir) {
+bool IsZiriaXex(const xe::MappedMemory* map) {
+  return map && map->size() == kXexSize &&
+         XXH64(map->data(), map->size(), 0) == kXexHash;
+}
+
+// Empty if the target (a folder's default.xex, or a disc image) is the game,
+// else what is wrong with it.
+std::string CheckGame(const std::filesystem::path& target) {
   std::error_code ec;
-  const auto xex = dir / "default.xex";
-  if (!std::filesystem::is_regular_file(xex, ec)) {
-    return "There is no default.xex in that folder.";
+  if (!std::filesystem::is_regular_file(target, ec)) {
+    return "The game can't be found at " + xe::path_to_utf8(target) + ".";
   }
-  auto map = xe::MappedMemory::Open(xex, xe::MappedMemory::Mode::kRead);
-  if (!map || map->size() != kXexSize || XXH64(map->data(), map->size(), 0) != kXexHash) {
-    return "That default.xex is not from the Japanese disc of Tengai Makyou "
-           "Ziria (or it was modified).";
+  std::string name = xe::path_to_utf8(target.filename());
+  std::transform(name.begin(), name.end(), name.begin(), ::tolower);
+  const char* parts[] = {"Data/data0.afs", "Data_2/map.hed", "Data_3"};
+  if (name == "default.xex") {
+    auto map = xe::MappedMemory::Open(target, xe::MappedMemory::Mode::kRead);
+    if (!IsZiriaXex(map.get())) return kNotZiria;
+    for (const char* f : parts) {
+      if (!std::filesystem::exists(target.parent_path() / f, ec)) {
+        return std::string("The game folder is missing ") + f +
+               ": copy the whole disc.";
+      }
+    }
+    return {};
   }
-  for (const char* f : {"Data/data0.afs", "Data_2/map.hed", "Data_3"}) {
-    if (!std::filesystem::exists(dir / f, ec)) {
-      return std::string("The folder is missing ") + f + ": copy the whole disc.";
+  xe::vfs::DiscImageDevice disc("", target);
+  if (!disc.Initialize()) {
+    return "Choose the default.xex in your game folder, or a disc image (.iso).";
+  }
+  auto* xex = disc.ResolvePath("default.xex");
+  auto map = xex ? xex->OpenMapped(xe::MappedMemory::Mode::kRead) : nullptr;
+  if (!IsZiriaXex(map.get())) return kNotZiria;
+  for (const char* f : parts) {
+    std::string inside(f);
+    std::replace(inside.begin(), inside.end(), '/', '\\');
+    if (!disc.ResolvePath(inside)) {
+      return std::string("The disc image is missing ") + f + ".";
     }
   }
   return {};
@@ -2205,44 +2233,41 @@ std::string CheckGameFolder(const std::filesystem::path& dir) {
 
 std::filesystem::path LauncherTarget(
     const std::filesystem::path& storage_root,
-    const std::function<std::filesystem::path(const std::string&)>& pick_folder,
+    const std::function<std::filesystem::path(const std::string&)>& pick_file,
     const std::function<void(const std::string&)>& tell) {
-  const auto saved = storage_root / "ziria_game_folder.txt";
-  std::filesystem::path dir;
+  const auto saved = storage_root / "ziria_game.txt";
+  std::filesystem::path game;
   {
     std::ifstream in(saved);
     std::string line;
-    if (std::getline(in, line)) dir = xe::to_path(line);
+    if (std::getline(in, line)) game = xe::to_path(line);
   }
-  if (!dir.empty() && CheckGameFolder(dir).empty()) return dir / "default.xex";
-  if (!dir.empty()) {
-    tell("The game folder chosen before (" + xe::path_to_utf8(dir) +
+  if (!game.empty() && CheckGame(game).empty()) return game;
+  if (!game.empty()) {
+    tell("The game chosen before (" + xe::path_to_utf8(game) +
          ") can't be used any more. Please choose it again.");
   }
   for (;;) {
-    dir = pick_folder(
-        "Choose your Tengai Makyou Ziria folder (the one with default.xex)");
-    if (dir.empty()) return {};
-    const std::string problem = CheckGameFolder(dir);
+    game = pick_file(
+        "Choose Tengai Makyou Ziria: the default.xex in your game folder, or "
+        "your disc image (.iso)");
+    if (game.empty()) return {};
+    const std::string problem = CheckGame(game);
     if (problem.empty()) break;
     tell(problem);
   }
   std::error_code ec;
   std::filesystem::create_directories(storage_root, ec);
-  std::ofstream(saved) << xe::path_to_utf8(dir) << "\n";
-  return dir / "default.xex";
+  std::ofstream(saved) << xe::path_to_utf8(game) << "\n";
+  return game;
 }
 
-// Every launch (File > Open, the game list, a dropped file): this game's
-// default.xex only. The recompiled code fits no other title.
+// Every launch (File > Open, the game list, a dropped file): this game only.
+// The recompiled code fits no other title.
 std::string LaunchFilter(const std::filesystem::path& path) {
-  std::string name = xe::path_to_utf8(path.filename());
-  std::transform(name.begin(), name.end(), name.begin(), ::tolower);
-  if (name == "default.xex" && CheckGameFolder(path.parent_path()).empty()) {
-    return {};
-  }
-  return "This app only runs Tengai Makyou Ziria: Haruka naru Jipang, from "
-         "the folder that holds its default.xex.";
+  if (CheckGame(path).empty()) return {};
+  return "This app only runs Tengai Makyou Ziria: Haruka naru Jipang (the "
+         "default.xex in its folder, or its disc image).";
 }
 
 struct LauncherInit {

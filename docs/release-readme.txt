@@ -15,9 +15,10 @@ This download contains no game data. You need your own copy of the game.
 What you need
 -------------
 - A Mac with Apple Silicon (M1 or later) and a recent macOS.
-- Your own dump of the Japanese Xbox 360 disc, extracted to a folder: the
-  folder holding default.xex, Data, Data_2 and Data_3. The default.xex must
-  have this SHA-1 (check it in Terminal: shasum default.xex):
+- Your own dump of the Japanese Xbox 360 disc: either a disc image (.iso)
+  or the disc extracted to a folder (the folder holding default.xex, Data,
+  Data_2 and Data_3). The game's default.xex must have this SHA-1 (for a
+  folder, check it in Terminal: shasum default.xex):
 
       @XEX_SHA1@
 
@@ -54,13 +55,14 @@ Installing (macOS)
    Right-click it, choose Open, then Open again. If macOS says the app
    "is damaged", run this once in Terminal:
        xattr -dr com.apple.quarantine "/Applications/Ziria EN.app"
-3. The first time, the app asks for your game folder: choose the folder that
-   holds default.xex. It checks that it is the right game, remembers the
-   folder and starts the game. Later starts go straight to the game.
+3. The first time, the app asks for your game: choose your disc image (.iso),
+   or the default.xex inside your game folder. It checks that it is the right
+   game, remembers it and starts the game. Later starts go straight to the
+   game.
 
-Your game files are only read, never changed. If you move the game folder,
-the app asks for it again. To choose another folder, delete
-~/.local/share/Xenia/ziria_game_folder.txt.
+Your game files are only read, never changed. If you move the game, the app
+asks for it again. To choose another one, delete
+~/.local/share/Xenia/ziria_game.txt.
 
 The app runs this game only: it refuses to open anything else.
 
