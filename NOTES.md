@@ -461,3 +461,19 @@ The user's 16 shots (XeniOS screenshots folder, 2026-11-30 05:50-07:55) from the
 ## Screenshots for the README (2026-12-02)
 - XeniOS screenshot names now carry milliseconds (`...T12-57-52.881.png`): several `SCREENSHOT`s a second no longer overwrite each other, so input_script runs can record frames for a GIF (~11 fps with `WAIT 100`). Media in `docs/media/`; GIF made with ffmpeg palettegen.
 - Seen while recording: for one frame as a dialogue opens, the name plate is grid-spaced ("I n n k e e p e") before the plate spacing applies. Cosmetic, not fixed.
+
+## WINDOWS AND LINUX LAUNCHER, MSI CLAW (plan, 2026-12-02)
+Nothing here is built or run yet.
+- **Launcher is already cross-platform:** `LauncherTarget` / `LaunchFilter` / `CheckGame` (xenia_glue.cpp) use XeniOS's wx `FilePicker` and `ShowSimpleMessageBox` (Windows and Linux versions exist), and `OpenPatchFile` reads patch files next to the executable. No new launcher code is needed per platform, only builds.
+- **Linux:** `recomp/linux/build.sh` already builds it. `ziria.sh` now runs without a target (so the picker shows) when there is no `game/default.xex`. Before shipping: run on real x86 hardware (only run in emulation and on Batocera so far), and the two open bugs: SDL audio freeze (`--apu=nop` workaround) and the battle hang in XeniOS's Vulkan path on Intel Mesa ANV. To release: put `ziria_en.bin`, `ziria_tex.bin`, `ziria_subs.tsv` in `Ziria/usr/bin/` and add the tarball to `tools/release.sh`.
+- **Windows:** needs a Windows x64 machine (XeniOS builds with MSVC there, `xenia-build.py build`). Open points:
+  - Fixed now: `PPC_HOST_PTR` kept the 0x1000 skew off on all x86-64; on Windows XeniOS always adds it (`memory.h`, XE_PLATFORM_WIN32), so it stays on under `_WIN32`. Without it the game spins with no frame, as Linux did before the fix.
+  - The generated code needs clang (`__builtin_*`, inline asm in xenia_overrides.h): compile `ziria_ppc` / `ziria_glue` with clang-cl (MSVC ABI, links with the cl-built XeniOS), and turn `-O1 -w -include` in recomp/xenia/CMakeLists.txt into `/O1 /w /FI` for that compiler. `-fno-strict-aliasing` has no clang-cl spelling: use `/clang:-fno-strict-aliasing`.
+  - The x86 MMIO mov fix (xenia_overrides.h) applies to Windows too (same x64 MMIO handler).
+  - `SampleThread` sampler and the image-slide line are Linux/macOS only; crash triage on Windows uses the .pdb.
+  - CI can't build it: `recomp/ppc` comes from the game executable and must never be pushed (the repo is public). Build locally, or on a self-hosted runner holding the dump.
+- **MSI Claw** (Windows 11 handheld, Intel Arc iGPU, 1920x1080 or 1920x1200 7-8" screen, built-in pad in XInput mode):
+  - Ship Windows/D3D12 first. Linux on the Claw (Bazzite etc.) goes through Mesa ANV Vulkan, the same Intel driver path where Batocera hangs after battles.
+  - Defaults in the Windows build's config: fullscreen, `gpu = "d3d12"`, `draw_resolution_scale` 1x (the Batocera Intel iGPU was the bottleneck, not the recompiled code), vsync on. Measure `render_target_path_d3d12` rtv vs rov on Arc and keep the faster.
+  - The built-in pad is XInput, so it works as an Xbox pad with no mapping. The picker is a normal Windows file dialog (touch works); the choice is saved, so it shows once.
+  - Test on hardware: battery life and fps with the Claw's 17 W and 30 W modes, and suspend/resume mid-game.
