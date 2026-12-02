@@ -1,5 +1,13 @@
 # Status
 
+## Beta (2026-12-02)
+- Release: `tools/release.sh beta1` -> release/ziria-en-beta1-{macos,patch,xbox360-preview}.zip (README: docs/release-readme*.txt). Nothing published.
+- macOS app is a launcher: asks for the .iso or default.xex, checks it is Ziria, refuses other games (File > Open too); patch files ride in the app bundle.
+- Xbox 360 preview: script text only, on stock code (tools/x360_script.py); tested in Xenia, not on a console.
+- Open playtest checks: docs/menu-qa.md "Playtest 2026-11-30" (boatman choice box and fare, Charge banner, place-name banner, battle item colours).
+- Not covered by testing: past the second province; most movie subtitles; Linux/Batocera (audio freeze, battle hang: NOTES.md); iOS (user tried XeniOS on an iPhone 12: the game did not boot).
+- The sections below are the history of the translation run (2026-11-21..) and partly out of date.
+
 ## Translation (fully pre-approved run, started 2026-11-21)
 - Setup done: glossary.md, docs/{decisions,synopsis,style-reference,translator-brief}.md, tools/batches.py (84 batches in work/tl, 3500 JP chars each).
 - Pilot: b011 b012 (Tsuchiura) merged (187 messages). Wave 1 dispatched: b001-b010, b013-b042 (10 agents x 4 batches). Wave 2: b043-b084.

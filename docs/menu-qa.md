@@ -16,7 +16,7 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 ## Engine / not text
 - [x] Area and town maps (X): plates and labels in English for all 103 maps (2026-11-25; Tsuchiura checked in game). Shop icons on the map (武 道 預 雑) kept as kanji: user ruling, docs/decisions.md.
 - [x] Letters (Orochimaru #1...): were blank in English; now laid horizontally by the glue, pages and fade from the letter script (2026-11-25, checked: Orochimaru #1). Other letters not opened in game.
-- [ ] Save confirm "０２番のデータから再開します" and "1段" are composed with sprintf-style formatting (full-width digits), not the expander: format strings never pass a hook. Find the formatter (or hook its callers) to translate the format.
+- [x] Save confirm: "Resume from save 04?" and "Overwrite save 04?" in English (checked 2026-12-02). "1段" not seen. Was: "０２番のデータから再開します" and "1段" are composed with sprintf-style formatting (full-width digits), not the expander: format strings never pass a hook. Find the formatter (or hook its callers) to translate the format.
 - [x] Status screen equipment names: `{0231}` variable + sub_822BE6C8 re-placing (see Shops); fixed 2026-11-24.
 - [ ] Some windows are allocated by other routines (settings 10x4, item list 16x30): not widened.
 - [ ] Images: command list, tab headers, 所持金/経過時間, badges, name plates.
@@ -53,10 +53,10 @@ Screens checked from the Tsuchiura save: title, save list, load confirm, field m
 - [x] Map labels on province maps overlapped / grid-spaced (checked, map 000).
 - [x] Save header 未使用 and 25 more {0110} strings (checked: header).
 - [x] Stale layout state across reused windows (save list, shop, battle list): cleared on grid allocation (not reproducible on a fresh boot).
-- [ ] Number codes {0200}/{0201} in typed lines (boat fare): fix in, not seen in game.
-- [ ] Battle item list colour on the right column: fix in, not re-checked.
+- [x] Number codes {0200}/{0201} in typed lines: inn "A night's stay is 10 ryo." spaced right (checked 2026-12-02); the boatman's fare line itself not seen.
+- [x] Battle item list colour on the right column: "Straw Sandals" one colour (checked 2026-12-02, Tsukuba field battle).
 - [ ] Place-name banner: grid = English + 2 ("Tsuchiura Castle"); not re-checked.
 - [ ] Boat destination choice box: sized from the English options (event opcode 0x113); box is right-anchored. Not seen with the boatman.
 - [x] Town arrival signs (kNNN.igb, 108): redrawn in English (text/gfx/signs.tsv); Mito's in-game texture hash matches the offline one.
 - [ ] Battle move banner "Charg": frame sized from the English (sub_821D12E8); not seen in game.
-- [ ] Save confirm play time "002 : 17": reproduced ("002 : 18" on the Now panel); fix in, not re-checked.
+- [x] Save confirm play time: "Now 002:16" (checked 2026-12-02, inn save screen).

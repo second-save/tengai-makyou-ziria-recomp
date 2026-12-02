@@ -7,7 +7,10 @@ cd "$repo" || exit 1
 ZIRIA_WARP=0,0,21,0 ZIRIA_DRAW_LOG=1 ZIRIA_TEX_DUMP=${ZIRIA_TEX_DUMP:-} tools/drive.sh start || exit 1
 sleep 25
 tools/to_title_menu.sh || exit 1
-tools/drive.sh cmd 'WAIT 1500' 'A' 'WAIT 6000' 'A' 'WAIT 2500' 'A' 'WAIT 22000' \
+# The list opens on the newest save and doesn't wrap: UP to 01, then DOWN to 02.
+tools/drive.sh cmd 'WAIT 1500' 'A' 'WAIT 6000' \
+  $(for i in 1 2 3 4 5 6 7 8 9; do echo UP; echo 'WAIT 300'; done) 'DOWN' 'WAIT 500' \
+  'A' 'WAIT 2500' 'A' 'WAIT 22000' \
   'LS 0 -100 2500' 'LS 0 -100 2500' 'WAIT 10000'
 for round in 1 2 3 4 5 6; do
   python3 - "$round" <<'EOF'
