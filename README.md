@@ -6,6 +6,27 @@ translation.
 
 **This repository contains no game data.** You need your own copy of the game.
 
+![English dialogue typing out at the Kashima Shrine inn](docs/media/dialogue.gif)
+
+| | |
+|---|---|
+| ![Title menu](docs/media/title.jpg) | ![Save list](docs/media/save-list.jpg) |
+| ![Innkeeper dialogue](docs/media/dialogue.jpg) | ![Inn menu](docs/media/inn-menu.jpg) |
+| ![Battle command ring](docs/media/battle.jpg) | ![Battle item list](docs/media/battle-items.jpg) |
+
+![Battle tutorial page](docs/media/tutorial.jpg)
+
+## Download
+
+Get the beta from the [Releases](../../releases) page:
+- `ziria-en-beta1-macos.zip`: the app for Apple Silicon Macs. It asks for
+  your game (the `.iso` or the `default.xex` in your game folder).
+- `ziria-en-beta1-patch.zip`: the patch files alone.
+- `ziria-en-beta1-xbox360-preview.zip`: dialogue only, for a modded Xbox 360
+  or stock Xenia.
+
+Each zip has a README with what you need and the known issues.
+
 ## Status
 
 Beta. The game runs on macOS through XeniOS with the recompiled code, and the

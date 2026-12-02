@@ -14,6 +14,26 @@ index 2ece8a932..ca556bc05 100644
  # Architecture-specific backend
  if(XE_TARGET_X86_64)
    target_link_libraries(xenia-app PRIVATE xenia-cpu-backend-x64)
+diff --git a/src/xenia/app/emulator_window.cc b/src/xenia/app/emulator_window.cc
+index edb701c5f..1d8fe6d5c 100644
+--- a/src/xenia/app/emulator_window.cc
++++ b/src/xenia/app/emulator_window.cc
+@@ -2006,8 +2006,13 @@ void EmulatorWindow::ExportScreenshot(const xe::ui::RawImage& image) {
+   auto t = std::time(nullptr);
+ 
+   // The format is: Year-Month-DayTHours-Minutes-Seconds based off ISO 8601
+-  std::string datetime =
+-      fmt::format("{:%Y-%m-%dT%H-%M-%S}", *std::localtime(&t));
++  // Milliseconds too, so scripted shots taken within one second don't collide.
++  auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
++                std::chrono::system_clock::now().time_since_epoch())
++                .count() %
++            1000;
++  std::string datetime = fmt::format("{:%Y-%m-%dT%H-%M-%S}.{:03d}",
++                                     *std::localtime(&t), int(ms));
+ 
+   // Get the title id of the game because some titles contain characters that
+   // cannot be used as a directory
 diff --git a/src/xenia/app/xenia_main.cc b/src/xenia/app/xenia_main.cc
 index 61866362c..b169f0836 100644
 --- a/src/xenia/app/xenia_main.cc
