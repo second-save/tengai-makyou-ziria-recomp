@@ -1,7 +1,10 @@
 # Movie subtitles: movie (game's movie table name), start s, end s, Japanese heard, English.
 # Built into game:\ziria_subs.tsv by tools/movie_subs.py. Times from whisper (large-v3, DTW token times)
 # on the 5.1 audio layers; Japanese transcribed by ear-model and checked against the script and glossary.
-# Not subtitled: movie_010 (no clear speech), movie_014, movie_017, movie_OP (music only).
+# Not subtitled: movie_010 (no clear speech), movie_014, movie_017.
+# movie_OP: captions for its burned-in text (staff credits, gameplay dialogue boxes, attack names at the top),
+# dialogue at the top too: the movie's own dialogue boxes fill the bottom.
+# timed from frames at 5 fps; dialogue English as in text/en.tsv, cut where the movie cuts the line.
 movie_001	8.14	11.02	急がんとマストが折れるぞ	Hurry, or the mast'll snap!
 movie_001	16.12	23.68	ハッチを塞げ 浸水するぞ	Seal the hatch! We're taking on water!
 movie_001	36.20	36.86	ジパングだ	It's Jipang!
@@ -197,3 +200,24 @@ movie_019	47.10	47.46	月姫	Princess Tsuki...
 movie_019	49.02	51.16	平和になれば	Once there is peace,
 movie_019	52.56	54.10	私たち火の勇者は必要ない	we Fire Heroes will no longer be needed.
 movie_019	55.14	57.42	あとは人々が時代を作るのだ	The rest is up to the people.\nThey will shape the new age.
+movie_OP	2.20	7.10	製作総指揮　遠藤 英俊	General Producer: Hidetoshi Endo
+movie_OP	7.20	10.60	？？？　コウモリや　昼のやぐらに	^???: A bat-- at noon from the tower...
+movie_OP	11.80	12.60	蝦蟇の陣	^Toad Formation
+movie_OP	13.40	19.40	原作『FAR EAST OF EDEN』　P. H. チャダ	Original Story: "Far East of Eden" by P.H. Chada
+movie_OP	21.60	23.40	強門　さあ　かかってくるがいい　大門教１３人衆の強門の力を	^Gomon: Come, have at me!\nThe power of Gomon of the Daimon Cult's Thirteen...
+movie_OP	24.40	29.80	企画・監修　広井 王子	Concept & Supervision: Oji Hiroi
+movie_OP	31.20	35.30	メインテーマ曲　坂本 龍一	Main Theme: Ryuichi Sakamoto
+movie_OP	35.40	36.60	卜伝斬り	^Bokuden Slash
+movie_OP	38.60	39.80	天地割り	^Earthsplitter
+movie_OP	44.20	50.20	絵師　辻野 寅次郎	Artist: Torajiro Tsujino
+movie_OP	52.20	57.40	声の出演　岩田 光央　江森 浩子　子安 武人	Voice Cast: Mitsuo Iwata, Hiroko Emori,\nTakehito Koyasu
+movie_OP	57.60	59.30	？？？　やっぱり　そうでございやしたか　ご活躍は　聞きおよんでおりやすよ	^???: I knew it was you!\nWe've all heard about your exploits, sir.
+movie_OP	59.40	61.80	小角　出羽三山の霊場を　大門教１３人衆の１人	^Ozuno: The Three Mountains of Dewa, that holy site,\nthe Daimon Cult's Thirteen, one of them...
+movie_OP	62.00	64.20	悪路王　マサカド様は　人間に利用されたのだ　坂東の王にするといわれてな	^King Akuro: Lord Masakado was used by humans.\nThey promised to make him king of Bando.
+movie_OP	64.30	66.40	脚本　荒井 弘二　音楽　小久保 隆	Script: Koji Arai\nMusic: Takashi Kokubo
+movie_OP	69.40	70.70	プログラム　平 健次郎　デザイン　鈴木 健二郎　プランナー　小林 正弘	Programming: Kenjiro Taira  Design: Kenjiro Suzuki\nPlanner: Masahiro Kobayashi
+movie_OP	70.80	72.20	雷陣大蛇	^Thunder Serpent
+movie_OP	72.30	74.50	プログラム　平 健次郎　デザイン　鈴木 健二郎　プランナー　小林 正弘	Programming: Kenjiro Taira  Design: Kenjiro Suzuki\nPlanner: Masahiro Kobayashi
+movie_OP	74.60	76.80	マントー　であえ！　であえ！！　狼煙をあげよ！！　一揆じゃ　合戦じゃあ！！	^Manto: Guards! Guards!! Light the signal fires!!\nIt's a revolt! To battle!!
+movie_OP	76.90	82.00	監督　斉藤 伸一	Director: Shinichi Saito
+movie_OP	84.40	89.80	エグゼクティブプロデューサー　和気 正則　名越 康晃	Executive Producers: Masanori Wake, Yasuaki Nagoshi
