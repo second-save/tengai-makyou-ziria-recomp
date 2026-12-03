@@ -1,10 +1,12 @@
 #!/bin/sh
 # Build the beta release: rebuild the patch files from source, run the checks,
-# then pack two zips into release/:
+# then pack the release archives into release/:
 #   ziria-en-VERSION-macos.zip   Ziria EN.app (launcher: asks for the player's game folder;
 #                                the patch files inside it) + README. No game files.
 #   ziria-en-VERSION-patch.zip   patch files + README only (bring your own build)
 #   ziria-en-VERSION-xbox360-preview.zip   script patcher for the unmodified game
+#   ziria-en-VERSION-linux-x86_64.tar.gz   Linux launcher (experimental), when
+#                                build/linux has one (recomp/linux/build.sh)
 # usage: tools/release.sh [VERSION]   (default: beta1)
 # Build the app first (NOTES.md); this script refuses an app older than the glue.
 set -eu
@@ -57,5 +59,23 @@ mkdir -p "$x/apply"
 cp tools/x360_script.py tools/script_text.py tools/zmp.py text/en.tsv "$x/apply/"
 sed -e "s/@VERSION@/$version/g" -e "s/@COMMIT@/$commit/g" docs/release-readme-xbox360.txt > "$x/README.txt"
 ditto -c -k --norsrc --keepParent "$x" "$out-xbox360-preview.zip"
-ls -l release/*"$version"*.zip
-shasum release/*"$version"*.zip
+# Linux (experimental): the Docker build with the patch files next to the binary,
+# where OpenPatchFile looks first. ziria.sh comes from the repo, not the build.
+lin=build/linux/Ziria-linux-x86_64.tar.gz
+rm -f "$out-linux-x86_64.tar.gz"
+if [ -f "$lin" ]; then
+  for src in recomp/src/*.cpp recomp/src/*.h; do
+    [ "$lin" -nt "$src" ] || { echo "$lin is older than $src: run recomp/linux/build.sh"; exit 1; }
+  done
+  l=$out/linux; rm -rf "$l"; mkdir -p "$l"
+  tar xzf "$lin" -C "$l"
+  cp "$out"/patch/ziria_* "$l/Ziria/usr/bin/"
+  cp recomp/linux/ziria.sh "$l/Ziria/" && chmod +x "$l/Ziria/ziria.sh"
+  sed -e "s/@VERSION@/$version/g" -e "s/@COMMIT@/$commit/g" -e "s/@XEX_SHA1@/$xex_sha1/g" \
+    docs/release-readme-linux.txt > "$l/Ziria/README.txt"
+  COPYFILE_DISABLE=1 tar czf "$out-linux-x86_64.tar.gz" -C "$l" Ziria
+else
+  echo "no Linux build ($lin): skipping the Linux archive"
+fi
+ls -l release/*"$version"*.zip release/*"$version"*.tar.gz 2>/dev/null
+shasum release/*"$version"*.zip release/*"$version"*.tar.gz 2>/dev/null
