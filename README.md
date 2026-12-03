@@ -60,3 +60,4 @@ After changing either submodule, refresh its patch:
 (and `git -C thirdparty/XenonRecomp diff > patches/xenonrecomp.patch`).
 Build XeniOS with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 cmake --build build --config Release` (see NOTES.md).
+Windows: see `docs/building-windows.md` (not tried yet).

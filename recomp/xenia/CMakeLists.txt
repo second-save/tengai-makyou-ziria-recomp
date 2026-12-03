@@ -11,15 +11,23 @@ endif()
 
 set(IMPORT_STUBS ${CMAKE_CURRENT_BINARY_DIR}/imports_xenia.cpp)
 add_custom_command(OUTPUT ${IMPORT_STUBS}
-  COMMAND python3 ${R}/tools/gen_import_stubs.py --xenia ${R}/ppc/ppc_func_mapping.cpp > ${IMPORT_STUBS}
+  COMMAND ${Python3_EXECUTABLE} ${R}/tools/gen_import_stubs.py --xenia ${R}/ppc/ppc_func_mapping.cpp > ${IMPORT_STUBS}
   DEPENDS ${R}/tools/gen_import_stubs.py ${R}/ppc/ppc_func_mapping.cpp)
+
+if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  message(FATAL_ERROR "the generated code needs clang (on Windows: clang-cl, see docs/building-windows.md)")
+endif()
 
 # OBJECT libraries: the glue registers itself from a static initializer,
 # which a static library would let the linker drop.
 add_library(ziria_ppc OBJECT ${PPC_SOURCES} ${IMPORT_STUBS})
 target_include_directories(ziria_ppc PRIVATE ${R}/ppc ${R}/src ${XR}/thirdparty/simde)
 # -O1: -O2 on 94 MB of generated code is slow and not needed yet.
-target_compile_options(ziria_ppc PRIVATE -O1 -w -fno-strict-aliasing -include ${R}/src/xenia_overrides.h)
+if(MSVC)  # clang-cl
+  target_compile_options(ziria_ppc PRIVATE /clang:-O1 /w /clang:-fno-strict-aliasing /FI${R}/src/xenia_overrides.h)
+else()
+  target_compile_options(ziria_ppc PRIVATE -O1 -w -fno-strict-aliasing -include ${R}/src/xenia_overrides.h)
+endif()
 
 if(ZIRIA_BISECT)  # see xenia_overrides.h
   target_compile_definitions(ziria_ppc PRIVATE ZIRIA_BISECT)
@@ -27,6 +35,6 @@ endif()
 
 add_library(ziria_glue OBJECT ${R}/src/xenia_glue.cpp)
 target_include_directories(ziria_glue PRIVATE ${R}/ppc ${R}/src ${XR}/thirdparty/simde)
-target_compile_options(ziria_glue PRIVATE -w)
+target_compile_options(ziria_glue PRIVATE $<IF:$<BOOL:${MSVC}>,/w,-w>)
 
 target_link_libraries(xenia-app PRIVATE ziria_ppc ziria_glue)

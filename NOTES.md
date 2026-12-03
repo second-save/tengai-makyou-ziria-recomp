@@ -496,3 +496,8 @@ Text against the tables; graphics by OCR (macOS Vision, ja-JP) of every texture 
 - linuxdeploy leaves out the libraries every desktop has (fontconfig, harfbuzz, fribidi): a bare Ubuntu 22.04 container needs `libgtk-3-0` installed before it starts.
 - Checked (Ubuntu 22.04 amd64 container under emulation, Xvfb, llvmpipe Vulkan, --apu=nop, real game folder as the target): launch check passes, ziria_tex.bin (217 textures) and ziria_subs.tsv load from usr/bin, the HuCI and RED_CI logo movies play, no crash in 5 min. The file picker (no target) was not tried headless. Not run on real x86 hardware; the Batocera audio freeze and Intel ANV battle hang are still open.
 - Windows: not built (needs a Windows machine; see the plan above).
+
+## WINDOWS BUILD STEPS (2026-12-03)
+- Written out in `docs/building-windows.md`, untested. Whole XeniOS build with clang-cl (VS "C++ Clang Compiler for Windows"), configured once by hand with `-DCMAKE_C/CXX_COMPILER=clang-cl -DXENIA_RECOMP_DIR=...`, then `xb build --config=release --target=xenia-app --disable-lto` (xb keeps the cached compiler on Windows). `recomp/ppc` is copied from the Mac.
+- `recomp/xenia/CMakeLists.txt` now stops with a message unless the compiler is clang, uses clang-cl spellings when MSVC is set (`/clang:-O1 /w /clang:-fno-strict-aliasing /FI`), and runs the import-stub script with `${Python3_EXECUTABLE}` (Windows has no `python3`). Mac flags unchanged (recomp targets: no rebuild).
+- Mac: the full rebuild now stops in XeniOS's Mesa step ("Python >= 3.10 not found"): meson needs `mako`, and no Python on this Mac has it (Homebrew moved to 3.15 on 2026-11-12). Install mako and pyyaml for that Python before the next Mac build.
