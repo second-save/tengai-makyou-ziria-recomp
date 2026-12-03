@@ -19,10 +19,10 @@ translation.
 ## Download
 
 Get the beta from the [Releases](../../releases) page:
-- `ziria-en-beta1-macos.zip`: the app for Apple Silicon Macs. It asks for
+- `ziria-en-beta2-macos.zip`: the app for Apple Silicon Macs. It asks for
   your game (the `.iso` or the `default.xex` in your game folder).
-- `ziria-en-beta1-patch.zip`: the patch files alone.
-- `ziria-en-beta1-xbox360-preview.zip`: dialogue only, for a modded Xbox 360
+- `ziria-en-beta2-patch.zip`: the patch files alone.
+- `ziria-en-beta2-xbox360-preview.zip`: dialogue only, for a modded Xbox 360
   or stock Xenia.
 
 Each zip has a README with what you need and the known issues.
