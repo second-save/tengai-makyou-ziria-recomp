@@ -3,9 +3,10 @@ Tengai Makyou Ziria: Haruka naru Jipang - English translation, @VERSION@ (Linux,
 
 A fan translation of Hudson's 2006 Xbox 360 remake of Tengai Makyou Ziria,
 which was released only in Japan. This is a BETA, and the Linux build is
-EXPERIMENTAL: it has been run on one Batocera PC only (Intel UHD graphics),
-where it has the two known problems listed below. Reports from other PCs,
-with your distribution and graphics card, are very welcome.
+EXPERIMENTAL: this build has only been started in a test system (it boots and
+plays the opening logos), and an earlier Linux build ran on one Batocera PC
+(Intel UHD graphics) with the two known problems listed below. Reports from
+real PCs, with your distribution and graphics card, are very welcome.
 
 Build @COMMIT@.
 
@@ -14,8 +15,10 @@ This download contains no game data. You need your own copy of the game.
 
 What you need
 -------------
-- A 64-bit x86 PC with Linux: glibc 2.35 or newer (Ubuntu 22.04, Fedora 36,
-  SteamOS 3 and later are fine), X11 or XWayland, and a Vulkan driver.
+- A 64-bit x86 PC with a desktop Linux: glibc 2.35 or newer (Ubuntu 22.04,
+  Fedora 36, SteamOS 3 and later are fine), X11 or XWayland, a Vulkan driver,
+  and the GTK 3 libraries (installed on any desktop; on a minimal system,
+  install libgtk-3-0 or gtk3).
 - Your own dump of the Japanese Xbox 360 disc: either a disc image (.iso)
   or the disc extracted to a folder (the folder holding default.xex, Data,
   Data_2 and Data_3). The game's default.xex must have this SHA-1
