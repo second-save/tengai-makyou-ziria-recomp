@@ -81,7 +81,7 @@ and it starts.
 Things to check:
 - The title screen and text are in English (the translation files load).
 - The opening movie has subtitles: run with `set ZIRIA_MOVIE=19` first.
-- Battles: the Linux build hung on Intel graphics after an enemy died. Windows
+- Battles: the Linux build hung on Intel graphics in battle until the box fix (NOTES.md). Windows
   uses Direct3D 12 instead, so it may not, but try a few fights.
 
 If the game shows no picture and stops responding, the memory address fix in

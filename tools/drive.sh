@@ -8,6 +8,7 @@
 # SCREENSHOT...). Runs muted (--volume=0). XeniOS writes command-line cvars
 # into its config, so start
 # backs the config up and stop puts it back. Env passes through (ZIRIA_TEXT_LOG=1).
+# Extra emulator options: ZIRIA_XENIA_ARGS='--gpu=vulkan'.
 repo=$(cd "$(dirname "$0")/.." && pwd)
 app="$repo/thirdparty/XeniOS/build/bin/macOS/Release/Xenia-edge.app/Contents/MacOS"
 cfg="$HOME/.local/share/Xenia/xenia-edge.config.toml"
@@ -19,7 +20,7 @@ start)
   cp "$cfg" "$out/config.bak"
   : > "$out/cmds"
   "$app/Xenia-edge" "$repo/Tengai Makyou Ziria - Haruka naru Jipang/default.xex" \
-    --log_file="$out/x.log" --input_script="$out/cmds" --volume=0 > "$out/x.out" 2>&1 &
+    --log_file="$out/x.log" --input_script="$out/cmds" --volume=0 $ZIRIA_XENIA_ARGS > "$out/x.out" 2>&1 &
   echo $! > "$out/pid"; echo "started pid $(cat "$out/pid")" ;;
 cmd)
   shift; for c in "$@"; do printf '%s\n' "$c" >> "$out/cmds"; done ;;

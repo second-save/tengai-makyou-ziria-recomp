@@ -207,7 +207,7 @@ index 41db48a4b..bb235b320 100644
    static constexpr uint32_t kBufferSize = 1 << kBufferSizeLog2;
  
 diff --git a/src/xenia/gpu/texture_cache.cc b/src/xenia/gpu/texture_cache.cc
-index 2a659a699..37f16dec0 100644
+index 2a659a699..cc9ded497 100644
 --- a/src/xenia/gpu/texture_cache.cc
 +++ b/src/xenia/gpu/texture_cache.cc
 @@ -9,6 +9,9 @@
@@ -225,13 +225,55 @@ index 2a659a699..37f16dec0 100644
  namespace gpu {
  
 +// Set by the Ziria recompilation glue (recomp/src/xenia_glue.cpp).
-+void (*texture_replace_hook)(uint32_t address, uint8_t* data,
++bool (*texture_replace_hook)(uint32_t address, uint8_t* data,
 +                             uint32_t size) = nullptr;
 +
  const TextureCache::LoadShaderInfo
      TextureCache::load_shader_info_[kLoadShaderCount] = {
          {1, 4},   // k8bpb
-@@ -1311,6 +1318,39 @@ bool TextureCache::LoadTextureData(Texture& texture) {
+@@ -1176,6 +1183,7 @@ void TextureCache::LoadTexturesData(Texture** textures, uint32_t n_textures) {
+     {
+       SCOPE_profile_cpu_i("gpu", "TextureCache::RequestGuestRanges");
+       if (index_base_outdated & (1ULL << i)) {
++        ReplaceGuestTexture(texture);
+         if (!shared_memory().RequestRange(
+                 texture_key.base_page << 12,
+                 xe::align(texture.GetGuestBaseSize(), UINT32_C(16)))) {
+@@ -1241,6 +1249,25 @@ void TextureCache::LoadTexturesData(Texture** textures, uint32_t n_textures) {
+     }
+   }
+ }
++// Ziria translation: the recompiled game's glue may swap a texture's guest
++// data for a redrawn one (English menu graphics). Called before the range is
++// requested from the shared memory, and the range is marked modified, so the
++// GPU copy the Vulkan and D3D12 loads read is the new data.
++void TextureCache::ReplaceGuestTexture(Texture& texture) {
++  if (!texture_replace_hook) {
++    return;
++  }
++  const uint32_t addr = texture.key().base_page << 12;
++  const uint32_t size = texture.GetGuestBaseSize();
++  if (texture_replace_hook(
++          addr,
++          static_cast<uint8_t*>(
++              shared_memory().guest_memory().TranslatePhysical(addr)),
++          size)) {
++    shared_memory().MemoryInvalidationCallback(addr, size, true);
++  }
++}
++
+ bool TextureCache::LoadTextureData(Texture& texture) {
+   SCOPE_profile_cpu_f("gpu");
+   // Lockless pre-check: if texture appears up-to-date, skip the lock.
+@@ -1278,6 +1305,7 @@ bool TextureCache::LoadTextureData(Texture& texture) {
+   // shared memory to load the unscaled parts.
+   // TODO(Triang3l): Load unscaled parts.
+   if (base_outdated) {
++    ReplaceGuestTexture(texture);
+     if (!shared_memory().RequestRange(
+             texture_key.base_page << 12,
+             xe::align(texture.GetGuestBaseSize(), UINT32_C(16)))) {
+@@ -1311,6 +1339,30 @@ bool TextureCache::LoadTextureData(Texture& texture) {
    bool load_base = base_outdated;
    bool load_mips = mips_outdated;
    SkipUnchangedGuestData(texture, load_base, load_mips);
@@ -259,18 +301,45 @@ index 2a659a699..37f16dec0 100644
 +      }
 +    }
 +  }
-+  // Ziria translation: the recompiled game's glue may swap a texture's guest
-+  // data for a redrawn one (English menu graphics) before it is loaded.
-+  if (load_base && texture_replace_hook) {
-+    const uint32_t addr = texture_key.base_page << 12;
-+    texture_replace_hook(
-+        addr,
-+        static_cast<uint8_t*>(shared_memory().guest_memory().TranslatePhysical(addr)),
-+        texture.GetGuestBaseSize());
-+  }
    if (load_base || load_mips) {
      if (!LoadTextureDataFromResidentMemoryImpl(texture, load_base,
                                                 load_mips)) {
+diff --git a/src/xenia/gpu/texture_cache.h b/src/xenia/gpu/texture_cache.h
+index 2f2e9b859..be909c8db 100644
+--- a/src/xenia/gpu/texture_cache.h
++++ b/src/xenia/gpu/texture_cache.h
+@@ -733,6 +733,7 @@ class TextureCache {
+   static uint32_t GetIntegerScaleBits(
+       const xenos::xe_gpu_texture_fetch_t& fetch, uint8_t swizzled_signs);
+   bool LoadTextureData(Texture& texture);
++  void ReplaceGuestTexture(Texture& texture);  // Ziria translation
+   void LoadTexturesData(Texture** textures, uint32_t n_textures);
+   // Writes the texture data (for base, mips or both - but not neither) from the
+   // shared memory or the scaled resolve memory. The shared memory management is
+diff --git a/src/xenia/kernel/guest_scheduler.cc b/src/xenia/kernel/guest_scheduler.cc
+index b47dc4e24..e45218067 100644
+--- a/src/xenia/kernel/guest_scheduler.cc
++++ b/src/xenia/kernel/guest_scheduler.cc
+@@ -9,6 +9,8 @@
+ 
+ #include "xenia/kernel/guest_scheduler.h"
+ 
++#include <cstdio>
++
+ #include <algorithm>
+ #include <string>
+ #include <vector>
+@@ -2147,6 +2149,10 @@ void GuestScheduler::WatchdogLoop() {
+     // No-progress detection, outside lock_ (ReportNoProgress takes it).
+     // Only meaningful once something has been dispatched, so a title still
+     // loading is not reported.
++    // Ziria debug: dump every guest thread's state on demand.
++    if (std::remove("/tmp/ziria_dump") == 0) {
++      ReportNoProgress();
++    }
+     uint32_t frame = xe::logging::GetFrameNumber();
+     if (frame != last_frame_number_ || !dispatched_any_.load() ||
+         dispatch_paused_.load(std::memory_order_relaxed)) {
 diff --git a/src/xenia/kernel/xam/xam_input.cc b/src/xenia/kernel/xam/xam_input.cc
 index bfb8786f1..1385db314 100644
 --- a/src/xenia/kernel/xam/xam_input.cc
@@ -471,3 +540,29 @@ index 685b0188d..f48a457bd 100644
    // All queued notifications. Notification at index 0 is currently presented
    // one.
    std::vector<ImGuiNotification*> notifications_;
+diff --git a/src/xenia/ui/vulkan/vulkan_presenter.cc b/src/xenia/ui/vulkan/vulkan_presenter.cc
+index 9cf803fd6..0df732eb7 100644
+--- a/src/xenia/ui/vulkan/vulkan_presenter.cc
++++ b/src/xenia/ui/vulkan/vulkan_presenter.cc
+@@ -1511,12 +1511,20 @@ Presenter::PaintResult VulkanPresenter::PaintAndPresentImpl(
+ 
+   uint32_t swapchain_image_index;
+   VkResult acquire_result = dfn.vkAcquireNextImageKHR(
+-      device, paint_context_.swapchain, UINT64_MAX, acquire_semaphore,
++      device, paint_context_.swapchain, 250'000'000ull, acquire_semaphore,
+       VK_NULL_HANDLE, &swapchain_image_index);
+   switch (acquire_result) {
+     case VK_SUCCESS:
+     case VK_SUBOPTIMAL_KHR:
+       break;
++    case VK_TIMEOUT:
++    case VK_NOT_READY:
++      // Ziria: Mesa's Wayland swapchain (labwc, Intel UHD) at times never
++      // gives an image back, and this runs on the guest's GPU thread: with no
++      // timeout the game froze for good. Drop the frame and get a new
++      // swapchain.
++      XELOGW("VulkanPresenter: no swapchain image in 250 ms, recreating");
++      return PaintResult::kNotPresentedConnectionOutdated;
+     case VK_ERROR_DEVICE_LOST:
+       XELOGE(
+           "VulkanPresenter: Failed to acquire the swapchain image as the "

@@ -55,6 +55,10 @@
 
 using XCtx = xe::cpu::ppc::PPCContext;
 
+#include "xenia/base/cvar.h"
+DECLARE_int32(log_level);
+DECLARE_bool(log_high_frequency_kernel_calls);
+
 namespace xe::cpu {
 // Added to cpu/xex_module.cc by recomp/patches/xenios.patch.
 extern std::unique_ptr<GuestFunction> (*precompiled_function_factory)(
@@ -182,6 +186,10 @@ void SampleThread(int, siginfo_t*, void* uc) {
   write(2, buf, len);
 }
 void SampleAll(int, siginfo_t*, void*) {
+  // Debug: full kernel call logging while the file /tmp/ziria_klog exists.
+  const bool klog = access("/tmp/ziria_klog", F_OK) == 0;
+  cvars::log_level = klog ? 3 : 2;
+  cvars::log_high_frequency_kernel_calls = klog;
   if (DIR* dir = opendir("/proc/self/task")) {
     while (dirent* e = readdir(dir)) {
       if (e->d_name[0] != '.') syscall(SYS_tgkill, getpid(), atoi(e->d_name), SIGUSR2);
@@ -2040,7 +2048,7 @@ PPC_FUNC(sub_822BE518) {
 #include "xxhash/xxhash.h"
 
 namespace xe::gpu {
-extern void (*texture_replace_hook)(uint32_t address, uint8_t* data,
+extern bool (*texture_replace_hook)(uint32_t address, uint8_t* data,
                                     uint32_t size);
 }  // namespace xe::gpu
 
@@ -2084,7 +2092,8 @@ TexPack* LoadTexPack() {
   return pack;
 }
 
-void ReplaceTexture(uint32_t address, uint8_t* data, uint32_t size) {
+// Returns whether it rewrote the guest data.
+bool ReplaceTexture(uint32_t address, uint8_t* data, uint32_t size) {
   static TexPack* pack = LoadTexPack();
   static const bool log = getenv("ZIRIA_TEX_LOG");
   // Entries sharing a mask (the 103 maps) share the hash: one pass per mask.
@@ -2112,8 +2121,9 @@ void ReplaceTexture(uint32_t address, uint8_t* data, uint32_t size) {
     if (hash != e.hash) continue;
     memcpy(data, pack->map->data() + e.data, size);
     fprintf(stderr, "recomp: texture %08x replaced\n", address);
-    return;
+    return true;
   }
+  return false;
 }
 
 struct TexHookInit {
@@ -2121,6 +2131,56 @@ struct TexHookInit {
 } tex_hook_init;
 
 }  // namespace
+
+// D3D's GPU watchdog (r3 = {device, last progress time in ms, last ring read
+// pointer}): when the read pointer hasn't moved for 2000 ms it flags the
+// device as hung (flags at +10433 |= 6) and nothing is drawn again: the game
+// freezes with the scene still presented. The emulated GPU can't hang, but on
+// a slow host one stall can last longer (seen on Intel UHD at a battle's
+// start and after an enemy's death). Restart its timer on every check.
+PPC_FUNC_IMPL(__imp__sub_822DEFF8);
+PPC_FUNC(sub_822DEFF8) {
+  const uint32_t now = PPC_LOAD_U32(PPC_LOAD_U32(ctx.r13.u32 + 256) + 88);
+  PPC_STORE_U32(ctx.r3.u32 + 4, now);
+  static uint32_t last_print = 0;  // diagnostic: a wait that lasts over 3 s
+  static uint32_t wait_start = 0, last_call = 0;
+  if (now - last_call > 100) wait_start = now;
+  last_call = now;
+  if (now - wait_start > 3000 && now - last_print > 2000) {
+    last_print = now;
+    const uint32_t dev = PPC_LOAD_U32(ctx.r3.u32);
+    const uint32_t rp = PPC_LOAD_U32(dev + 10384);
+    fprintf(stderr, "recomp: gpu wait %u ms dev %08x target %08x read[%08x] %08x write %08x seen %08x flags %02x f13536 %08x lr %08x\n",
+            now - wait_start, dev, ctx.r30.u32, rp, PPC_LOAD_U32(rp), PPC_LOAD_U32(dev + 10396),
+            PPC_LOAD_U32(ctx.r3.u32 + 8), PPC_LOAD_U8(dev + 10433), PPC_LOAD_U32(dev + 13536), ctx.lr);
+  }
+  __imp__sub_822DEFF8(ctx, base);
+}
+
+// Per-frame walk of the task table (512 x 428 bytes at 0x82B352B8). The engine
+// only advances an actor's animation while its scene box is in view, and on
+// Batocera (Intel UHD) that box was found left empty (min = FLT_MAX) after an
+// animation change: the animation never ran and the battle waited on it
+// forever. Give an empty box back the model's own box (model+252).
+// shortcut: covers models owned by a task (task+20), which is where the stall
+// was seen; who empties the box is not known, fix that instead if found.
+PPC_FUNC_IMPL(__imp__sub_82183468);
+PPC_FUNC(sub_82183468) {
+  for (uint32_t t = 0x82B352B8; t < 0x82B352B8 + 512 * 428; t += 428) {
+    const uint32_t model = PPC_LOAD_U32(t + 20);
+    if (!PPC_LOAD_U32(t) || model < 0x82000000 || model >= 0x83000000) continue;
+    const uint32_t actor = PPC_LOAD_U32(model + 276);
+    const uint32_t box = actor ? PPC_LOAD_U32(actor + 12) : 0;
+    if (!box || PPC_LOAD_U32(box) != 0x82112990 ||
+        PPC_LOAD_U32(box + 8) != 0x7F7FFFFF ||
+        PPC_LOAD_U32(model + 252) == 0x7F7FFFFF) continue;
+    for (uint32_t i = 0; i < 24; i += 4)
+      PPC_STORE_U32(box + 8 + i, PPC_LOAD_U32(model + 252 + i));
+    if (getenv("ZIRIA_BOX_LOG"))
+      fprintf(stderr, "recomp: empty box restored, model %08x\n", model);
+  }
+  __imp__sub_82183468(ctx, base);
+}
 
 // Glyph code -> font index. ZIRIA_DRAW_LOG: each distinct caller once.
 PPC_FUNC_IMPL(__imp__sub_822BE040);

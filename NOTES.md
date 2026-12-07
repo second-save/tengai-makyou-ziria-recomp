@@ -500,4 +500,102 @@ Text against the tables; graphics by OCR (macOS Vision, ja-JP) of every texture 
 ## WINDOWS BUILD STEPS (2026-12-03)
 - Written out in `docs/building-windows.md`, untested. Whole XeniOS build with clang-cl (VS "C++ Clang Compiler for Windows"), configured once by hand with `-DCMAKE_C/CXX_COMPILER=clang-cl -DXENIA_RECOMP_DIR=...`, then `xb build --config=release --target=xenia-app --disable-lto` (xb keeps the cached compiler on Windows). `recomp/ppc` is copied from the Mac.
 - `recomp/xenia/CMakeLists.txt` now stops with a message unless the compiler is clang, uses clang-cl spellings when MSVC is set (`/clang:-O1 /w /clang:-fno-strict-aliasing /FI`), and runs the import-stub script with `${Python3_EXECUTABLE}` (Windows has no `python3`). Mac flags unchanged (recomp targets: no rebuild).
-- Mac: the full rebuild now stops in XeniOS's Mesa step ("Python >= 3.10 not found"): meson needs `mako`, and no Python on this Mac has it (Homebrew moved to 3.15 on 2026-11-12). Install mako and pyyaml for that Python before the next Mac build.
+- Mac: XeniOS's Mesa step runs meson from `thirdparty/.venv` (has mako, pyyaml), but meson looks up `python3` on PATH; with Homebrew's python3 (no mako) it fails with "Python >= 3.10 not found". Build with `PATH=thirdparty/.venv/bin:$PATH` (README). Rebuilt that way: OK.
+
+## LINUX BATTLE HANG: NOT REPRODUCED (2026-12-07)
+User report: in battle the characters (monsters and Ziria) disappear and the game hangs. Tried to reproduce three ways, Beta 2 code, save slot 02, `ZIRIA_WARP=0,0,21,0`, one-enemy battles fought to the end:
+- **Mac, `--gpu=vulkan` (MoltenVK, statically linked in the Mac app):** two battles, results screen, back to the field, Ziria visible. No hang. `--occlusion_query_log=true`: every counter 0 for the whole run, so the game issues no occlusion queries (rules out the ZPD/VIZ paths).
+- **Linux build in Docker (debian:trixie amd64, Mesa 25.0 llvmpipe, Xvfb), `--apu=sdl` with `SDL_AUDIODRIVER=dummy`:** battle, results, field. No hang.
+- **Same with `--apu=nop`:** battle, results, field. No hang. (XeniOS's nop audio already paces in real time: `PacingAudioDriver`.)
+So it is not Vulkan in general and not the sound-off workaround: it needs the real driver (seen on Intel UHD CML GT2, Mesa ANV) or its timing. Next step needs the user's machine: `Ziria/ziria.log` from a hung run, left hung for 10 s first (XeniOS's GuestScheduler watchdog then prints what every guest thread waits on), and `kill -USR1 <pid>` for the glue's thread samples.
+- **Container test rig** (session scratchpad, not in the repo; recreate from here): image = debian:trixie + xvfb libgtk-3-0 mesa-vulkan-drivers libvulkan1 libsdl2-2.0-0 libasound2 libpulse0 libgpg-error0 (**libgpg-error0 is one more library the bundle needs from the host**). Run `Xvfb :9 -screen 0 1280x720x24 -fbdir /out` (the dump is XWD, 32 bpp BGRX: shows emulator dialogs the SCREENSHOT command doesn't), then `xenia_edge /game/default.xex --enable_early_precompilation=false --apu=nop --input_script=/out/cmds --logged_profile_slot_0_xuid=E03000006F138582` with the Mac's `~/.local/share/Xenia/content` copied into the container's home. **Without a signed-in profile the title screen ignores START** (window shows "Not logged in"). About 3 guest frames a second under emulation: buttons need `HOLD A 1200` (a 150 ms press falls between two polls), waits about 5x the Mac's. Title menu after ~7 min, battle after ~15.
+- `tools/drive.sh` takes extra emulator options from `ZIRIA_XENIA_ARGS` (`--gpu=vulkan`). On the field, A switches to a look-around view without Ziria: don't read that as a missing character.
+- **Linux bug: redrawn textures didn't show (fixed).** The battle ring, Auto badge and results header were Japanese in the container, though the log had the same five `texture ... replaced` lines as the Mac. `texture_replace_hook` rewrote guest RAM in `TextureCache::LoadTextureData` after `RequestRange` had copied the old bytes to the GPU's shared memory buffer, which the Vulkan texture load reads. Now `TextureCache::ReplaceGuestTexture` runs before `RequestRange`, in both load paths (the batch path had no hook at all), and when the hook returns true (it now returns bool) the range is marked modified with `SharedMemory::MemoryInvalidationCallback(addr, size, true)`. In patches/xenios.patch. Checked: Mac (Metal) battle still English; Linux build in the container: ring, Results header and buttons English, battle plays through.
+- The container's battle detection (`82cc1bb0 50 10` in the draw log) misses battles that open with the [Elements] tutorial: look at a screenshot before calling it "no battle".
+
+## BATOCERA: TWO SEPARATE PROBLEMS (2026-12-07, 192.168.1.5, i3-10110U 2 cores/4 threads, Intel UHD)
+### 1. Real freeze: vkAcquireNextImageKHR never returns (fixed, seen working once)
+- CP thread stuck at `vulkan_presenter.cc:1516` `vkAcquireNextImageKHR(..., UINT64_MAX)`, GPU idle, during the logos (frames 21 and 894 in two runs). Wayland subsurface under labwc, present mode IMMEDIATE, Mesa ANV.
+- Fix (XeniOS patch): 250 ms timeout; on `VK_TIMEOUT`/`VK_NOT_READY` log `no swapchain image in 250 ms, recreating` and return `kNotPresentedConnectionOutdated`. Seen firing once (frame 7526) with the game carrying on.
+### 2. "Battle hang": NOT a hang, NOT fixed, cause unknown
+- The game keeps running at about 26 fps (78 swaps in 3 s), input still read. The battle logic stops advancing and the screen shows the battlefield with no characters, no HUD (in one run the enemy was at the left screen edge: the camera points away). No victory fanfare is ever requested (`bgm.afs` is not reopened), no Results text is drawn.
+- When: right after an attack is launched/lands in 4 runs (enemy Bachi Snake, `ene_000`), at the battle's start during the tutorial text in 2 runs (`ene_096`, earlier build).
+- **Ruled out, each by a run on the Batocera:** D3D GPU watchdog `sub_822DEFF8` (hooked, no change); English textures (`ziria_tex.bin` removed, same stall); sound off vs on (`--apu=nop` and `--apu=sdl`, same; the Mac with `--apu=nop` reaches Results); `--guest_scheduler_spin_quanta=4` (same); cache files (42 files md5-identical to the Mac's); guest thread states (on-demand scheduler dump identical on Mac mid-battle and Batocera stalled: main thread running, tid 0D prio 6 always ready, others blocked the same way); mftb (already `RecompTimebase`); vrsqrtefp/vrefp (recompiled as exact divisions); occlusion queries (`occlusion_query = "fast"` on both).
+- Not reproduced: on the Mac (Metal or MoltenVK), or in the x86 container on the Mac (llvmpipe, about 3 fps). Container limited to 2 cores ran at 1.7 fps and never reached a battle.
+- The main thread spends its frame in `sub_822CBFA8` (vertex buffer Lock) -> `sub_822CB9F8` -> `sub_822D3B50` (wait until the GPU has passed the buffer's last use): normal D3D behaviour with a slow GPU, not the cause.
+- Untested ideas: the Mac has never been checked against Bachi Snake specifically today; host CPU differences (real Intel vs Rosetta); the Vulkan path on ANV changing something the game reads back.
+- **Wrong measurements to avoid:** the `f:` number in the log only moves when a line is logged, so "last frame unchanged for 10 s" proves nothing; count `Screenshot saved` lines or swaps instead.
+### Debug aids now in the tree (uncommitted; remove or keep deliberately)
+- Glue: `sub_822DEFF8` hook with a "gpu wait" print (useless so far). SIGUSR1 also sets full kernel-call logging while `/tmp/ziria_klog` exists (Linux).
+- XeniOS patch: `touch /tmp/ziria_dump` makes the scheduler watchdog print every guest thread's state once (all platforms).
+- Never run a whole session with `--log_level=3 --log_high_frequency_kernel_calls=true`: 960 MB of log by frame 4783 and the Batocera became unusable.
+- `/sys/kernel/debug/dri/0/i915_engine_info` (mount debugfs first) shows the GPU's active request; `/proc/PID/fdinfo` `drm-engine-render` shows GPU time.
+- **Test rig on the Batocera:** `/userdata/system/Ziria/test/bato_test.sh TAG APU [options]` (copy in the session scratchpad): starts the game on the TV with the ES process's display variables (`HOME=/userdata/system WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/var/run DISPLAY=:0`), its own `--storage_root=/userdata/system/Ziria/test/root` (the Mac's `content` folder, so the user's saves stay untouched), slot 02, `ZIRIA_WARP=0,0,21,0`, random walk until `map500_000` loads, then A presses. Real speed, so the Mac's waits work. This Mac's SSH key is in root's authorized_keys there. Thread samples: `kill -USR1`, symbolize with `llvm-symbolizer-21 -e build/linux/bin/Linux/Release/xenia_edge` in the build image (addresses in the log are already image offsets).
+- Install on the Batocera: `/userdata/system/Ziria` (usr/ = the build, game/ = the dump, `usr.old-nov27` and `xenia_edge.beta2b` = earlier builds); Ports entry `/userdata/roms/ports/Ziria.sh` runs `ziria.sh <xex> --apu=nop`.
+
+## BATOCERA: WHERE THE TIME GOES (2026-12-07, measured, no fix)
+
+Question: can the build be made faster on the Batocera PC (i3-10110U, Intel UHD)?
+Measured standing still in the Tsukuba field, `--apu=nop`, fullscreen 1080p:
+
+- 23.5 frames/s (frame number read 20 s apart; a `/tmp/ziria_dump` log line carries it).
+- The game's own i915 render engine time (`/proc/PID/fdinfo`, `drm-engine-render`): 96% busy.
+- 40 USR1 samples: the GPU command thread is in `vkWaitForFences` 28/40
+  (`BeginSubmission` waiting for the frame 3 back, `kMaxFramesInFlight`), in
+  `WaitForGuestCallback` 9/40; it uses 11% of a core. The main guest thread is in
+  `sub_822D3B50` (waiting for the GPU ring read pointer) 33/40, mostly from the
+  vertex buffer Lock (`sub_822CBFA8`). So the game waits for the emulated GPU,
+  which waits for the Intel chip.
+- Two host threads sit at 100%: Guest CPU 0 (main thread, the spin wait above)
+  and Guest CPU 5 (the busy-polling file loader `sub_8216AEF8`). Host total 62%.
+
+No change in frame rate from: present mode (immediate or FIFO relaxed),
+`--postprocess_dither=false`, `--host_present_from_non_ui_thread=false`,
+`--readback_resolve=false`, `--vulkan_sparse_shared_memory=false`,
+`--memexport_enable=false --occlusion_query=fake`. In a 720p window: 20.2
+frames/s and 83% (the compositor then takes GPU time of its own).
+
+Traps:
+- `--draw_resolution_scale_x=2 --draw_resolution_scale_y=2` is refused on this
+  chip ("reducing to 1x1" in the log), so it can't be used to test GPU load.
+- The `f:` number on the logo movies reads 45/s whatever is changed; don't use
+  the logos to measure.
+- Tried and reverted: carrying the remainder in `UpdateGuestClock`
+  (base/clock.cc drops up to 19 ns per call on Linux, 1 ns host ticks to 20 ns
+  guest ticks). Frame rate stayed 23.6, so it is not what sets the pace.
+  A scripted battle with that build (run `clockbattle`, Bachi Snake `ene_000`)
+  stalled the same way: empty battlefield, no victory music, no map load.
+
+Not known: what the Intel chip spends about 42 ms a frame on. No GPU profiler
+on Batocera (no intel_gpu_top, no perf). Not measured: the Mac's frame rate in
+the same spot, so the game's target rate (30?) is a guess.
+
+Test scripts on the Batocera, `/userdata/system/Ziria/test`: `field.sh TAG APU
+[options]` (field frame rate), `ab.sh TAG [options]` (logos), run with `bash`.
+
+## BATOCERA BATTLE STALL: CAUSE FOUND (2026-12-07)
+
+Cause: an actor's scene bounding box left EMPTY, so the engine never animates it.
+
+- Battle manager `sub_821DC718(battle=0x82BABB70)`: phase at +8968, current
+  actor s16 at +9136, pending counter u16 at +9128. Phase 50 waits for
+  `actor[cur].flags(+508) & 0x20` and pending == 0.
+- The waiting routines (hero `sub_821EAF50`, enemy defeat `sub_821E66D0`) wait
+  for an animation to finish (`sub_82178228(model)`: loops of controller
+  `[model+296]`, time u64 at ctrl+40).
+- Animations advance only in the scene traversal (`sub_825D5928` ->
+  `sub_825F3A30` -> `sub_825F2B78`), which runs only for actors in view.
+- In both stalled games read live (`/proc/PID/mem`, host = 0x100000000 + guest)
+  the stuck actor's box (`[[model+276]+12]`, vtable 0x82112990, min at +8, max
+  at +20) was min = FLT_MAX, max = -FLT_MAX. Stuck once on the enemy, once on
+  the hero, each right after a new animation was set on it.
+- Proof: writing the model's own box (24 bytes at model+252, equal to the scene
+  box on a healthy actor) over the empty one made the animation run again;
+  done for the hero, then the enemy, and the battle ended (victory music).
+- NOT known: which code empties the box, and why only on the Batocera (Mac and
+  the x86 container finish battles). Not occlusion queries
+  (`--occlusion_query=fake` stalls the same).
+
+Workaround: `sub_82183468` hook in `recomp/src/xenia_glue.cpp` (per-frame task
+walk) copies model+252 into any empty box of a task's model.
+`ZIRIA_BOX_LOG=1` prints each restore.
