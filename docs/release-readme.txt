@@ -95,6 +95,8 @@ Known issues
   won't see the English signs for towns you've already visited.
 - A few packed menu fields (a scroll name before its cost, tactics labels)
   use short forms because the game leaves only a few character cells there.
+- Some labels still overlap: the counters on the Arts "Register" screen and
+  a few place names on the province map.
 - Only the first two provinces have been play tested. Later areas may have
   text that overlaps or overflows a window; please send screenshots.
 - Story movie subtitles have been timed but most have not been watched in

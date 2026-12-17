@@ -599,3 +599,25 @@ Cause: an actor's scene bounding box left EMPTY, so the engine never animates it
 Workaround: `sub_82183468` hook in `recomp/src/xenia_glue.cpp` (per-frame task
 walk) copies model+252 into any empty box of a task's model.
 `ZIRIA_BOX_LOG=1` prints each restore.
+
+## PLAYTEST 2026-12-16: TEXT FIXES (user screenshots, 2 h of play, Mac)
+
+Checked in game unless said otherwise. Not committed.
+
+- **Item / scroll use lines in the menu were Japanese** ("自来也は Toad Oil を口に入れた！"): their strings use codes `{0103}` and `{0120}` (0 argument bytes), unknown to `ARG_BYTES` / `ArgBytes`, so they were never extracted. 25 rows added to `text/en.tsv`.
+- **How these lines are laid:** as `{0213}{0214}`, the slots holding whole messages that name other slots (`{0210}` user, `{0211}` target, `{0212}` item). Names in slots are `{0220}reading{0220}kanji`. The layout hook now swaps every slot's name for its English during the call (`SlotSwap`, two levels deep; all 8 slots while typing, because a call at the end of one slot's text goes on into text the hook can't see). Swapped strings are kept in buffers that are never reused (`StableRuns`): the typing routine reads them over many frames.
+- **Typing in and out of a slot:** the call that enters a slot returns a pointer inside the slot's string, the call at its end returns one in the parent text. Both now follow the pen, and a space typed between two English parts keeps the pen ("Ziria used the Young Grass scroll!" had each part on its grid column).
+- **Chest line "自来也 / searched the treasure chest!!":** the expander `sub_822BFF88` now runs `TranslateRuns` on its output. Not seen in game (no chest reached).
+- **"{0211}'s"** became an opening quote: `fullwidth()` treats a `{021x}` name as a word.
+- **A stale option map** (`segments`, for "Use / Give" rows) was applied to other text laid later on the same row: "Use Young Grass o      n whom?". Dropped when text is laid at or before the options' first column.
+- **Equip rows lost their first letters** ("lain Sword"): the doubled clear in `sub_822BE518` ran into the next English field. **Status**: stray letters and cut names, `sub_822BE6C8` now covers the fields that start in the cells asked.
+- **Two-column scroll lists** (`SpreadList`): menu and Status page 2 (`sub_8219E430`, names at col 0 / 4) and battle (`sub_821D49B0`, names lr 821D6EF4 at col 1 / 7, TP cost lr 821D6F44 at col 4 / 10). The second column moves past the widest first name, the frame (`w+12`) grows, the cursor's column step (`[w+288]+40`) too.
+- **Formation box:** names shortened to Toad / Snake / Slug (the box holds 4 kanji); "無形の陣" is drawn from 0x8205c550, inside the voice-name list that is out of scope: added as "Formless" (`batches.py` takes that one address).
+- **Save / load list "Lv    5L4":** the game places the 3 cells of "12段" one call each (`sub_822BE6C8`, lr 8225C874 / 8225C8BC, cell r27 + r28). The first call places the whole English field; the other two are skipped.
+- **Shop carrier panel "Fre  23"** (code at 821C0000: name col 1, "空き12" col 5, `sub_822BE820` on 9 cells then on col 8): first call widened to the field's end, second skipped. Read from the code only, NOT seen in game.
+
+Not fixed:
+- Arts "Register" screen, "Set0/20" and "Tot0 /12" overlapping: strings 8206fd10 / 8206fd28 use `{0208}..{0209}` around the numbers, which the glue does not handle. Screen not reached (not the menu's Arts screen).
+- Province map labels overlapping (Mito / Kuji Barrier, Centipede Palace / Itako Village).
+
+Test aids (in gitignored `build/`): `play_load.sh` (load newest save), `to_battle.sh` (walk out of the Tsukuba chief's house with `ZIRIA_WARP=0,0,21,0`, walk until a battle), `k.sh` (keys + screenshot). The route out of the house is `LS 0 -100` then a sweep along the front wall.

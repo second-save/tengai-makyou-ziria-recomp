@@ -138,6 +138,8 @@ def exe_entries():
     for line in EXE.read_text(encoding='utf-8').splitlines():
         key, addr, jp = line.split('\t')
         r = region(int(addr, 16))
+        if int(addr, 16) == 0x8205c550:  # in the voice list, but the battle menu draws it
+            r = ('formation name', 'any')
         if not r or r[1] is None or jp == '　！”＄％＆’（）－＝＾～￥｜＠‘「｛；＋：＊」｝、＜。＞・？＿★…':
             continue
         plain = TAG.sub('', jp)

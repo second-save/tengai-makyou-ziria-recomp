@@ -19,12 +19,12 @@ translation.
 ## Download
 
 Get the beta from the [Releases](../../releases) page:
-- `ziria-en-beta2-macos.zip`: the app for Apple Silicon Macs. It asks for
+- `ziria-en-beta3-macos.zip`: the app for Apple Silicon Macs. It asks for
   your game (the `.iso` or the `default.xex` in your game folder).
-- `ziria-en-beta2-patch.zip`: the patch files alone.
-- `ziria-en-beta2-linux-x86_64.tar.gz`: experimental, for 64-bit x86 Linux
+- `ziria-en-beta3-patch.zip`: the patch files alone.
+- `ziria-en-beta3-linux-x86_64.tar.gz`: experimental, for 64-bit x86 Linux
   PCs. Same launcher as the Mac app; see its README for the known problems.
-- `ziria-en-beta2-xbox360-preview.zip`: dialogue only, for a modded Xbox 360
+- `ziria-en-beta3-xbox360-preview.zip`: dialogue only, for a modded Xbox 360
   or stock Xenia.
 
 Each zip has a README with what you need and the known issues.

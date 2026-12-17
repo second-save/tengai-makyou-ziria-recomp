@@ -72,6 +72,8 @@ Known issues
   that town (the game does this). With a save from before the patch, you
   won't see the English signs for towns you've already visited.
 - A few packed menu fields use short forms.
+- Some labels still overlap: the counters on the Arts "Register" screen and
+  a few place names on the province map.
 - Only the first two provinces have been play tested.
 
 

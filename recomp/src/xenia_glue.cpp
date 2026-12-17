@@ -428,7 +428,8 @@ namespace {
 // Same rules as measure() in tools/script_text.py; keep the two in step.
 int ArgBytes(uint8_t c, uint8_t s) {
   switch (c << 8 | s) {
-    case 0x0100: case 0x0101: case 0x0102: case 0x0110: return 0;
+    case 0x0100: case 0x0101: case 0x0102: case 0x0103: case 0x0110:
+    case 0x0120: return 0;
     case 0x0200: case 0x0201: case 0x0202: case 0x0203: case 0x0204:
     case 0x0221: case 0x0222:
     case 0x0223: case 0x0235: case 0x0236: return 2;
@@ -659,6 +660,23 @@ uint32_t TranslateRuns(XCtx* x, uint32_t a) {
   return dst;
 }
 
+// TranslateRuns into a buffer that is never reused: the typing routine reads a
+// slot's string over many frames, one letter a call.
+uint32_t StableRuns(XCtx* x, uint32_t a) {
+  const uint32_t r = TranslateRuns(x, a);
+  if (!r) return 0;
+  static std::unordered_map<uint64_t, uint32_t> kept;
+  const uint8_t* p = x->virtual_membase + r;
+  const uint32_t n = MeasureMessage(p, 1024);
+  auto [it, fresh] = kept.emplace(Fnv64(p, n), 0);
+  if (fresh) {
+    it->second = x->kernel_state->memory()->SystemHeapAlloc(n + 2);
+    memcpy(x->virtual_membase + it->second, p, n);
+    memset(x->virtual_membase + it->second + n, 0, 2);
+  }
+  return it->second;
+}
+
 // An item name in a message ({0235}/{0236}) expands to {0220}reading{0220}name,
 // the reading drawn as ruby over the name. The name is English (its table slot
 // is redirected) and the ruby left it blank ("received “”!"): drop the
@@ -725,6 +743,16 @@ PPC_FUNC(sub_822BFF88) {
   __imp__sub_822BFF88(ctx, base);
   script_en_lo = script_en_hi = 0;
   DropEnglishRuby(base + ctx.r3.u32);
+  // A character's name expands to {0220}reading{0220}name with the name still
+  // Japanese (the name table sits in the furigana dictionary, not redirected):
+  // put the English in. It is shorter than what it replaces.
+  if (uint32_t r = TranslateRuns(reinterpret_cast<RecompFrame*>(&ctx)->x,
+                                 ctx.r3.u32)) {
+    const uint32_t n = MeasureMessage(base + r, 5120);
+    if (n <= MeasureMessage(base + ctx.r3.u32, 5120)) {
+      memcpy(base + ctx.r3.u32, base + r, n + 2);
+    }
+  }
   // ZIRIA_EXPAND_LOG=1: the expander's output (debug).
   static const bool log = getenv("ZIRIA_EXPAND_LOG");
   if (log) {
@@ -987,9 +1015,14 @@ bool IsVariable(uint16_t code) {
 // 82181130 index it (equipment names on the status screen, shop lists).
 // 02 33: an entry of table 0 (kind 0) or 1 (else), id and kind two u16 at
 // 0x82C4C9A4 (shop and storehouse lists). 02 34: the string at [[0x82B6B6B0]].
-uint32_t VarText(uint8_t* base, uint16_t code) {
+// Address of the {021n} slot.
+uint32_t VarSlot(int n) {
   static constexpr int kVarSlot[8] = {-8800, -13936, -8960, -9044,
                                       -8980, -8788,  -8816, -8976};
+  return 0x82C50000u + kVarSlot[n];
+}
+
+uint32_t VarText(uint8_t* base, uint16_t code) {
   struct Table {
     uint32_t id, table, size;
   };
@@ -998,7 +1031,7 @@ uint32_t VarText(uint8_t* base, uint16_t code) {
                                        {0x82C4DD9C, 0x826E42E8, 64}};
   uint32_t v = 0;
   if (code >= 0x0210 && code <= 0x0217) {
-    v = PPC_LOAD_U32(0x82C50000u + kVarSlot[code - 0x0210]);
+    v = PPC_LOAD_U32(VarSlot(code - 0x0210));
   } else if (code >= 0x0230 && code <= 0x0232) {
     const Table& t = kTables[code - 0x0230];
     const uint32_t id = PPC_LOAD_U32(t.id);
@@ -1359,9 +1392,13 @@ PPC_FUNC(sub_822C1E10) {
     }
     ctx.r5.s64 = std::max(ctx.r5.s32, int(std::ceil(widest / kCell)) + 1);
   }
+  const uint32_t made_lr = uint32_t(ctx.lr);
   __imp__sub_822C1E10(ctx, base);
   const uint32_t w = ctx.r3.u32;
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
+  if (draw_log) {
+    fprintf(stderr, "recomp: window %08x %dx%d lr %08x\n", w, cols, rows, made_lr);
+  }
   const int wide = WideCols(cols, rows);
   if (wide != cols) {
     const PPCContext saved = ctx;
@@ -1536,6 +1573,17 @@ bool MapLabelCell(PPCContext& ctx, uint8_t* base) {
   return true;
 }
 
+// The scroll list (Scrolls menu, Status page 2; sub_8219E430): two names a
+// row, 4 cells apart, in a window 7 cells wide: made for 3 kanji. The names
+// it laid (lr 8219E678), for the pass after it that moves the second column
+// past the widest first name, widens the frame and moves the cursor's column.
+struct ListField {
+  uint32_t w;
+  int row, asked, c0, c1;  // asked column; cells [c0, c1) it was laid in
+  float width;             // px
+};
+std::vector<ListField> list_fields;
+
 // Lays out the text at r6 into cell (r4 column, r5 row) of window r3 and
 // returns where it stopped. The dialogue box calls it once a character as the
 // text types out; a newline or page break in that stretch moves the layout
@@ -1555,6 +1603,15 @@ PPC_FUNC(sub_822C1FA0) {
       return;
     }
     ctx.r7.u64 = ctx.r25.u64;  // the text's colour, not the shadow's
+  }
+  // A row's option map is for the text MapSegments saw: any other text laid
+  // there since must not use it ("Use Young Grass o      n whom?").
+  // (Text laid at or before the options' first column: it replaces them.)
+  if (!(ctx.r8.u32 & 1)) {
+    auto old = segments.find(uint64_t(ctx.r3.u32) << 16 | uint32_t(ctx.r5.u32 & 0xffff));
+    if (old != segments.end() && (old->second.empty() || ctx.r4.s32 <= old->second[0].j0)) {
+      segments.erase(old);
+    }
   }
   if (users_full && ctx.r6.u32 == users_full && !(ctx.r8.u32 & 1)) {
     // The users list: drawn right-aligned where the Japanese field (3 cells)
@@ -1588,6 +1645,61 @@ PPC_FUNC(sub_822C1FA0) {
     }
   }
   const uint32_t w = ctx.r3.u32, text = ctx.r6.u32;
+  // {0210}..{0217} slots the text lays (menu messages: "X used Y"): a name
+  // with ruby, Japanese or English, is swapped for its English without the
+  // ruby while this call runs.
+  struct SlotSwap {
+    uint8_t* base;
+    uint32_t addr[8], old[8];
+    int n = 0;
+    ~SlotSwap() {
+      while (n--) PPC_STORE_U32(addr[n], old[n]);
+    }
+  } swap{base};
+  // A slot may hold a message that names other slots (the item-use lines are
+  // laid as {0213}{0214}, {0213} = "{0210} used {0212}!"): two levels.
+  std::function<void(uint32_t, int)> scan = [&](uint32_t t, int depth) {
+    for (uint32_t i = 0, len = MeasureMessage(base + t, 4096); i + 1 < len;) {
+      const uint8_t c = base[t + i], s2 = base[t + i + 1];
+      if (c == 0x02 && s2 >= 0x10 && s2 <= 0x17 && swap.n < 8) {
+        const uint32_t slot = VarSlot(s2 - 0x10), v = PPC_LOAD_U32(slot);
+        bool seen = false;
+        for (int k = 0; k < swap.n; k++) seen |= swap.addr[k] == slot;
+        if (getenv("ZIRIA_LAYOUT_LOG") && v) {
+          std::string hex;
+          char hb[3];
+          for (uint32_t q = 0, m = MeasureMessage(base + v, 256); q < m; q++) {
+            snprintf(hb, 3, "%02x", base[v + q]);
+            hex += hb;
+          }
+          fprintf(stderr, "recomp: slot %02x -> %08x %s\n", s2, v, hex.c_str());
+        }
+        if (uint32_t r = !seen && v && TextLength(x, v) ? StableRuns(x, v) : 0) {
+          swap.addr[swap.n] = slot;
+          swap.old[swap.n++] = v;
+          PPC_STORE_U32(slot, r);
+        } else if (v && depth < 2 && TextLength(x, v)) {
+          scan(v, depth + 1);
+        }
+      }
+      i += (c < 0x20 || c == 0x7f) ? 2 + std::max(0, ArgBytes(c, s2))
+           : ((c >= 0x81 && c <= 0x9f) || c >= 0xe0) ? 2 : 1;
+    }
+  };
+  scan(text, 0);
+  // Typing: a call at the end of one slot's text goes on into the text that
+  // named it, which is not seen from here ("{0213}{0214}", {0214} naming
+  // {0211}): every slot.
+  if (ctx.r8.u32 & 1) {
+    static const uint8_t all[] = {2, 0x10, 2, 0x11, 2, 0x12, 2, 0x13, 2, 0x14,
+                                  2, 0x15, 2, 0x16, 2, 0x17, 0, 0};
+    static uint32_t all_at = 0;
+    if (!all_at) {
+      all_at = x->kernel_state->memory()->SystemHeapAlloc(sizeof all);
+      memcpy(base + all_at, all, sizeof all);
+    }
+    scan(all_at, 1);
+  }
   int col = ctx.r4.s32, row = ctx.r5.s32;
   // Flag 1 (the dialogue box, typing): a newline goes to column 0 and calls
   // go on from the last one; else to the column the call started at.
@@ -1622,8 +1734,23 @@ PPC_FUNC(sub_822C1FA0) {
                       MeasureMessage(base + text, 64));
   }
   // It returns where it stopped, or 0 when it laid out the whole text.
-  const uint32_t stop =
+  uint32_t stop =
       ctx.r3.u32 ? ctx.r3.u32 : text + MeasureMessage(base + text, 4096);
+  // Typing into a slot's string ("{0212} scroll!"): it laid the string's first
+  // character and returned a pointer inside the string. Follow that one.
+  uint32_t entered = 0;
+  if (typing && stop - text > 4096 && IsVariable(PPC_LOAD_U16(text))) {
+    const uint32_t v = VarText(base, PPC_LOAD_U16(text));  // swapped still
+    if (v && stop - v <= 4096) {
+      entered = v;
+      stop = text + 2;
+    }
+  } else if (typing && stop - text > 4096 && !PPC_LOAD_U16(text) && base[stop - 2] >= 0x81) {
+    // Leaving one (called at its end): it laid the next character of the
+    // text that named the slot ("{0212}!").
+    entered = stop - 2;
+    stop = text + 2;
+  }
   if (getenv("ZIRIA_LAYOUT_LOG") && stop > text) {
     const uint32_t r = PPC_LOAD_U32(w + 284) +
                        (row * PPC_LOAD_U32(w + 276) + col) * 52;
@@ -1639,8 +1766,11 @@ PPC_FUNC(sub_822C1FA0) {
   auto it = pen_end.find(w);
   // Typing on from an English call: the tail ("？") may have no Latin letter
   // but must follow the pen, or it lands on its grid column.
+  // One cell on (the call that typed a space laid no English and was not
+  // followed): "X used the  <name>  scroll!" put each part on its grid column.
+  const int skipped = it != pen_end.end() ? col - it->second.col : -1;
   const bool goes_on = typing && col > 0 && it != pen_end.end() &&
-                       it->second.row == row && it->second.col == col;
+                       it->second.row == row && (skipped == 0 || skipped == 1);
   // A field after English on the same row (a shop price after the item
   // name) is spaced too, whatever it holds, so the row reads as one line.
   // A field moved past English is laid in other cells, so it must be drawn
@@ -1671,9 +1801,9 @@ PPC_FUNC(sub_822C1FA0) {
   if (vertical && !LetterPages(base, w, &letter)) {
     return;  // no script to place pages by: left as the game laid it
   }
-  float pen = goes_on ? it->second.pen : pen_col * kCell + lead;
-  const uint8_t* p = base + text;
-  const uint8_t* end = base + stop;
+  float pen = goes_on ? it->second.pen + skipped * kSpace : pen_col * kCell + lead;
+  const uint8_t* p = base + (entered ? entered : text);
+  const uint8_t* end = entered ? base + ctx.r3.u32 : base + stop;
   uint16_t code;
   // Each line of a field (not typed): clear what it held past its new end
   // (shorter than before: "Battle" -> "Field"; the game clears the Japanese
@@ -1787,11 +1917,83 @@ PPC_FUNC(sub_822C1FA0) {
   }
   pen_end[w] = {row, col, pen, goes_on ? it->second.start : start_col};
   end_line(row, col);
+  if (lr == 0x8219E678u || lr == 0x821D6EF4u || lr == 0x821D6F44u) {
+    list_fields.push_back({w, start_row, pen_col, start_col, col, pen - pen_col * kCell});
+  }
   DumpRow(base, w, row, "1FA0");
   if (dialogue) {
     FindPlateName(base, w);
     SpacePlate(base, recs);
   }
+}
+
+// Spreads the two-column list just laid (list_fields): names asked at columns
+// c1 and c2, each made for name_cells kanji; with costs, a number 3 cells
+// after each name. The second column moves past the widest first name, the
+// frame grows by as much and the cursor's column step too.
+void SpreadList(uint8_t* base, int c1, int c2, int name_cells, bool costs,
+                float* width0, float* step0) {
+  if (list_fields.empty()) return;
+  const uint32_t w = list_fields[0].w;
+  float w1 = 0, w2 = 0;
+  for (const ListField& f : list_fields) {
+    if (f.asked == c1) w1 = std::max(w1, f.width);
+    if (f.asked == c2) w2 = std::max(w2, f.width);
+  }
+  const float room = name_cells * kCell;
+  const float pad = costs ? 0.8f * kCell : 0;  // the cost clear of the cursor
+  const float shift2 = std::max(0.f, w1 + (costs ? 0 : kCell / 2) - room) + pad;
+  auto move = [&](const ListField& f, float dx) {  // dx in cells
+    for (int c = f.c0; c < f.c1; c++) {
+      const uint32_t rec = Rec(base, w, c, f.row);
+      const float x = LoadF(base, rec) + dx;
+      StoreF(base, rec, x);
+      spaced_x[rec] = x;
+    }
+  };
+  for (const ListField& f : list_fields) {
+    if (f.w != w || f.c1 <= f.c0) continue;
+    if (f.asked == c2) {
+      move(f, shift2 / kCell);
+    } else if (costs && (f.asked == c1 + 3 || f.asked == c2 + 3)) {
+      // Its last digit 0.9 cell after the name's room.
+      const bool second = f.asked == c2 + 3;
+      const float last = (second ? c2 + shift2 / kCell : c1) +
+                         std::max(room, second ? w2 : w1) / kCell + 0.9f;
+      move(f, last - LoadF(base, Rec(base, w, f.c1 - 1, f.row)));
+    }
+  }
+  // (The game's own width and step: as first seen, the window is reused.)
+  if (!*width0) *width0 = LoadF(base, w + 12);
+  StoreF(base, w + 12, *width0 + shift2 + std::max(0.f, w2 - room) + pad);
+  // The cursors' column step (+40 of the structs at w + 288 / 292, 2 columns).
+  for (const uint32_t at : {w + 288, w + 292}) {
+    const uint32_t cur = PPC_LOAD_U32(at);
+    if (cur && PPC_LOAD_U32(cur + 16) == 2) {
+      if (!*step0) *step0 = LoadF(base, cur + 40);
+      StoreF(base, cur + 40, *step0 + shift2);
+    }
+  }
+  list_fields.clear();
+}
+
+// The scroll list of the menu and Status page 2: 3 kanji a name, no costs.
+PPC_FUNC_IMPL(__imp__sub_8219E430);
+PPC_FUNC(sub_8219E430) {
+  static float width0 = 0, step0 = 0;
+  list_fields.clear();
+  __imp__sub_8219E430(ctx, base);
+  SpreadList(base, 0, 4, 3, false, &width0, &step0);
+}
+
+// The battle menus: its scroll list (lr 821D6EF4 names at 1 and 7, 821D6F44
+// TP costs at 4 and 10) had "Young 5rass", "Water 10ragon".
+PPC_FUNC_IMPL(__imp__sub_821D49B0);
+PPC_FUNC(sub_821D49B0) {
+  static float width0 = 0, step0 = 0;
+  list_fields.clear();
+  __imp__sub_821D49B0(ctx, base);
+  SpreadList(base, 1, 7, 4, true, &width0, &step0);
 }
 
 // Colours count cells of window r3 from (r4 column, r5 row), e.g. the gold of
@@ -1942,6 +2144,16 @@ PPC_FUNC(sub_822BE6C8) {
     return;
   }
   const uint32_t w = ctx.r3.u32;
+  // The save lists' "12段" under each face: its 3 cells placed one a call
+  // (r27 + r28, r28 0..2; the last at lr 8225C8BC). "Lv 12" is 5 cells and
+  // the next face's field was moved past it: the first call places the whole
+  // English field, the other two would move cells of the wrong field
+  // ("Lv    5L4").
+  if (uint32_t(ctx.lr) == 0x8225C874u || uint32_t(ctx.lr) == 0x8225C8BCu) {
+    const int k = uint32_t(ctx.lr) == 0x8225C8BCu ? 2 : ctx.r28.s32;
+    const int at = MovedCol(base, w, ctx.r4.s32 - k, ctx.r5.s32);
+    if (k > 0 && k <= 2 && field_end.count(Rec(base, w, at, ctx.r5.s32))) return;
+  }
   const int row = ctx.r5.s32, col = MovedCol(base, w, ctx.r4.s32, row);
   ctx.r4.u64 = col;
   const int cols = PPC_LOAD_U32(w + 276), rows = PPC_LOAD_U32(w + 280);
@@ -1958,8 +2170,17 @@ PPC_FUNC(sub_822BE6C8) {
                   col + n <= cols && spaced(col);
   if (ok) {
     while (col + n < cols && spaced(col + n)) n++;
-    if (auto f = field_end.find(recs + (row * cols + col) * 52); f != field_end.end()) {
-      n = std::min(n, std::max(ctx.r8.s32, f->second - col));  // its own cells
+    if (field_end.count(recs + (row * cols + col) * 52)) {
+      // Its own cells: to the end of the fields that start in the cells asked
+      // (Status lays "Wpn" at col 0, the name at col 3 and asks for 15: a
+      // 15-letter name left its last 3 letters on the grid).
+      int e = col + ctx.r8.s32;
+      for (int c = col; c < col + ctx.r8.s32; c++) {
+        if (auto f = field_end.find(recs + (row * cols + c) * 52); f != field_end.end()) {
+          e = std::max(e, f->second);
+        }
+      }
+      n = std::min(n, e - col);
     }
     ctx.r8.u64 = n;
   }
@@ -1971,8 +2192,14 @@ PPC_FUNC(sub_822BE6C8) {
   const uint32_t first = recs + (row * cols + col) * 52;
   const float step = step_arg != unset ? step_arg : LoadF(base, first + 32);
   if (!(step > 0)) return;
-  const float s0 = spaced_x[first], x0 = LoadF(base, first);
-  for (int k = 1; k < n; k++) {
+  // The run is placed from its grid column, so rows whose first letter the
+  // layout hook indented differently (Status: "Wpn", " Hd") keep their names
+  // in one column. A moved field's first cell is drawn far from its column:
+  // from that cell then.
+  const float first_x = spaced_x[first];
+  const bool from_col = std::fabs(first_x - col) < 1.5f;
+  const float s0 = from_col ? float(col) : first_x, x0 = LoadF(base, first);
+  for (int k = from_col ? 0 : 1; k < n; k++) {
     const uint32_t r = first + k * 52;
     StoreF(base, r, x0 + (spaced_x[r] - s0) * step);
   }
@@ -2015,6 +2242,20 @@ PPC_FUNC(sub_822BE968) {
 PPC_FUNC_IMPL(__imp__sub_822BE820);
 PPC_FUNC(sub_822BE820) {
   int col = ctx.r4.s32, n = ctx.r8.s32;
+  // The shop's carrier rows (sub at 821C0000: name at col 1, "空き12" at col
+  // 5): 9 cells styled from col 1, then the last digit (col 8) pulled in.
+  // "Free" is laid after an English name, past those 9 cells: the first call
+  // covers it to its end, the second would pull a letter ("Fre  23").
+  const uint32_t lr = uint32_t(ctx.lr);
+  if (lr == 0x821C00B8u || lr == 0x821C00DCu) {
+    const uint32_t w = ctx.r3.u32;
+    const int free_col = MovedCol(base, w, 5, ctx.r5.s32);
+    auto f = field_end.find(Rec(base, w, free_col, ctx.r5.s32));
+    if (f != field_end.end()) {
+      if (lr == 0x821C00DCu) return;
+      n = std::max(n, f->second - col);
+    }
+  }
   SpacedRun(base, ctx.r3.u32, &col, ctx.r5.s32, &n);
   ctx.r4.u64 = col;
   ctx.r8.u64 = n;
@@ -2034,7 +2275,17 @@ PPC_FUNC(sub_822BE518) {
   CellLog(base, ctx.r3.u32, ctx.r5.s32, "518", ctx.r4.s32, ctx.r6.s32, uint32_t(ctx.lr));
   const int room = cols - ctx.r4.s32;
   if (ctx.r6.s32 > 0 && room > ctx.r6.s32) {
-    ctx.r6.u64 = std::min(ctx.r6.s32 * 2, room);
+    int n = std::min(ctx.r6.s32 * 2, room);
+    // Not into another English field that starts in the extra cells (the
+    // Equip screen clears 10 stat cells at col 0: the equipment row at col 12
+    // lost its first 8 letters).
+    const int rows = PPC_LOAD_U32(ctx.r3.u32 + 280);
+    for (int r = std::max(0, ctx.r5.s32); r < std::min(rows, ctx.r5.s32 + ctx.r7.s32); r++) {
+      for (int c = ctx.r4.s32 + ctx.r6.s32; c < ctx.r4.s32 + n; c++) {
+        if (field_end.count(Rec(base, ctx.r3.u32, c, r))) n = c - ctx.r4.s32;
+      }
+    }
+    ctx.r6.u64 = n;
   }
   __imp__sub_822BE518(ctx, base);
 }

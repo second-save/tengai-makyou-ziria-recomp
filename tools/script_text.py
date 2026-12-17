@@ -29,6 +29,7 @@ SPECIAL = {(0x01, 0x00): 'n', (0x01, 0x01): 'w', (0x01, 0x02): 'p'}
 ARG_BYTES = {
     (0x01, 0x00): 0, (0x01, 0x01): 0, (0x01, 0x02): 0,
     (0x01, 0x10): 0,  # centre the line (save list header: {0110}未使用{0110})
+    (0x01, 0x03): 0, (0x01, 0x20): 0,  # in item-use messages (menu): {0120}{0851}..., ...{0103}{n}
     # numbers (u16 variable index), item names (u16 id); the expander's switch
     (0x02, 0x00): 2, (0x02, 0x01): 2, (0x02, 0x02): 2, (0x02, 0x03): 2,
     (0x02, 0x04): 2, (0x02, 0x21): 2,
@@ -209,6 +210,8 @@ def fullwidth(text):
             out.append(ch)
             if ch == '}' and out[-3:] in (['{', 'n', '}'], ['{', 'p', '}']):
                 prev = None
+            elif ch == '}' and ''.join(out[-6:-2]) == '{021':
+                prev = 'x'  # a name: "{0211}'s" takes an apostrophe
             continue
         if ch == '"':
             out.append('“' if prev is None or prev in OPENERS else '”')

@@ -9293,23 +9293,15 @@ df0626d1f4e9b02b	{0210} used the {0212} scroll!{n}
 b8e33e2deb0cab95	{0851}Enemies appeared!
 165d66035d3e7c0a	{0851}But nothing happened.
 e63e624f8a7ddadc	{0851}The enemy's presence grew faint!
-fe6ea338041cbe96	All effects on {0211} were removed!
-a9e9b9fcf1557f82	This is so delicious!{n}Huh? What's wrong, you two?
 c79733d4366ccaf2	{0210} ate {0212}!{w}{p}
-52391ae75f5f9536	{0211} got a stomachache!
-079f384c36d4e1e9	{0210} got a stomachache!
 c5d34cf03c5bdbc9	{0851}{0211} was fully revived!
 4a1c1478556fe29d	{0211} was revived!
 0d49f6b6e3ba9cd7	{0851}{0211}'s HP and TP were fully restored!{n}
-f80324017e347535	{0211}'s HP fell to 1!
-8eea1df7deea3c1e	{0211}'s HP was fully restored!
-e3bdc6ed6a85861d	{0211} recovered {02030400}{0209} HP!
 4e33783288787d1c	A white snake seemed to swallow {0210}'s party
 0b23a872512ed2ca	It felt as if a white snake swallowed {0210} whole
 b45f3a685c54be1b	{0210} stomped {0212} to pieces!!{n}
 176221f94df2a5ee	{0210} tore {0212} up and threw it!{n}
 5d5a53e8c0b15d1e	{0210} tried to step on {0212}!{n}{0702}...{0700} but thought better of it
-e2483dd8631e9491	{0851}Threw away {0212}
 4de7a2d735afb913	{0210} peered into {0212}!{n}
 1fcfca10ce396435	{0210} shook {0212}!{n}
 4e41d093f004e2ad	{0210} examined {0212}!
@@ -9826,9 +9818,10 @@ b3e7e807dcf312c9	Spcl
 a0c475c24b55f60f	Atk
 37589bd328d161df	Heal
 da146b1fe55c8c6b	Def
-78c275d9479ba4b8	Snake Formation
-d0a858322046dc33	Slug Formation
-b50b66bf63a1188d	Toad Formation
+78c275d9479ba4b8	Snake
+d0a858322046dc33	Slug
+b50b66bf63a1188d	Toad
+2482b8916bb550c9	Formless
 f11b017e3858e0cd	{0300}No special traits, but no weaknesses either.
 a6c0f4d058f13493	{0300}Strong vs Toad, weak vs Slug. Costs 1 spirit.
 6d45ba609f6fb00c	{0300}Strong vs Snake, weak vs Toad. Costs 1 spirit.
@@ -10625,3 +10618,28 @@ bdc11885b8cc7fcc	{0110}Start{0110}{n}{0110}Rankings{0110}{n}{0110}Scoring{0110}{
 2cf3f547ddbd771a	{0110}Keep playing?{0110}{n}{0110}Yes{0110}{n}{0110}No{0110}
 cb9a5859c57524a1	{0110}Quit the Shooting Gallery?{0110}{n}{0110}Yes{0110}{n}{0110}No{0110}
 f309201b50540077	{0110}Scoring{0110}{n}.................................
+1470aeaebfa3d303	{0210} shouted at the top of their lungs{0103}{n}But nothing happened.
+ffe1ea3b69c79271	{0210} shouted at the top of their lungs{0103}{n}{0851}The enemy presence grew stronger!
+40b7f8516ac7048d	{0210} used the {0212} scroll{0103}{n}
+d4331e8dad29e7ea	{0210} used {0212}{0103}{n}
+1f234dc591b200cf	{0210} shouted at the top of their lungs{0103}{n}
+5367fed1a47e7ed7	{0210} used the {0212} scroll!{0103}{n}
+e6f5c3cd102c0cbb	{0210} shook {0212}!{0103}{n}
+3b8fad34ee22c534	{0120}{0851}All effects on {0211} were removed!
+5e2a928e876ce576	{0120}This is so delicious!{n}Huh? What's wrong, you two?
+7fce79e750682cec	{0120}{0851}{0211} got a stomachache!
+27f10f5601ca87ad	{0210}'s party ate {0212}!{0103}
+f0664dc6c493ab00	{0210} ate {0212}!{0103}{n}{0120}{0851}{0210} got a stomachache!
+34e862a66275e886	{0210} crushed {0212} for everyone!{0103}
+201e982bf2f3fbf3	{0210} crushed {0212} and took it!{0103}
+0cdc2f05125b7b5c	{0120}{0851}{0211}'s TP was fully restored!
+4e622d504ed15ffe	{0120}{0851}{0211} recovered {02040400}{0209} TP!
+d55070ea5c821730	{0210} used {0212} on {0211}!{0103}{n}
+d7a2fd01cfb9ea34	{0210} used {0212}!{0103}{n}
+d9b98b3d501f17e7	{0120}{0851}{0211}'s HP fell to 1!
+517373a39cfa3d27	{0210} gave {0212} to {0211}!{0103}{n}
+8806025f62ad4ec8	{0120}{0851}{0211}'s HP was fully restored!
+e1893fe3ff3e5ac7	{0120}{0851}{0211} recovered {02030400}{0209} HP!
+6da7d8cde9d23dba	{0210} gave {0212} to {0211}!{0103}{n}
+db07c5556f20f815	{0210} took {0212}!{0103}{n}
+0f58f21be28f6637	{0210} turned the glass bottle over!{0103}{n}{0851}Threw away {0212}
